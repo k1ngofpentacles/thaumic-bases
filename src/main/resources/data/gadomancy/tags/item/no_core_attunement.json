@@ -14,6 +14,10 @@
       "required": false
     },
     {
+      "id": "thaumicbases:brass_bracelet",
+      "required": false
+    },
+    {
       "id": "thaumicbases:thaumium_bracelet",
       "required": false
     },

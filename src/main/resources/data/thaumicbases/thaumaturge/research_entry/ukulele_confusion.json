@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ukulele_confusion.title",
+  "parents": [
+    "thaumicbases:ukulele"
+  ],
+  "column": -13,
+  "row": -17,
+  "icons": [
+    "thaumicbases:confusion_ukulele"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ukulele_confusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ukulele_confusion.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ukulele_confusion"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

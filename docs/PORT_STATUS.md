@@ -1,5 +1,91 @@
 # Thaumic Bases port status
 
+## B4 (0.4.0): deployed 2026-11-28, pack-tested, not tested in game
+
+Content (1.8.9 extras): the Brass Wand Cap and Brass Bracelet; eight Crystal Clusters (fire, water, earth, air, order, entropy, mixed,
+tainted); the Magical Ukulele and its eight variants (knowledge, calming, electric, resistance, buffing, confusion, growth, love) with
+the original's OBJ model, three textures and nine guitar tracks; 12 recipes, 11 research entries (`brass_bracelet` -10,-2; `crystal_clusters`
+2,-4; `ukulele` -12,-14 and eight variants on the original's cells). Design: `../../docs/design/tb-b4-design.md`; decisions
+`tb-b4-decisions.md`. Generator `tools/gen_b4.py`; tests `BasesB4Tests`.
+
+### Decisions answered by the user (2026-11-28)
+- **D1 A:** cap `thaumicbases:brass` (0.95 on every aspect, craft cost 4); Brass Bracelet capacity 18, greatwood rod (no rod recharge).
+- **D2 A:** a worn (Curios) or held brass bracelet draws 1 vis from the chunk aura into its lowest primal every 20 ticks while it has room
+  (`BraceletAuraDraw.DRAW_VIS`, `TBBracelets.BRASS_DRAW_INTERVAL`). Additive API: `BraceletKind.auraDrawInterval()` / `Builder.auraDraw(int)`.
+- **D3 A:** Create is optional: all items are always registered; the brass cap recipe, the brass bracelet recipe and research load only with
+  Create (`neoforge:conditions mod_loaded create`). Without Create the bracelet's band sprite (`create:block/brass_block`) is the missing texture.
+- **D4 A:** ukuleles are host rechargeables: one pool of 300 vis (`ChargeProfile(300, ALWAYS)`, set as a default component), filled at the recharge
+  pedestal, by a vis amulet, and by itself (1 vis every 5 ticks, hotbar or off hand, from the aura; none when full).
+- **X1 (chief):** the Mixed Crystal Cluster stays its own item `thaumicbases:mixed_crystal_cluster`, in no shared tag (no `PROVISIONAL` mark).
+
+### Lane calls and builder notes (for the lane to review)
+- Ukulele costs: the original's largest single-primal cost x 0.75 x (10 where the original multiplies by 10: resistance, growth, love), in
+  vis, rounded, at least 1 (`UkuleleVariant`): knowledge 2, calming 2, electric 1, resistance 1, buffing 15, confusion 2, growth 1, love 1.
+  The multiplier is applied before rounding (rounding first would give 10 for resistance and make it spend 13 times the original per charge).
+  One payment per target for knowledge, calming and buffing (as the original); one per pulse otherwise. No player vis discount is applied.
+- **Deviation (user, 2026-11-28, via the chief: follow the research text):** Resistance pins health both ways. Every paid pulse sets health back
+  to the value held when play began, whether it fell or rose; a heal never raises the held value. The original's code (1.8.9 `ItemUkulele.java:259-266`)
+  let health rise (the held value followed it).
+- Confusion also gives a monster a random creature within 16 as its last attacker and last victim (`setLastHurtByMob`, `setLastHurtMob`), the
+  original's two calls; whether a given mob then retargets depends on its goals.
+- Growth: the original's `IPlantable` no longer exists in 1.21; the plants random-ticked are `BushBlock` (crops, saplings, flowers, stems,
+  grass), sugar cane and cactus. Electric: the decorative random arcs are sent from the server (the original drew them on the client).
+- Knowledge: the orbs appear at the player, as the original's (also for other players that get the roll).
+- Use duration 72000 ticks (an hour) where the original used the maximum int; releasing ends it. Music: only the local player's, following them,
+  cut 8 ticks after they stop (`UkuleleClient`, as the original's `GuitarSound`); note particles for every playing player.
+- Brass cap recipe: the host gold cap's pattern with `create:brass_nugget`, vis 12 (gold 9 for craft cost 3), no crystals. **Lane call:** it is gated
+  on the Brass Bracelet research (the pack test requires a research page to list every gated recipe) and listed on that page.
+- Cluster recipes: arcane shapeless, a stick (`c:rods/wooden`) and six vis crystals of the aspect (mixed: one of each of the six primals, tainted:
+  six vitium), vis 1, no crystal cost. Parent research: the hidden host `thaumaturge:crystal_farmer` (the original's `TB.AlchemyRestoration` is
+  not ported). Tint colours are the host's primal aspect colours (`CrystalClusterItem.Kind.color`); the mixed one fades once a second.
+- Research `meta`: the original's "secondary" ukulele entries have no equivalent (no meta); notes are the original's, divided by 2.5.
+  Base ukulele parent: the hidden host `thaumaturge:arcane_ear`. Complexity 1 (the original's 0).
+- Brass bracelet icon and the nine ukulele icons: the bracelet icon is drawn by `gen_b2.py` (a `brass` palette); the ukulele is its 3D model in
+  the GUI. The brass cap icon references the host's gold cap icon and is tinted in game (`TBClient.BRASS_TINT`); its model texture is a tinted copy.
+- Model: `neoforge:obj`, one OBJ with three materials (`base`, `strings`, `handle`) mapped by `#key` in the mtl, so no BEWLR. Third person, ground
+  and fixed display transforms are tuned in the harness (the original's third-person matrix is not expressible); first person see below.
+- Look and motion (the chief's Fable agent, approved by the user 2026-11-28 after watching the harness; decisions D7-D9): `client/UkuleleFirstPerson`
+  (rewritten), `UkuleleStrum`, `UkuleleArmPose` (an `ArmPose` enum extension, `META-INF/enumextensions.json`), `UkuleleBodyLayer`, a
+  `thaumicbases:playing` item-model override (`gen_b4.py`), `UkuleleItem.shouldCauseReequipAnimation` (client only: no hand dip).
+  - **D7 (user deviation):** note particles are one per beat, spaced and drifting; the original's one per tick near the face is kept behind the
+    system property `thaumicbases.ukulele.notes=original`.
+  - **D8:** first person looks down at the top rim, with the base in the crook of the right arm and the left arm extended. The fretting hand
+    stays on the fretboard. The original's arm numbers no longer drive it.
+  - **D9:** the third-person playing pose is accepted as is (fretting hand near the head; arm and model sizes limit it). The original had
+    no third-person playing pose.
+
+### Recipe substitutions (accepted by the user 2026-11-28, decision D6; `PROVISIONAL(recipes)` markers in `tools/gen_b4.py` kept for the post-port pass)
+
+| Original component | Used here | Recipes |
+|---|---|---|
+| Knowledge Fragment | `thaumaturge:curio_knowledge` (Illuminating Curiosity) | knowledge |
+| Scribing Tools (any damage) | `thaumaturge:scribing_tools` | knowledge |
+| Thaumonomicon | `thaumaturge:thaumonomicon` | knowledge |
+| Bath Salts | `thaumaturge:bath_salts` | calming |
+| Bucket of pure fluid | `thaumaturge:purifying_bucket` | calming |
+| Bucket of death | `thaumaturge:liquid_death_bucket` | confusion |
+| Shock focus | `thaumaturge:focus_1` (blank lesser focus; the host has no shock focus item) | electric |
+| Crystal block 0 and 5 (TB crystal blocks, not ported) | `thaumaturge:crystal_ignis`, `thaumaturge:crystal_aer` | electric |
+| Essentia mirror | `thaumaturge:mirror_essentia` | electric |
+| Fire shard cluster | `thaumicbases:fire_crystal_cluster` | electric |
+| Potions 8229, 8226, 8233, 8225 | vanilla potions of water breathing, strong swiftness, strong strength, strong regeneration | buffing |
+| Dust block | `thaumaturge:salis_mundus` | growth |
+| Earth shard | vis crystal of terra | growth |
+| Lamp of Growth / Fertility, arcane ear, warded jar, primal charm, primordial pearl, Salis Mundus | the host's (`lamp_growth`, `lamp_fertility`, `arcane_ear`, `jar_normal`, `primal_charm`, `primordial_pearl`, `salis_mundus`) | various |
+| Redstone lamp (`field_150379_bu`, read as `redstone_lamp`) | `minecraft:redstone_lamp` | base |
+
+Aspects: SENSES sensus, ENERGY potentia, MAN humanus, TOOL instrumentum, MIND cognitio, AURA auram, LIFE victus, PROTECT praemunio (the host
+has no tutamen), EXCHANGE permutatio, LIGHT lux, BEAST bestia, PLANT herba; amounts are the original's (duplicate lines summed:
+buffing potentia 60, love victus 84), instability divided by 2.5. The base recipe keeps the original's ten components.
+
+- **D6 (user):** the substitution table is accepted.
+- `BasesB2Tests.bases_bracelet_parts` now expects 14 Bases kinds (lane fix).
+
+### Needs testing in game (for the QA sweep, written as a chapter by the chief)
+Brass cap and bracelet crafting (with Create), the aura draw while worn and held; each cluster (right-click, aura, flux for tainted, glass sound,
+colours, the mixed fade); the ukulele: play (hold use), the music and notes, each of the eight effects, vis cost, recharge pedestal, self-charge in the
+hotbar, the first-person two-arm strum and the third-person pose, the nine recipes and ten research entries.
+
 ## B3 (0.3.0): built 2026-11-28, pack-tested (batch `bases_`), not tested in game
 
 Content: Thauminite Nugget, Ingot and Block; Thauminite sword, pickaxe, axe, shovel, hoe, shears; helmet, chestplate, leggings, boots

@@ -8,6 +8,15 @@
         "class": "dev/movingcastle/thaumicbases/client/BraceletArmPose",
         "field": "CAST"
       }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "THAUMICBASES_UKULELE_PLAY",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/movingcastle/thaumicbases/client/UkuleleArmPose",
+        "field": "PLAY"
+      }
     }
   ]
 }

@@ -9,7 +9,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
+import dev.movingcastle.thaumicbases.bracelet.BraceletAuraDraw;
 import dev.movingcastle.thaumicbases.bracelet.BraceletCasting;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
@@ -94,6 +96,19 @@ public class CastingBracelet extends ItemWand implements ICurioItem {
             if (onUpdate != null) {
                 onUpdate.onUpdate(stack, player);
             }
+            if (this.kind.auraDrawInterval() > 0) {
+                BraceletAuraDraw.tick(player, stack, this.kind.auraDrawInterval());
+            }
+        }
+    }
+
+    /** B4: a kind with an aura draw also draws while the bracelet is in a hand. */
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(stack, level, entity, slot, selected);
+        if (this.kind.auraDrawInterval() > 0 && entity instanceof ServerPlayer player
+                && (player.getMainHandItem() == stack || player.getOffhandItem() == stack)) {
+            BraceletAuraDraw.tick(player, stack, this.kind.auraDrawInterval());
         }
     }
 

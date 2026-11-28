@@ -1,7 +1,7 @@
 # Thaumic Bases (Thaumaturge port)
 
 Thaumic Bases 1.3 (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge.
-Mod id `thaumicbases`, version 0.3.0 (**beta**: built and pack-tested, not yet played through).
+Mod id `thaumicbases`, version 0.4.0 (**beta**: built and pack-tested, not yet played through).
 
 **B1, tobacco:**
 - the Tobacco crop (eight growth stages, farmland, light), Tobacco Seeds, Tobacco Leaves Pile;
@@ -22,7 +22,14 @@ Mod id `thaumicbases`, version 0.3.0 (**beta**: built and pack-tested, not yet p
 - the Thauminite Compass: held in the main hand, a red beam points to the nearest loaded spawner (mob spawners and trial spawners);
   infused on a Lodestone.
 
-Requires NeoForge 21.1.265+, Thaumaturge 1.1.x and Curios 9.5.1+.
+**B4, 1.8.9 extras:**
+- the Brass Wand Cap and Brass Bracelet (Create optional: the brass recipes and research load only with Create); a worn or held brass
+  bracelet draws a little vis from the aura of the chunk;
+- eight Crystal Clusters (right-click to break one in hand and add aura; the tainted one adds flux too);
+- the Magical Ukulele and eight variants (hold use to play: knowledge, warp ward, lightning, steady health, party buffs, confusion, growth,
+  love), vis from the host's rechargeable pool, the original's model and nine guitar tracks.
+
+Requires NeoForge 21.1.265+, Thaumaturge 1.1.x and Curios 9.5.1+. Create is optional.
 
 ## Licences
 

@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ukulele_electric.title",
+  "parents": [
+    "thaumicbases:ukulele"
+  ],
+  "column": -15,
+  "row": -13,
+  "icons": [
+    "thaumicbases:electric_ukulele"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ukulele_electric.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ukulele_electric.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ukulele_electric"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

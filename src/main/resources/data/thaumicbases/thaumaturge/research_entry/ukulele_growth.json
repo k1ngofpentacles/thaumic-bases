@@ -1,0 +1,41 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ukulele_growth.title",
+  "parents": [
+    "thaumicbases:ukulele"
+  ],
+  "column": -13,
+  "row": -11,
+  "icons": [
+    "thaumicbases:growth_ukulele"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ukulele_growth.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ukulele_growth.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ukulele_growth"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

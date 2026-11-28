@@ -1,0 +1,65 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:log_greatwood"
+  },
+  "components": [
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "minecraft:jukebox"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:arcane_ear"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "minecraft:redstone_lamp"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:arcane_ear"
+    },
+    {
+      "item": "thaumaturge:jar_normal"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 48
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:ukulele",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:simple_ukulele"
+  }
+}

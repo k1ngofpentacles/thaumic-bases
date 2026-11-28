@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ukulele_calming.title",
+  "parents": [
+    "thaumicbases:ukulele"
+  ],
+  "column": -15,
+  "row": -15,
+  "icons": [
+    "thaumicbases:calming_ukulele"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ukulele_calming.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ukulele_calming.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ukulele_calming"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

@@ -114,6 +114,49 @@ L[f'research.{NS}.thauminite_compass.title'] = old18['tc.research_name.TB.Spawne
 L[f'research.{NS}.thauminite_compass.stage_0'] = join(old18['tc.research_text.TB.SpawnerCompass'], old18['tb.rec.sc.page.0'])
 L[f'research.{NS}.thauminite_compass.stage_1'] = ('An infusion: a Lodestone in the centre; around it four thauminite ingots, two compasses and two '
     'Salis Mundus, alternating.')
+# ---------------------------------------------------------------- B4: brass bracelet and cap, crystal clusters, ukuleles (1.8.9 text)
+def title18(name, key): L[f'research.{NS}.{name}.title'] = old18[f'tc.research_name.{key}']
+def sub18(key): return old18[f'tc.research_text.{key}']
+L[f'item.{NS}.brass_bracelet'] = old18['item.tb.bracelet.brass']
+L[f'item.{NS}.wand_cap_brass'] = 'Brass Cap'                  # port-only: the original's cap was Thaumcraft 5's
+L['wand.thaumaturge.cap.brass'] = 'Brass Banded'             # port-only, in the host's style
+title18('brass_bracelet', 'TB.Bracelet.Brass')
+L[f'research.{NS}.brass_bracelet.stage_0'] = join(sub18('TB.Bracelet.Brass'), old18['tb.rec.bracelet.brass.page.0'])
+L[f'research.{NS}.brass_bracelet.stage_1'] = ('The brass cap is made in the arcane workbench from brass nuggets, in the shape of the gold cap. Then, in the arcane '
+    'workbench: a brass cap on each upper corner, a greatwood log between them and one on each side below. A worn or held brass bracelet '
+    'draws a little vis from the aura of the chunk, into its lowest primal, while it has room.')
+for kind in ('fire', 'water', 'earth', 'air', 'order', 'entropy', 'mixed', 'tainted'):
+    L[f'item.{NS}.{kind}_crystal_cluster'] = old18[f'item.tb.shardCluster.{kind}.name']
+title18('crystal_clusters', 'TB.Clusters')
+L[f'research.{NS}.crystal_clusters.stage_0'] = join(sub18('TB.Clusters'), old18['tb.rec.clusters.page.0'])
+L[f'research.{NS}.crystal_clusters.stage_1'] = ('In the arcane workbench: a stick and six vis crystals of one aspect make a cluster of that aspect (fire, water, earth, air, '
+    'order, entropy); one of each makes a mixed cluster, and six flux crystals a tainted one.')
+UK = ['simple', 'knowledge', 'calming', 'electric', 'resistance', 'buffing', 'confusion', 'growth', 'love']
+for i, v in enumerate(UK):
+    L[f'item.{NS}.{v}_ukulele'] = old18[f'item.tb.ukulele.{i}.name']
+    L[f'item.{NS}.{v}_ukulele.desc'] = old18[f'tb.ukulele.type.{v}']
+L[f'item.{NS}.ukulele.cost_use'] = 'Costs %s vis per use'
+L[f'item.{NS}.ukulele.cost_tick'] = 'Costs %s vis per tick'
+title18('ukulele', 'TB.Ukulele')
+L[f'research.{NS}.ukulele.stage_0'] = join(sub18('TB.Ukulele'), old18['tb.rec.ukulele.base.page.0'], old18['tb.rec.ukulele.base.page.1'])
+L[f'research.{NS}.ukulele.stage_1'] = ('An infusion: a greatwood log in the centre; around it four note blocks, a jukebox, a redstone lamp, a string, two arcane ears '
+    'and a warded jar. Right-click and hold to play: the notes cost nothing, the variants spend vis from the ukulele, which fills at a '
+    'recharge pedestal, from a vis amulet, or slowly from the aura while it rides in your hotbar.')
+UK_RES = {'knowledge': ('Knowledge', 'knowledge', 'An infusion on the Magical Ukulele: two sets of an illuminating curiosity, scribing tools and a Thaumonomicon, alternating.'),
+          'calming': ('Sanity', 'sanity', 'An infusion on the Magical Ukulele: four Salis Mundus, two bath salts and two buckets of purifying fluid, alternating.'),
+          'electric': ('Electric', 'electric', 'An infusion on the Magical Ukulele: two blank foci, two fire crystal blocks, two air crystal blocks, an essentia '
+                       'mirror and a fire crystal cluster.'),
+          'resistance': ('Resistance', 'resistance', 'An infusion on the Magical Ukulele: two primal charms and a primordial pearl.'),
+          'buffing': ('Buffs', 'buffing', 'An infusion on the Magical Ukulele: two each of potions of water breathing, swiftness II, strength II and regeneration II.'),
+          'confusion': ('Confusion', 'confusion', 'An infusion on the Magical Ukulele: a ghast tear, a nether wart, a fermented spider eye and an ender pearl, '
+                        'with two buckets of liquid death and two arcane ears between them.'),
+          'growth': ('Growth', 'growth', 'An infusion on the Magical Ukulele: two Salis Mundus, two earth vis crystals and four lamps of growth, alternating.'),
+          'love': ('Love', 'live', 'An infusion on the Magical Ukulele: a golden apple, a carrot, wheat seeds and wheat, between four lamps of fertility.')}
+for v, (key, page, recipe) in UK_RES.items():
+    name = f'ukulele_{v}'
+    title18(name, f'TB.Ukulele.{key}')
+    L[f'research.{NS}.{name}.stage_0'] = join(sub18(f'TB.Ukulele.{key}'), old18[f'tb.rec.ukulele.{page}.page.0'])
+    L[f'research.{NS}.{name}.stage_1'] = recipe
 L[f'item.{NS}.casting_bracelet.desc'] = 'Worn or in the shield slot: cast key (V) casts. In hand: a wand'
 L[f'item.{NS}.casting_bracelet.volley'] = 'Casts instant spells ten at once, at triple cooldown'
 L[f'key.categories.{NS}'] = 'Thaumic Bases'

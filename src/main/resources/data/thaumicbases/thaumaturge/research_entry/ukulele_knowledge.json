@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ukulele_knowledge.title",
+  "parents": [
+    "thaumicbases:ukulele"
+  ],
+  "column": -10,
+  "row": -12,
+  "icons": [
+    "thaumicbases:knowledge_ukulele"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ukulele_knowledge.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ukulele_knowledge.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ukulele_knowledge"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

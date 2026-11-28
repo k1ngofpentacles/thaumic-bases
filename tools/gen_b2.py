@@ -14,7 +14,7 @@ import math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from genlib import *
 
-KINDS = ['iron', 'gold', 'greatwood', 'thaumium', 'silverwood', 'reed', 'bone', 'obsidian', 'blaze', 'ice', 'quartz', 'void', 'primal']
+KINDS = ['iron', 'gold', 'greatwood', 'brass', 'thaumium', 'silverwood', 'reed', 'bone', 'obsidian', 'blaze', 'ice', 'quartz', 'void', 'primal']
 R = lambda x: f'{NS}:{x}'
 def B(k): return f'{NS}:{k}_bracelet'
 def primals(n): return [(p, n) for p in PRIMALS]
@@ -108,6 +108,7 @@ PALETTE = {
     'iron': ('b8b8b8', 'e2e2e2'),
     'gold': ('f0d040', 'f8e890'),
     'greatwood': ('8a6a3a', 'f0d040'),
+    'brass': ('c9a53a', 'e6cf7a'),   # B4: the brass bracelet (Create's brass block band), icon drawn by this same generator
     'thaumium': ('5c4a8c', 'e8c860'),
     'silverwood': ('c8c4a8', '5c4a8c'),
     'reed': ('7aa850', '5c4a8c'),

@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ukulele_buffing.title",
+  "parents": [
+    "thaumicbases:ukulele"
+  ],
+  "column": -14,
+  "row": -16,
+  "icons": [
+    "thaumicbases:buffing_ukulele"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ukulele_buffing.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ukulele_buffing.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ukulele_buffing"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

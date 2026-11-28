@@ -14,6 +14,12 @@
 - `item/SmokingPipeItem`: from `ItemSmokingPipe` (use, smoke, finish), with the 1.8.9 version's fix for a finish without tobacco.
 - `item/MortarItem`: from `ItemMortarAndPestle`.
 - `registry/TBMaterials`, `item/ThauminiteArmorItem`: from `TBItems` (tool and armour materials) and `ItemThauminiteArmor` (vis discount 5/2/3/1).
+- `item/CrystalClusterItem` (1.8.9 `ItemShardCluster`: amounts and the mixed cluster's colour fade, in `client/TBClient`), `item/UkuleleItem`,
+  `ukulele/UkuleleVariant`, `ukulele/UkuleleEffects`, `client/UkuleleClient` (1.8.9 `ItemUkulele` and `TBClient.GuitarSound`: costs, delays,
+  intervals, the nine effects, the music; the note particles' original form behind `thaumicbases.ukulele.notes=original`). The ukulele's
+  first-person and third-person playing poses (`client/UkuleleFirstPerson`, `UkuleleStrum`, `UkuleleArmPose`, `UkuleleBodyLayer`) are ours,
+  changed from 1.8.9 `UkuleleRenderer` (user decisions D7-D9).
+  `bracelet/BraceletAuraDraw` and the brass kind are new (the original's text only claimed the draw).
 - `item/ThauminiteCompassItem`, `client/CompassClient`, `compass/SpawnerFinder`: from 1.8.9's `ItemSpawnerCompass`, `TBUtils` and
   `TBEventHandler` (the beam numbers and the nearest-spawner search).
 - `api/bracelet/*`, `bracelet/*`, `client/Bracelet*`, `network/Bracelet*`: from `ItemCastingBracelet` (the thirteen kinds, capacities, caps,
@@ -41,3 +47,10 @@
 | `textures/blocks/spawnerCompassUV.png` (1.8.9, 2.1.189.32) | `item/thauminite_compass_uv.png` | unaltered |
 | `models/spawnerCompass/compass.obj` (1.8.9, 2.1.189.32) | `models/item/thauminite_compass.obj` (+ our `.mtl`) | altered: every vertex moved by +0.5 (recentred on the item pivot), material renamed `tex` |
 | `assets/thaumicbases/lang/en_US.lang` text of thauminite, its tools, caps and research (1.3.1710.4), and the compass lines (1.8.9) | `lang/en_us.json` | verbatim; port-only recipe lines are ours |
+| `textures/items/shardCluster.png` (1.8.9, 2.1.189.32) | `item/crystal_cluster.png` (tinted in game by `client/TBClient`) | unaltered |
+| `textures/items/ukulele/ukulelebase.png`, `ukulelestrings.png`, `ukulelehandle.png` (1.8.9) | `item/ukulele_base.png`, `ukulele_strings.png`, `ukulele_handle.png` | unaltered |
+| `models/ukulele/ukulele.obj` (1.8.9) | `models/item/ukulele.obj` (+ our `.mtl`) | altered: every vertex moved by +0.5 (recentred on the item pivot), the three materials renamed `base`, `strings`, `handle` |
+| `sounds/{simple,knowledge,calming,electric,resistance,buffing,confusion,growth,love}.ogg` (1.8.9) | `sounds/guitar/<same name>.ogg` (`sounds.json`: `thaumicbases:guitar.<name>`) | unaltered |
+| Thaumaturge `textures/models/wand_cap_gold.png` (Thaumaturge assets, by its author's permission, `docs/licences/thaumaturge-assets-permission.md` in the workspace) | `textures/models/wand_cap_brass.png` (the brass cap's model texture) | altered: multiplied by a brass tint by `tools/gen_b4.py`; the cap's item icon references Thaumaturge's `item/wand_cap_gold` and is tinted in game |
+| (brass bracelet icon) | `item/brass_bracelet.png` | new art drawn by `tools/gen_b2.py` |
+| `assets/thaumicbases/lang/en_US.lang` lines for the brass bracelet, crystal clusters, ukuleles and their research (1.8.9) | `lang/en_us.json` (from `tools/original/en_US_tb18.lang`) | verbatim; port-only recipe lines are ours |

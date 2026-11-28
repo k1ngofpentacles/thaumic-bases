@@ -1,0 +1,64 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.crystal_clusters.title",
+  "parents": [
+    "~thaumaturge:crystal_farmer"
+  ],
+  "column": 2,
+  "row": -4,
+  "icons": [
+    "thaumicbases:fire_crystal_cluster"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.crystal_clusters.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.crystal_clusters.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/fire_crystal_cluster",
+        "thaumicbases:arcane_workbench/water_crystal_cluster",
+        "thaumicbases:arcane_workbench/earth_crystal_cluster",
+        "thaumicbases:arcane_workbench/air_crystal_cluster",
+        "thaumicbases:arcane_workbench/order_crystal_cluster",
+        "thaumicbases:arcane_workbench/entropy_crystal_cluster",
+        "thaumicbases:arcane_workbench/mixed_crystal_cluster",
+        "thaumicbases:arcane_workbench/tainted_crystal_cluster"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

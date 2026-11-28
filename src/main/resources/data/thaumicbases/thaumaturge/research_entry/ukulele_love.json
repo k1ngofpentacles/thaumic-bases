@@ -1,0 +1,41 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ukulele_love.title",
+  "parents": [
+    "thaumicbases:ukulele"
+  ],
+  "column": -16,
+  "row": -14,
+  "icons": [
+    "thaumicbases:love_ukulele"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ukulele_love.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ukulele_love.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ukulele_love"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

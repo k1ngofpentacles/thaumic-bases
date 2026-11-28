@@ -1,0 +1,59 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumicbases:simple_ukulele"
+  },
+  "components": [
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "item": "thaumaturge:lamp_fertility"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "thaumaturge:lamp_fertility"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "thaumaturge:lamp_fertility"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "thaumaturge:lamp_fertility"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 84
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 24
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:ukulele_love",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:love_ukulele"
+  }
+}

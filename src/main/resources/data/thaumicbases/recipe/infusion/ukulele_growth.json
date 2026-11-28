@@ -1,0 +1,75 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumicbases:simple_ukulele"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:lamp_growth"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:terra"
+        }
+      }
+    },
+    {
+      "item": "thaumaturge:lamp_growth"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:lamp_growth"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:terra"
+        }
+      }
+    },
+    {
+      "item": "thaumaturge:lamp_growth"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 36
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 24
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:ukulele_growth",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:growth_ukulele"
+  }
+}

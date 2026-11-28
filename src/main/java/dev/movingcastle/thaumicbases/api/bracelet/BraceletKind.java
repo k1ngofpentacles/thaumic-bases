@@ -24,8 +24,10 @@ public final class BraceletKind {
     private final IWandRodOnUpdate recharge;
     private final boolean glow;
     private final boolean volley;
+    private final int auraDrawInterval;
 
     private BraceletKind(Builder b) {
+        this.auraDrawInterval = b.auraDrawInterval;
         this.id = b.id;
         this.capacity = b.capacity;
         this.cap = b.cap;
@@ -82,6 +84,14 @@ public final class BraceletKind {
         return this.volley;
     }
 
+    /**
+     * B4 (additive): ticks between aura draws while the bracelet is worn (Curios) or in a hand; each draw moves 1 vis from the
+     * chunk aura at the player into the bracelet's lowest primal when it has room. 0 (the default) means the kind never draws.
+     */
+    public int auraDrawInterval() {
+        return this.auraDrawInterval;
+    }
+
     /** Item id path: {@code iron_bracelet}. */
     public String itemPath() {
         return this.id.getPath() + "_bracelet";
@@ -98,6 +108,7 @@ public final class BraceletKind {
         private IWandRodOnUpdate recharge;
         private boolean glow;
         private boolean volley;
+        private int auraDrawInterval;
 
         private Builder(ResourceLocation id) {
             this.id = Objects.requireNonNull(id);
@@ -152,6 +163,12 @@ public final class BraceletKind {
 
         public Builder volley() {
             this.volley = true;
+            return this;
+        }
+
+        /** B4 (additive): see {@link BraceletKind#auraDrawInterval()}. */
+        public Builder auraDraw(int intervalTicks) {
+            this.auraDrawInterval = intervalTicks;
             return this;
         }
 

@@ -12,7 +12,10 @@ KEEP = re.compile(r'^(tc\.research_category\.THAUMICBASES|tile\.tobacco\.name|it
                   # B3: thauminite
                   r'tile\.thauminiteBlock\.name|item\.resourcenuggetthauminite\.name|item\.resourcethauminite\.|item\.thauminite[A-Z]|'
                   r'item\.Wand\.thauminite\.cap|tc\.research_(name|text)\.(TB\.Thauminite|CAP_thauminite)|tb\.rec\.(thauminite|capthauminite)\.)')
-KEEP18 = re.compile(r'^(item\.tb\.spawnerCompass\.name|tc\.research_(name|text)\.TB\.SpawnerCompass|tb\.rec\.sc\.page\.0)=')
+KEEP18 = re.compile(r'^(item\.tb\.spawnerCompass\.name|tc\.research_(name|text)\.TB\.SpawnerCompass|tb\.rec\.sc\.page\.0|'
+                    # B4: ukuleles, crystal clusters, brass bracelet
+                    r'item\.tb\.ukulele\.\d\.name|tb\.ukulele\.type\.|item\.tb\.shardCluster\.|item\.tb\.bracelet\.brass|'
+                    r'tc\.research_(name|text)\.TB\.(Clusters|Bracelet\.Brass|Ukulele)|tb\.rec\.(clusters|bracelet\.brass|ukulele)\.)')
 
 
 def lines(src, rx):

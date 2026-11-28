@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ukulele_resistance.title",
+  "parents": [
+    "thaumicbases:ukulele"
+  ],
+  "column": -14,
+  "row": -12,
+  "icons": [
+    "thaumicbases:resistance_ukulele"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ukulele_resistance.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ukulele_resistance.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ukulele_resistance"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

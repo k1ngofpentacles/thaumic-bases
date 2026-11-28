@@ -1,0 +1,6 @@
+newmtl base
+map_Kd #base
+newmtl strings
+map_Kd #strings
+newmtl handle
+map_Kd #handle

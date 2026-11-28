@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ukulele.title",
+  "parents": [
+    "~thaumaturge:arcane_ear"
+  ],
+  "column": -12,
+  "row": -14,
+  "icons": [
+    "thaumicbases:simple_ukulele"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ukulele.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ukulele.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ukulele_simple"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

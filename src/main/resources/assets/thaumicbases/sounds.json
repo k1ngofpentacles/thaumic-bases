@@ -1,0 +1,74 @@
+{
+  "guitar.simple": {
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/simple",
+        "stream": true
+      }
+    ]
+  },
+  "guitar.knowledge": {
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/knowledge",
+        "stream": true
+      }
+    ]
+  },
+  "guitar.calming": {
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/calming",
+        "stream": true
+      }
+    ]
+  },
+  "guitar.electric": {
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/electric",
+        "stream": true
+      }
+    ]
+  },
+  "guitar.resistance": {
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/resistance",
+        "stream": true
+      }
+    ]
+  },
+  "guitar.buffing": {
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/buffing",
+        "stream": true
+      }
+    ]
+  },
+  "guitar.confusion": {
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/confusion",
+        "stream": true
+      }
+    ]
+  },
+  "guitar.growth": {
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/growth",
+        "stream": true
+      }
+    ]
+  },
+  "guitar.love": {
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/love",
+        "stream": true
+      }
+    ]
+  }
+}

@@ -54,6 +54,10 @@ public final class TBMaterials {
     public static final DeferredHolder<WandCap, WandCap> CAP = CAPS.register("thauminite", () -> new WandCap(0.85F, List.of(), 0.0F, 6,
             ThaumicBases.id("textures/models/wand_cap_thauminite.png")));
 
+    /** B4, decision D1 A: brass between gold (1.0, 3) and thaumium (0.9, 6), as Thaumcraft 5 ranks it. Cost 0.95 on every aspect, craft cost 4. */
+    public static final DeferredHolder<WandCap, WandCap> CAP_BRASS = CAPS.register("brass", () -> new WandCap(0.95F, List.of(), 0.0F, 4,
+            ThaumicBases.id("textures/models/wand_cap_brass.png")));
+
     public static Holder<ArmorMaterial> armor() {
         return ARMOR;
     }

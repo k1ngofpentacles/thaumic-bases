@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "thaumicbases:wand_cap_thauminite"
+    "thaumicbases:wand_cap_thauminite",
+    "thaumicbases:wand_cap_brass"
   ]
 }

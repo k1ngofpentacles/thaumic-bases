@@ -1,0 +1,265 @@
+package dev.movingcastle.thaumicbases.ukulele;
+
+import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
+import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
+import com.leclowndu93150.thaumaturge.registry.TTSounds;
+import dev.movingcastle.thaumicbases.registry.TBDataComponents;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.CactusBlock;
+import net.minecraft.world.level.block.SugarCaneBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The nine ukuleles' effects (1.8.9 {@code ItemUkulele.onUsingTick}, lines 104-454), one pure static method each taking the level, the
+ * player and the playing stack so tests can call them. {@link #run} is the per-tick dispatcher. Every payment is
+ * {@link RechargeAccess#spendVis}; with too little vis nothing happens (the original needed every primal above zero).
+ */
+public final class UkuleleEffects {
+    /** Colour of the electric ukulele's arcs (the original's 0.2, 0.5, 1.0). */
+    private static final int ARC_COLOR = 0x3380FF;
+    /** Chance per tick of a decorative arc to a random point (the original's 0.1, there drawn on the client). */
+    private static final double RANDOM_ARC_CHANCE = 0.1D;
+
+    private UkuleleEffects() {
+    }
+
+    /** The tick dispatcher: {@code remaining} is the use ticks left (counting down, as the original's {@code count}). */
+    public static void run(ServerLevel level, Player player, ItemStack stack, UkuleleVariant variant, int remaining) {
+        if (variant.interval <= 0 || RechargeAccess.storedVis(stack) <= 0 || remaining % variant.interval != 0) {
+            return;
+        }
+        switch (variant) {
+            case KNOWLEDGE -> knowledge(level, player, stack);
+            case CALMING -> calming(level, player, stack);
+            case ELECTRIC -> electric(level, player, stack);
+            case RESISTANCE -> resistance(level, player, stack);
+            case BUFFING -> buffing(level, player, stack);
+            case CONFUSION -> confusion(level, player, stack);
+            case GROWTH -> growth(level, player, stack);
+            case LOVE -> love(level, player, stack);
+            default -> {
+            }
+        }
+    }
+
+    private static AABB around(Player player, double horizontal, double vertical) {
+        Vec3 p = player.position();
+        return new AABB(p.x - horizontal, p.y - vertical, p.z - horizontal, p.x + horizontal, p.y + vertical, p.z + horizontal);
+    }
+
+    private static boolean pay(ItemStack stack, UkuleleVariant variant) {
+        return RechargeAccess.spendVis(stack, variant.cost);
+    }
+
+    /** Raises a mob effect to at least {@code ticks}, or lengthens the one present by {@code ticks} (the original's reflective +N). */
+    private static void giveOrExtend(LivingEntity target, Holder<MobEffect> effect, int ticks) {
+        MobEffectInstance present = target.getEffect(effect);
+        if (present == null) {
+            target.addEffect(new MobEffectInstance(effect, ticks, 0, true, false));
+        } else {
+            target.addEffect(new MobEffectInstance(effect, present.getDuration() + ticks, present.getAmplifier(), true, false));
+        }
+    }
+
+    // ------------------------------------------------------------------ knowledge (every 80 ticks)
+
+    /** Each player within 8 (the player always, others half the time) gets 1-3 experience; one payment per orb, orbs at the player. */
+    public static void knowledge(ServerLevel level, Player player, ItemStack stack) {
+        for (Player p : level.getEntitiesOfClass(Player.class, around(player, 8.0D, 8.0D))) {
+            boolean add = p == player || level.random.nextBoolean();
+            if (add) {
+                int amount = level.random.nextInt(3) + 1;
+                if (pay(stack, UkuleleVariant.KNOWLEDGE)) {
+                    ExperienceOrb.award(level, player.position(), amount);
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ calming (every 20 ticks)
+
+    /** Each player within 4: warp ward for 200 ticks, or 120 ticks longer when it is already on; one payment per player. */
+    public static void calming(ServerLevel level, Player player, ItemStack stack) {
+        for (Player p : level.getEntitiesOfClass(Player.class, around(player, 4.0D, 4.0D))) {
+            if (pay(stack, UkuleleVariant.CALMING)) {
+                MobEffectInstance present = p.getEffect(TTMobEffects.WARP_WARD);
+                if (present == null) {
+                    p.addEffect(new MobEffectInstance(TTMobEffects.WARP_WARD, 200, 0, true, false));
+                } else {
+                    p.addEffect(new MobEffectInstance(TTMobEffects.WARP_WARD, present.getDuration() + 120, present.getAmplifier(), true, false));
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ electric (every tick)
+
+    /** The first living entity on the look line within 16 that is not in its hurt flash takes 6 damage, an arc and the jacobs sound. */
+    public static void electric(ServerLevel level, Player player, ItemStack stack) {
+        RandomSource random = level.random;
+        if (random.nextDouble() <= RANDOM_ARC_CHANCE) {
+            Vec3 to = player.position().add((random.nextDouble() - random.nextDouble()) * 16.0D, (random.nextDouble() - random.nextDouble()) * 16.0D,
+                    (random.nextDouble() - random.nextDouble()) * 16.0D);
+            Effects.arcBolt(level, player.position().add(0.0D, 0.5D, 0.0D)).to(to).color(ARC_COLOR).send();
+        }
+        Vec3 look = player.getLookAngle();
+        for (int i = 1; i <= 16; i++) {
+            double x = look.x * i + player.getX();
+            double y = look.y * i + player.getY() + player.getEyeHeight();
+            double z = look.z * i + player.getZ();
+            AABB box = new AABB(x - 0.5D, y - 0.5D, z - 0.5D, x + 0.5D, y + 0.5D, z + 0.5D);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box)) {
+                if (e != player && e.isAlive() && e.hurtTime <= 0) {
+                    if (pay(stack, UkuleleVariant.ELECTRIC)) {
+                        e.hurt(level.damageSources().playerAttack(player), 6.0F);
+                        Vec3 target = e.position().add(0.0D, e.getBbHeight() / 2.0D, 0.0D);
+                        Effects.arcBolt(level, player.position().add(0.0D, 0.5D, 0.0D)).to(target).color(ARC_COLOR).send();
+                        level.playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.JACOBS.get(), SoundSource.PLAYERS, 1.0F,
+                                random.nextFloat() * 2.0F);
+                        level.playSound(null, e.getX(), e.getY(), e.getZ(), TTSounds.JACOBS.get(), SoundSource.PLAYERS, 1.0F, random.nextFloat() * 2.0F);
+                    }
+                    return;   // the original stops at the first entity found, paid or not
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ resistance (every 10 ticks)
+
+    /**
+     * The player's health is pinned at what it was when playing began: with a stored value, a payment sets health back to it, whether it
+     * fell or rose (the original's code let it rise; the user chose the research text). The first call stores it.
+     */
+    public static void resistance(ServerLevel level, Player player, ItemStack stack) {
+        Float frozen = stack.get(TBDataComponents.FROZEN_HEALTH.get());
+        if (frozen == null) {
+            stack.set(TBDataComponents.FROZEN_HEALTH.get(), player.getHealth());
+        } else if (pay(stack, UkuleleVariant.RESISTANCE)) {
+            // user deviation (2026-11-28, follow the research text): pinned both ways, a heal never raises the held value
+            if (player.getHealth() != frozen) {
+                player.setHealth(frozen);
+            }
+        }
+    }
+
+    /** Playing stopped: the held health is forgotten. */
+    public static void releaseResistance(ItemStack stack) {
+        stack.remove(TBDataComponents.FROZEN_HEALTH.get());
+    }
+
+    // ------------------------------------------------------------------ buffing (every 100 ticks)
+
+    /** Each player within 4 gets strength, speed, haste, night vision, water breathing and regeneration for 600 ticks (+600 if present). */
+    public static void buffing(ServerLevel level, Player player, ItemStack stack) {
+        List<Holder<MobEffect>> effects = List.of(MobEffects.DAMAGE_BOOST, MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED, MobEffects.NIGHT_VISION,
+                MobEffects.WATER_BREATHING, MobEffects.REGENERATION);
+        for (Player p : level.getEntitiesOfClass(Player.class, around(player, 4.0D, 4.0D))) {
+            if (pay(stack, UkuleleVariant.BUFFING)) {
+                for (Holder<MobEffect> effect : effects) {
+                    giveOrExtend(p, effect, 600);
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ confusion (every 20 ticks)
+
+    /**
+     * The first entity on the look line within 8: an animal is hurt for 0 damage, a monster takes a random creature within 16 (6
+     * vertically) as its attacker, a player gets blindness and nausea for 100 ticks. One payment, spent on the first entity found.
+     */
+    public static void confusion(ServerLevel level, Player player, ItemStack stack) {
+        Vec3 look = player.getLookAngle();
+        for (int i = 1; i <= 8; i++) {
+            double x = look.x * i + player.getX();
+            double y = look.y * i + player.getY() + player.getEyeHeight();
+            double z = look.z * i + player.getZ();
+            AABB box = new AABB(x - 0.5D, y - 0.5D, z - 0.5D, x + 0.5D, y + 0.5D, z + 0.5D);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box)) {
+                if (e != player && e.isAlive()) {
+                    if (pay(stack, UkuleleVariant.CONFUSION)) {
+                        if (e instanceof Animal animal) {
+                            animal.hurt(level.damageSources().playerAttack(player), 0.0F);
+                        }
+                        if (e instanceof Enemy) {
+                            AABB near = new AABB(e.getX() - 16.0D, e.getY() - 6.0D, e.getZ() - 16.0D, e.getX() + 16.0D, e.getY() + 6.0D, e.getZ() + 16.0D);
+                            List<LivingEntity> others = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class, near));
+                            others.remove(player);
+                            others.remove(e);
+                            if (!others.isEmpty()) {
+                                LivingEntity other = others.get(level.random.nextInt(others.size()));
+                                e.setLastHurtByMob(other);
+                                e.setLastHurtMob(other);
+                            }
+                        }
+                        if (e instanceof Player) {
+                            e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0, true, false));
+                            e.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0, true, false));
+                        }
+                    }
+                    return;
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ growth (every 10 ticks)
+
+    /** Random-ticks the plants found by 64 tries within 6 blocks of the player at the player's height; one payment for the whole pulse. */
+    public static void growth(ServerLevel level, Player player, ItemStack stack) {
+        if (!pay(stack, UkuleleVariant.GROWTH)) {
+            return;
+        }
+        RandomSource random = level.random;
+        for (int i = 0; i < 64; i++) {
+            int dx = Mth.floor(player.getX() + (random.nextDouble() - random.nextDouble()) * 6.0D);
+            int dy = Mth.floor(player.getY());
+            int dz = Mth.floor(player.getZ() + (random.nextDouble() - random.nextDouble()) * 6.0D);
+            BlockPos pos = new BlockPos(dx, dy, dz);
+            BlockState state = level.getBlockState(pos);
+            if (isPlant(state.getBlock())) {
+                state.randomTick(level, pos, random);
+            }
+        }
+    }
+
+    /** The original's {@code IPlantable} (gone in 1.21): bushes (crops, saplings, flowers, stems, grass), sugar cane and cactus. */
+    public static boolean isPlant(Block block) {
+        return block instanceof BushBlock || block instanceof SugarCaneBlock || block instanceof CactusBlock;
+    }
+
+    // ------------------------------------------------------------------ love (every 10 ticks)
+
+    /** One random animal within 16 (4 vertically) that is not in love falls in love with the player; one payment per pulse. */
+    public static void love(ServerLevel level, Player player, ItemStack stack) {
+        if (!pay(stack, UkuleleVariant.LOVE)) {
+            return;
+        }
+        List<Animal> animals = new ArrayList<>(level.getEntitiesOfClass(Animal.class, around(player, 16.0D, 4.0D)));
+        animals.removeIf(a -> a.isInLove() || !a.isAlive());
+        if (!animals.isEmpty()) {
+            animals.get(level.random.nextInt(animals.size())).setInLove(player);
+        }
+    }
+}

@@ -1,0 +1,141 @@
+{
+  "loader": "neoforge:obj",
+  "model": "thaumicbases:models/item/ukulele.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "textures": {
+    "base": "thaumicbases:item/ukulele_base",
+    "strings": "thaumicbases:item/ukulele_strings",
+    "handle": "thaumicbases:item/ukulele_handle",
+    "particle": "thaumicbases:item/ukulele_base"
+  },
+  "display": {
+    "gui": {
+      "translation": [
+        0.5,
+        -0.5,
+        -1.1
+      ],
+      "rotation": [
+        90,
+        45,
+        0
+      ],
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18,
+        0.18,
+        0.18
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    "firstperson_righthand": {
+      "translation": [
+        -1.64,
+        0.295,
+        -4.193
+      ],
+      "rotation": [
+        25.02,
+        33.61,
+        25.38
+      ],
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "firstperson_lefthand": {
+      "translation": [
+        -1.64,
+        0.295,
+        -4.193
+      ],
+      "rotation": [
+        25.02,
+        33.61,
+        25.38
+      ],
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "thirdperson_righthand": {
+      "translation": [
+        -1.496,
+        0.986,
+        -3.678
+      ],
+      "rotation": [
+        -164.99,
+        -0.0,
+        -90.0
+      ],
+      "scale": [
+        0.17,
+        0.17,
+        0.17
+      ]
+    },
+    "thirdperson_lefthand": {
+      "translation": [
+        -1.496,
+        0.986,
+        -3.678
+      ],
+      "rotation": [
+        -164.99,
+        -0.0,
+        -90.0
+      ],
+      "scale": [
+        0.17,
+        0.17,
+        0.17
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "thaumicbases:playing": 1
+      },
+      "model": "thaumicbases:item/ukulele_played"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumicbases:simple_ukulele"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:bath_salts"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:purifying_bucket"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:bath_salts"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:purifying_bucket"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 36
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 12
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:ukulele_calming",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:calming_ukulele"
+  }
+}

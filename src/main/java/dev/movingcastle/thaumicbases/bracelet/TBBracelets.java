@@ -36,6 +36,10 @@ public final class TBBracelets {
         add("gold", 15, "thaumaturge:gold", GOLD, GOLD, Rarity.COMMON, null, false);
         add("greatwood", 17, "thaumaturge:gold", "thaumaturge:block/plank_greatwood", GOLD, Rarity.COMMON, null, false);
         // 1.3 ItemCastingBracelet.java:51,182: the thaumium bracelet has the thauminite cap (registered in TBMaterials.CAPS)
+        // B4 (1.8.9 meta 3): decision D1 A the brass cap (0.95, craft cost 4), D2 A the aura draw (1 vis per 20 ticks, the host vis amulet's
+        // step), capacity 18 between greatwood 17 and thaumium 20 (1.8.9's 90 sat between greatwood 80 and thaumium 100). Greatwood rod: no recharge.
+        // The band is Create's brass block; the kind is always registered, the cap recipe and research load only with Create (D3 A).
+        addBrass();
         add("thaumium", 20, "thaumicbases:thauminite", THAUMIUM, GOLD, Rarity.COMMON, new WandRodPrimalOnUpdate(), false);
         add("silverwood", 23, "thaumaturge:thaumium", "thaumaturge:block/plank_silverwood", THAUMIUM, Rarity.UNCOMMON, null, false);
         add("reed", 23, "thaumaturge:thaumium", "thaumicbases:block/sugarcaneblock", THAUMIUM, Rarity.UNCOMMON,
@@ -55,6 +59,16 @@ public final class TBBracelets {
     }
 
     private TBBracelets() {
+    }
+
+    /** Ticks between the brass bracelet's aura draws (decision D2 A). */
+    public static final int BRASS_DRAW_INTERVAL = 20;
+    private static final String BRASS = "create:block/brass_block";
+
+    private static void addBrass() {
+        BraceletKind kind = BraceletKind.builder(ThaumicBases.id("brass")).capacity(18).cap("thaumicbases:brass").band(BRASS).rim(BRASS)
+                .rarity(Rarity.COMMON).auraDraw(BRASS_DRAW_INTERVAL).build();
+        ITEMS.put(kind, BraceletApi.register(TBItems.ITEMS, RODS, kind));
     }
 
     private static void add(String id, int capacity, String cap, String band, String rim, Rarity rarity,

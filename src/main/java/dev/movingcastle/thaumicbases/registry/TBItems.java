@@ -6,7 +6,15 @@ import dev.movingcastle.thaumicbases.item.MortarItem;
 import dev.movingcastle.thaumicbases.item.SmokingPipeItem;
 import dev.movingcastle.thaumicbases.item.ThauminiteArmorItem;
 import dev.movingcastle.thaumicbases.item.ThauminiteCompassItem;
+import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
+import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWandCap;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import dev.movingcastle.thaumicbases.item.CrystalClusterItem;
+import dev.movingcastle.thaumicbases.item.UkuleleItem;
+import dev.movingcastle.thaumicbases.ukulele.UkuleleVariant;
+import net.minecraft.world.item.Rarity;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
@@ -76,6 +84,28 @@ public final class TBItems {
     public static final DeferredItem<ThauminiteCompassItem> THAUMINITE_COMPASS = ITEMS.registerItem("thauminite_compass",
             ThauminiteCompassItem::new);
 
+    // ---- B4 (1.8.9): brass cap, crystal clusters, ukuleles
+    public static final DeferredItem<ItemWandCap> WAND_CAP_BRASS = ITEMS.registerItem("wand_cap_brass",
+            p -> new ItemWandCap(p, TBMaterials.CAP_BRASS));
+    public static final Map<CrystalClusterItem.Kind, DeferredItem<CrystalClusterItem>> CLUSTERS = new EnumMap<>(CrystalClusterItem.Kind.class);
+    public static final Map<UkuleleVariant, DeferredItem<UkuleleItem>> UKULELES = new EnumMap<>(UkuleleVariant.class);
+    static {
+        for (CrystalClusterItem.Kind k : CrystalClusterItem.Kind.values()) {
+            CLUSTERS.put(k, ITEMS.registerItem(k.itemPath(), p -> new CrystalClusterItem(k, p)));
+        }
+        for (UkuleleVariant v : UkuleleVariant.values()) {
+            UKULELES.put(v, ITEMS.registerItem(v.itemPath(), p -> new UkuleleItem(v, p.stacksTo(1).rarity(Rarity.RARE))));
+        }
+    }
+
+    /** The ukuleles' host charge profile (decision D4 A: one pool of 300 vis), set as a default component once the host's registered. */
+    public static void defaultComponents(ModifyDefaultComponentsEvent event) {
+        ChargeProfile profile = new ChargeProfile(UkuleleVariant.CAPACITY, ChargeDisplay.ALWAYS);
+        for (DeferredItem<UkuleleItem> item : UKULELES.values()) {
+            event.modify(item.get(), b -> b.set(TTDataComponents.RECHARGEABLE.get(), profile));
+        }
+    }
+
     private static DeferredItem<Item> armour(String id, ArmorItem.Type type) {
         return ITEMS.registerItem(id, p -> new ThauminiteArmorItem(TBMaterials.ARMOR, type,
                 p.durability(type.getDurability(TBMaterials.ARMOR_DURABILITY_FACTOR))));
@@ -90,7 +120,9 @@ public final class TBItems {
         out.addAll(TBBracelets.items());
         out.addAll(List.of(THAUMINITE_NUGGET, THAUMINITE_INGOT, THAUMINITE_BLOCK, THAUMINITE_SWORD, THAUMINITE_PICKAXE, THAUMINITE_AXE,
                 THAUMINITE_SHOVEL, THAUMINITE_HOE, THAUMINITE_SHEARS, THAUMINITE_HELMET, THAUMINITE_CHESTPLATE, THAUMINITE_LEGGINGS,
-                THAUMINITE_BOOTS, WAND_CAP_THAUMINITE, THAUMINITE_COMPASS));
+                THAUMINITE_BOOTS, WAND_CAP_THAUMINITE, THAUMINITE_COMPASS, WAND_CAP_BRASS));
+        out.addAll(CLUSTERS.values());
+        out.addAll(UKULELES.values());
         return out;
     }
 

@@ -1,0 +1,63 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumicbases:simple_ukulele"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:focus_1"
+    },
+    {
+      "item": "thaumaturge:crystal_aer"
+    },
+    {
+      "item": "thaumaturge:mirror_essentia"
+    },
+    {
+      "item": "thaumaturge:crystal_ignis"
+    },
+    {
+      "item": "thaumaturge:focus_1"
+    },
+    {
+      "item": "thaumaturge:crystal_aer"
+    },
+    {
+      "item": "thaumicbases:fire_crystal_cluster"
+    },
+    {
+      "item": "thaumaturge:crystal_ignis"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 36
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 24
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:ukulele_electric",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:electric_ukulele"
+  }
+}

@@ -1,6 +1,9 @@
 package dev.movingcastle.thaumicbases.client;
 
 import dev.movingcastle.thaumicbases.ThaumicBases;
+import dev.movingcastle.thaumicbases.item.CrystalClusterItem;
+import dev.movingcastle.thaumicbases.registry.TBItems;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.neoforged.api.distmarker.Dist;
@@ -27,13 +30,81 @@ public final class TBClient {
         event.registerAboveAll(ThaumicBases.id("bracelet_radial"), new BraceletRadial());
     }
 
+    /** Tint of the host's gold cap icon that makes it brass (B4: the same item type as the host's, referenced and tinted). */
+    public static final int BRASS_TINT = 0xD8CFA0;
+
+    /** Crystal clusters: one grey sprite tinted with the aspect colour; the mixed one fades through the six primals and vitium. */
+    @SubscribeEvent
+    public static void itemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tint) -> tint == 0 ? 0xFF000000 | BRASS_TINT : -1, TBItems.WAND_CAP_BRASS.get());
+        for (CrystalClusterItem.Kind kind : CrystalClusterItem.Kind.values()) {
+            if (kind == CrystalClusterItem.Kind.MIXED) {
+                event.register((stack, tint) -> tint == 0 ? 0xFF000000 | mixedColor(System.currentTimeMillis()) : -1, TBItems.CLUSTERS.get(kind).get());
+            } else {
+                event.register((stack, tint) -> tint == 0 ? 0xFF000000 | kind.color : -1, TBItems.CLUSTERS.get(kind).get());
+            }
+        }
+    }
+
+    /** {@code ItemShardCluster.getColorFromItemStack} (meta 6): each second the next of fire, water, earth, air, order, entropy, flux, blended over it. */
+    public static int mixedColor(long millis) {
+        int[] colors = {CrystalClusterItem.Kind.FIRE.color, CrystalClusterItem.Kind.WATER.color, CrystalClusterItem.Kind.EARTH.color,
+                CrystalClusterItem.Kind.AIR.color, CrystalClusterItem.Kind.ORDER.color, CrystalClusterItem.Kind.ENTROPY.color,
+                CrystalClusterItem.Kind.TAINTED.color};
+        int index = (int) (millis / 1000L % 7L);
+        int previous = index == 0 ? 6 : index - 1;
+        double blend = (millis / 10L % 100L) / 100.0D;
+        int now = colors[index];
+        int before = colors[previous];
+        int out = 0;
+        for (int shift = 16; shift >= 0; shift -= 8) {
+            double c = ((now >> shift) & 0xFF) / 255.0D;
+            double p = ((before >> shift) & 0xFF) / 255.0D;
+            out |= ((int) ((p * (1.0D - blend) + c * blend) * 255.0D)) << shift;
+        }
+        return out;
+    }
+
     /** Bracelets on the wrists, held or worn ({@link BraceletArmLayer}), for both player models. */
     @SubscribeEvent
     public static void playerLayers(EntityRenderersEvent.AddLayers event) {
         for (PlayerSkin.Model skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
                 renderer.addLayer(new BraceletArmLayer(renderer));
+                renderer.addLayer(new UkuleleBodyLayer(renderer));
             }
         }
+    }
+
+    private static net.minecraft.world.item.Item[] ukuleles() {
+        return TBItems.UKULELES.values().stream().map(net.neoforged.neoforge.registries.DeferredItem::get)
+                .toArray(net.minecraft.world.item.Item[]::new);
+    }
+
+    /** A ukulele being played puts both arms in the playing pose ({@link UkuleleArmPose}), for every player this client draws. */
+    @SubscribeEvent
+    public static void ukuleleExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+        event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.model.HumanoidModel.ArmPose getArmPose(net.minecraft.world.entity.LivingEntity entity,
+                    net.minecraft.world.InteractionHand hand, net.minecraft.world.item.ItemStack stack) {
+                return entity.isUsingItem() && entity.getUsedItemHand() == hand ? UkuleleArmPose.PLAY.getValue() : null;
+            }
+        }, ukuleles());
+    }
+
+    /**
+     * Item property {@code thaumicbases:playing}: 1 for the ukulele its holder is playing. The item models switch on it to a copy with
+     * no size in the hand, because {@link UkuleleBodyLayer} draws the played instrument across the chest.
+     */
+    @SubscribeEvent
+    public static void ukuleleProperty(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            for (net.minecraft.world.item.Item item : ukuleles()) {
+                net.minecraft.client.renderer.item.ItemProperties.register(item, ThaumicBases.id("playing"),
+                        (net.minecraft.client.renderer.item.ClampedItemPropertyFunction) (stack, level, entity, seed) ->
+                                entity != null && entity.isUsingItem() && entity.getItemInHand(entity.getUsedItemHand()) == stack ? 1.0F : 0.0F);
+            }
+        });
     }
 }

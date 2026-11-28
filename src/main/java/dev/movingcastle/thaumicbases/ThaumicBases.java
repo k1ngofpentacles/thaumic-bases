@@ -5,6 +5,8 @@ import dev.movingcastle.thaumicbases.bracelet.TBBracelets;
 import dev.movingcastle.thaumicbases.network.TBNetwork;
 import dev.movingcastle.thaumicbases.registry.TBBlocks;
 import dev.movingcastle.thaumicbases.registry.TBCreativeTabs;
+import dev.movingcastle.thaumicbases.registry.TBDataComponents;
+import dev.movingcastle.thaumicbases.registry.TBSounds;
 import dev.movingcastle.thaumicbases.registry.TBItems;
 import dev.movingcastle.thaumicbases.registry.TBMaterials;
 import net.minecraft.resources.ResourceLocation;
@@ -29,7 +31,10 @@ public final class ThaumicBases {
         TBMaterials.ARMOR_MATERIALS.register(modBus);
         TBMaterials.CAPS.register(modBus);
         TBBracelets.RODS.register(modBus);
+        TBDataComponents.COMPONENTS.register(modBus);
+        TBSounds.SOUNDS.register(modBus);
         modBus.addListener(BraceletApi::defaultComponents);
+        modBus.addListener(TBItems::defaultComponents);
         modBus.addListener(TBNetwork::register);
         TBCreativeTabs.TABS.register(modBus);
     }
