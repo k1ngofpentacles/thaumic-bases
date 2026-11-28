@@ -1,0 +1,48 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.cap_thauminite.title",
+  "parents": [
+    "thaumicbases:thauminite"
+  ],
+  "column": 10,
+  "row": -2,
+  "icons": [
+    "thaumicbases:wand_cap_thauminite"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.cap_thauminite.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.cap_thauminite.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/wand_cap_thauminite"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -19,8 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Thaumic Bases' thirteen casting bracelets (1.3's {@code ItemCastingBracelet}, {@code TBItems.java:196-213}). Capacities and
  * caps are the original's; the recharge is the host's {@link WandRodPrimalOnUpdate}, as 1.3's rods carried it (the thaumium, void and
- * primal rods restore all primals, the elemental ones one primal). Until B3 adds the thauminite cap, the thaumium bracelet uses the
- * thaumium cap.
+ * primal rods restore all primals, the elemental ones one primal). The thaumium bracelet carries the thauminite cap (B3).
  */
 public final class TBBracelets {
     public static final DeferredRegister<WandRod> RODS = DeferredRegister.create(WandRod.REGISTRY_KEY, ThaumicBases.MODID);
@@ -36,7 +35,8 @@ public final class TBBracelets {
         add("iron", 10, "thaumaturge:iron", IRON, IRON, Rarity.COMMON, null, false);
         add("gold", 15, "thaumaturge:gold", GOLD, GOLD, Rarity.COMMON, null, false);
         add("greatwood", 17, "thaumaturge:gold", "thaumaturge:block/plank_greatwood", GOLD, Rarity.COMMON, null, false);
-        add("thaumium", 20, "thaumaturge:thaumium", THAUMIUM, GOLD, Rarity.COMMON, new WandRodPrimalOnUpdate(), false);
+        // 1.3 ItemCastingBracelet.java:51,182: the thaumium bracelet has the thauminite cap (registered in TBMaterials.CAPS)
+        add("thaumium", 20, "thaumicbases:thauminite", THAUMIUM, GOLD, Rarity.COMMON, new WandRodPrimalOnUpdate(), false);
         add("silverwood", 23, "thaumaturge:thaumium", "thaumaturge:block/plank_silverwood", THAUMIUM, Rarity.UNCOMMON, null, false);
         add("reed", 23, "thaumaturge:thaumium", "thaumicbases:block/sugarcaneblock", THAUMIUM, Rarity.UNCOMMON,
                 new WandRodPrimalOnUpdate(TTAspects.AER), false);

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:ingots/thauminite"
+    },
+    {
+      "tag": "c:ingots/thauminite"
+    },
+    {
+      "tag": "c:ingots/thauminite"
+    },
+    {
+      "tag": "c:ingots/thauminite"
+    },
+    {
+      "tag": "c:ingots/thauminite"
+    },
+    {
+      "tag": "c:ingots/thauminite"
+    },
+    {
+      "tag": "c:ingots/thauminite"
+    },
+    {
+      "tag": "c:ingots/thauminite"
+    },
+    {
+      "tag": "c:ingots/thauminite"
+    }
+  ],
+  "result": {
+    "id": "thaumicbases:thauminite_block",
+    "count": 1
+  }
+}

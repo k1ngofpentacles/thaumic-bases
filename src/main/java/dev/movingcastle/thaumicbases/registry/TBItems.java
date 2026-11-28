@@ -4,6 +4,19 @@ import dev.movingcastle.thaumicbases.ThaumicBases;
 import dev.movingcastle.thaumicbases.bracelet.TBBracelets;
 import dev.movingcastle.thaumicbases.item.MortarItem;
 import dev.movingcastle.thaumicbases.item.SmokingPipeItem;
+import dev.movingcastle.thaumicbases.item.ThauminiteArmorItem;
+import dev.movingcastle.thaumicbases.item.ThauminiteCompassItem;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWandCap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DiggerItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShearsItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
 import dev.movingcastle.thaumicbases.item.TobaccoItem;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -37,6 +50,37 @@ public final class TBItems {
     public static final DeferredItem<SmokingPipeItem> SILVERWOOD_PIPE = ITEMS.register("silverwood_pipe",
             () -> new SmokingPipeItem(true, new Item.Properties()));
 
+    // ---- B3: thauminite (1.3's TBItems.java:48-79, 205-206; the compass is 1.8.9's)
+    public static final DeferredItem<Item> THAUMINITE_NUGGET = ITEMS.registerSimpleItem("thauminite_nugget", new Item.Properties());
+    public static final DeferredItem<Item> THAUMINITE_INGOT = ITEMS.registerSimpleItem("thauminite_ingot", new Item.Properties());
+    public static final DeferredItem<BlockItem> THAUMINITE_BLOCK = ITEMS.registerSimpleBlockItem(TBBlocks.THAUMINITE_BLOCK);
+    // Attribute shape as the host's thaumium tools (TTItems.java:244-260).
+    public static final DeferredItem<Item> THAUMINITE_SWORD = ITEMS.registerItem("thauminite_sword",
+            p -> new SwordItem(TBMaterials.TOOL, p.attributes(SwordItem.createAttributes(TBMaterials.TOOL, 3.0F, -2.4F))));
+    public static final DeferredItem<Item> THAUMINITE_PICKAXE = ITEMS.registerItem("thauminite_pickaxe",
+            p -> new PickaxeItem(TBMaterials.TOOL, p.attributes(DiggerItem.createAttributes(TBMaterials.TOOL, 1.0F, -2.8F))));
+    public static final DeferredItem<Item> THAUMINITE_AXE = ITEMS.registerItem("thauminite_axe",
+            p -> new AxeItem(TBMaterials.TOOL, p.attributes(DiggerItem.createAttributes(TBMaterials.TOOL, 4.5F, -3.0F))));
+    public static final DeferredItem<Item> THAUMINITE_SHOVEL = ITEMS.registerItem("thauminite_shovel",
+            p -> new ShovelItem(TBMaterials.TOOL, p.attributes(DiggerItem.createAttributes(TBMaterials.TOOL, 1.5F, -3.0F))));
+    public static final DeferredItem<Item> THAUMINITE_HOE = ITEMS.registerItem("thauminite_hoe",
+            p -> new HoeItem(TBMaterials.TOOL, p.attributes(HoeItem.createAttributes(TBMaterials.TOOL, -3.0F, 0.0F))));
+    public static final DeferredItem<Item> THAUMINITE_SHEARS = ITEMS.registerItem("thauminite_shears",
+            p -> new ShearsItem(p.durability(TBMaterials.TOOL_DURABILITY).component(DataComponents.TOOL, ShearsItem.createToolProperties())));
+    public static final DeferredItem<Item> THAUMINITE_HELMET = armour("thauminite_helmet", ArmorItem.Type.HELMET);
+    public static final DeferredItem<Item> THAUMINITE_CHESTPLATE = armour("thauminite_chestplate", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<Item> THAUMINITE_LEGGINGS = armour("thauminite_leggings", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<Item> THAUMINITE_BOOTS = armour("thauminite_boots", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_THAUMINITE = ITEMS.registerItem("wand_cap_thauminite",
+            p -> new ItemWandCap(p, TBMaterials.CAP));
+    public static final DeferredItem<ThauminiteCompassItem> THAUMINITE_COMPASS = ITEMS.registerItem("thauminite_compass",
+            ThauminiteCompassItem::new);
+
+    private static DeferredItem<Item> armour(String id, ArmorItem.Type type) {
+        return ITEMS.registerItem(id, p -> new ThauminiteArmorItem(TBMaterials.ARMOR, type,
+                p.durability(type.getDurability(TBMaterials.ARMOR_DURABILITY_FACTOR))));
+    }
+
     /** Creative tab order. */
     public static List<DeferredItem<? extends Item>> inTabOrder() {
         List<DeferredItem<? extends Item>> out = new ArrayList<>(List.of(TOBACCO_SEEDS, TOBACCO_LEAVES, MORTAR));
@@ -44,6 +88,9 @@ public final class TBItems {
         out.add(GREATWOOD_PIPE);
         out.add(SILVERWOOD_PIPE);
         out.addAll(TBBracelets.items());
+        out.addAll(List.of(THAUMINITE_NUGGET, THAUMINITE_INGOT, THAUMINITE_BLOCK, THAUMINITE_SWORD, THAUMINITE_PICKAXE, THAUMINITE_AXE,
+                THAUMINITE_SHOVEL, THAUMINITE_HOE, THAUMINITE_SHEARS, THAUMINITE_HELMET, THAUMINITE_CHESTPLATE, THAUMINITE_LEGGINGS,
+                THAUMINITE_BOOTS, WAND_CAP_THAUMINITE, THAUMINITE_COMPASS));
         return out;
     }
 

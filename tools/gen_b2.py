@@ -6,7 +6,7 @@ Original sources: TBThaumonomicon.java:1270-1432 (recipes), :2768-2992 (research
 :1433-1436 (primal bracelet warp), ItemCastingBracelet.java:30-77.
 TC4 -> Thaumaturge: shards -> essentia crystals of the aspect (the host's own rod recipes do the same), balanced shard / mixed cluster
 -> the c:balanced_* tags (as Gadomancy), itemResource 2 -> ingot_thaumium, 14 -> salis_mundus, 15 -> primal_charm, thaumium cap -> wand_cap_thaumium
-(the thauminite cap is B3), TB void rod / void dust block / crystal block -> as Concilium's translation of the same void bracelet recipe.
+(the thaumium bracelet takes the thauminite cap, B3), TB void rod / void dust block / crystal block -> as Concilium's translation of the same void bracelet recipe.
 """
 import os
 import sys
@@ -35,9 +35,9 @@ arcane_shaped('gold_bracelet', 'gold_bracelet', ['CIC', 'N N'],
               {'C': it('wand_cap_gold'), 'I': it('minecraft:gold_ingot'), 'N': it('minecraft:gold_nugget')}, primals(5), 'gold_bracelet')
 arcane_shaped('greatwood_bracelet', 'greatwood_bracelet', ['CIC', 'I I'],
               {'C': it('wand_cap_gold'), 'I': it('log_greatwood')}, primals(25), 'greatwood_bracelet')
-# thauminite caps -> thaumium caps until B3 (spec call 2); itemResource 2 thaumium ingot, 14 salis mundus
+# the thauminite cap (B3, spec lane call 3); itemResource 2 thaumium ingot, 14 salis mundus
 arcane_shaped('thaumium_bracelet', 'thaumium_bracelet', ['CIC', 'INI', 'N N'],
-              {'C': it('wand_cap_thaumium'), 'I': it('ingot_thaumium'), 'N': it('salis_mundus')}, primals(25), 'thaumium_bracelet')
+              {'C': it(f'{NS}:wand_cap_thauminite'), 'I': it('ingot_thaumium'), 'N': it('salis_mundus')}, primals(25), 'thaumium_bracelet')
 infusion('silverwood_bracelet', 'silverwood_bracelet', primals(17) + [('praecantatio', 17)], it('wand_rod_silverwood'),
          [CAP_TH, BAL_SHARD, it('log_silverwood'), BAL_CLUSTER] * 2, 5, 'silverwood_bracelet')
 # Concilium's translation of the same recipe (TB void rod -> void ingot, void dust block -> salis mundus, itemResource 16 -> void nugget,

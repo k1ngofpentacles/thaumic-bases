@@ -1,0 +1,50 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.thauminite_compass.title",
+  "parents": [
+    "thaumicbases:thauminite",
+    "~thaumaturge:infusion"
+  ],
+  "column": 11,
+  "row": 0,
+  "icons": [
+    "thaumicbases:thauminite_compass"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.thauminite_compass.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.thauminite_compass.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/thauminite_compass"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

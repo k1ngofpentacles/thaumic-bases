@@ -1,0 +1,4 @@
+item.tb.spawnerCompass.name=Thauminite Compass
+tc.research_name.TB.SpawnerCompass=Thauminite Compass
+tc.research_text.TB.SpawnerCompass=A guide to the danger
+tb.rec.sc.page.0=You have been studying the properties of that Sinister Lodestone. To be more specific - it's ability to 'guide' you towards sinister nodes. Maybe it can be slightly modified to make it show you the way to something else? By adding some thauminite to it's construction you were able to create a very interesting device, that if held in your hand will show you the way to the nearest monster spawner! Sure, it's 'guide' might not be the most convinient, but it is much better than nothing. Keep in mind, that it will only detect 'loaded' spawners - this item might be useless if you are playing on a < 2 render distance. Or it might not be.

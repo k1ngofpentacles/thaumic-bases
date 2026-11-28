@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumicbases:thauminite_block"
+    }
+  ],
+  "result": {
+    "id": "thaumicbases:thauminite_ingot",
+    "count": 9
+  }
+}

@@ -19,6 +19,11 @@ public final class TBBlocks {
             () -> new TobaccoCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks()
                     .instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
 
+    /** B3: the thauminite block (the original's iron material: hardness 5, resistance 6, needs an iron tool). */
+    public static final DeferredBlock<Block> THAUMINITE_BLOCK = BLOCKS.register("thauminite_block",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(5.0F, 6.0F)
+                    .sound(SoundType.METAL).requiresCorrectToolForDrops()));
+
     private TBBlocks() {
     }
 }

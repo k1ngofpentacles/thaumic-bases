@@ -6,6 +6,7 @@ import dev.movingcastle.thaumicbases.network.TBNetwork;
 import dev.movingcastle.thaumicbases.registry.TBBlocks;
 import dev.movingcastle.thaumicbases.registry.TBCreativeTabs;
 import dev.movingcastle.thaumicbases.registry.TBItems;
+import dev.movingcastle.thaumicbases.registry.TBMaterials;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -25,10 +26,17 @@ public final class ThaumicBases {
         TBBracelets.init();   // registers the 13 bracelets and their rods before the registers are wired
         TBBlocks.BLOCKS.register(modBus);
         TBItems.ITEMS.register(modBus);
+        TBMaterials.ARMOR_MATERIALS.register(modBus);
+        TBMaterials.CAPS.register(modBus);
         TBBracelets.RODS.register(modBus);
         modBus.addListener(BraceletApi::defaultComponents);
         modBus.addListener(TBNetwork::register);
         TBCreativeTabs.TABS.register(modBus);
+    }
+
+    /** An id in the common ({@code c:}) namespace, for the convention tags. */
+    public static ResourceLocation cid(String path) {
+        return ResourceLocation.fromNamespaceAndPath("c", path);
     }
 
     public static ResourceLocation id(String path) {

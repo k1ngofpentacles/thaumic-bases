@@ -86,6 +86,34 @@ for kind, cap in BRACELETS:
         L[f'research.{NS}.{name}.stage_1'] = join(o('tb.rec.bracelet.iron.page.1'), o('tb.rec.bracelet.iron.page.2'), recipe)
     else:
         L[f'research.{NS}.{name}.stage_1'] = recipe
+# ---------------------------------------------------------------- B3: thauminite and the compass
+old18 = {}
+for line in open('tools/original/en_US_tb18.lang', encoding='utf-8'):   # Thaumic Bases 1.8.9 (the compass), CC BY 3.0
+    line = line.rstrip('\r\n')
+    if '=' in line and not line.startswith('#'):
+        k, v = line.split('=', 1); old18[k.strip()] = v
+L[f'block.{NS}.thauminite_block'] = o('tile.thauminiteBlock.name')
+L[f'item.{NS}.thauminite_nugget'] = o('item.resourcenuggetthauminite.name')
+L[f'item.{NS}.thauminite_ingot'] = o('item.resourcethauminite.thauminite_ingot.name')
+for n, k in (('axe', 'Axe'), ('hoe', 'Hoe'), ('shovel', 'Shovel'), ('sword', 'Sword'), ('shears', 'Shears'), ('pickaxe', 'Pickaxe'),
+             ('helmet', 'Helmet'), ('chestplate', 'Chest'), ('leggings', 'Legs'), ('boots', 'Boots')):
+    L[f'item.{NS}.thauminite_{n}'] = o(f'item.thauminite{k}.name')
+L[f'item.{NS}.wand_cap_thauminite'] = o('item.resourcethauminite.wand_cap_thauminite.name')
+L['wand.thaumaturge.cap.thauminite'] = o('item.Wand.thauminite.cap')    # the host names a wand by the cap id's path
+L[f'item.{NS}.thauminite_compass'] = old18['item.tb.spawnerCompass.name']
+title('thauminite', 'TB.Thauminite')
+L[f'research.{NS}.thauminite.stage_0'] = join(sub('TB.Thauminite'), o('tb.rec.thauminite.page.0'))
+L[f'research.{NS}.thauminite.stage_1'] = ('The recipes: a crucible holding one of each primal, 8 vitreus and 2 fabrico, with a thaumium ingot thrown in, '
+    'makes 8 nuggets (some of the thaumium is lost). Nine nuggets make an ingot, nine ingots a block. In the arcane workbench, ingots '
+    'and sticks make the axe, hoe, shovel, sword and pickaxe, ingots alone the shears, helmet, chestplate, leggings and boots.')
+title('cap_thauminite', 'CAP_thauminite')
+L[f'research.{NS}.cap_thauminite.stage_0'] = join(sub('CAP_thauminite'), o('tb.rec.capthauminite.page.0'))
+L[f'research.{NS}.cap_thauminite.stage_1'] = ('In the arcane workbench: thauminite nuggets across the top and on both sides of the middle row, and Salis Mundus '
+    'in the centre and across the bottom.')
+L[f'research.{NS}.thauminite_compass.title'] = old18['tc.research_name.TB.SpawnerCompass']
+L[f'research.{NS}.thauminite_compass.stage_0'] = join(old18['tc.research_text.TB.SpawnerCompass'], old18['tb.rec.sc.page.0'])
+L[f'research.{NS}.thauminite_compass.stage_1'] = ('An infusion: a Lodestone in the centre; around it four thauminite ingots, two compasses and two '
+    'Salis Mundus, alternating.')
 L[f'item.{NS}.casting_bracelet.desc'] = 'Worn or in the shield slot: cast key (V) casts. In hand: a wand'
 L[f'item.{NS}.casting_bracelet.volley'] = 'Casts instant spells ten at once, at triple cooldown'
 L[f'key.categories.{NS}'] = 'Thaumic Bases'

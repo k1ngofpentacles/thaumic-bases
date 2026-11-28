@@ -1,0 +1,51 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "##",
+    "#|",
+    " |"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumicbases:thauminite_ingot"
+    },
+    "|": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "vis": 90,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    }
+  ],
+  "research": {
+    "entry": "thaumicbases:thauminite",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:thauminite_axe"
+  }
+}

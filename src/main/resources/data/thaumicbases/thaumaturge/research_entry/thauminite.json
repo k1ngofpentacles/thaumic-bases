@@ -1,0 +1,66 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.thauminite.title",
+  "parents": [
+    "~thaumaturge:metallurgy"
+  ],
+  "column": 9,
+  "row": 0,
+  "icons": [
+    "thaumicbases:thauminite_ingot"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.thauminite.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.thauminite.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/thauminite",
+        "thaumicbases:thauminite_ingot_from_nuggets",
+        "thaumicbases:thauminite_nugget_from_ingot",
+        "thaumicbases:thauminite_block",
+        "thaumicbases:thauminite_ingot_from_block",
+        "thaumicbases:arcane_workbench/thauminite_axe",
+        "thaumicbases:arcane_workbench/thauminite_hoe",
+        "thaumicbases:arcane_workbench/thauminite_shovel",
+        "thaumicbases:arcane_workbench/thauminite_sword",
+        "thaumicbases:arcane_workbench/thauminite_pickaxe",
+        "thaumicbases:arcane_workbench/thauminite_shears",
+        "thaumicbases:arcane_workbench/thauminite_helmet",
+        "thaumicbases:arcane_workbench/thauminite_chestplate",
+        "thaumicbases:arcane_workbench/thauminite_leggings",
+        "thaumicbases:arcane_workbench/thauminite_boots"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thaumicbases:thauminite_helmet",
+    "thaumicbases:thauminite_chestplate",
+    "thaumicbases:thauminite_leggings",
+    "thaumicbases:thauminite_boots"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "thaumicbases:thauminite_sword",
+    "thaumicbases:thauminite_pickaxe",
+    "thaumicbases:thauminite_axe",
+    "thaumicbases:thauminite_shovel",
+    "thaumicbases:thauminite_hoe",
+    "thaumicbases:thauminite_shears",
+    "thaumicbases:thauminite_helmet",
+    "thaumicbases:thauminite_chestplate",
+    "thaumicbases:thauminite_leggings",
+    "thaumicbases:thauminite_boots"
+  ]
+}

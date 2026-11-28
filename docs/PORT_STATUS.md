@@ -1,5 +1,58 @@
 # Thaumic Bases port status
 
+## B3 (0.3.0): built 2026-11-28, pack-tested (batch `bases_`), not tested in game
+
+Content: Thauminite Nugget, Ingot and Block; Thauminite sword, pickaxe, axe, shovel, hoe, shears; helmet, chestplate, leggings, boots
+(vis discount 5/2/3/1, 11 for the set); the Thauminite Cap (wand cap `thaumicbases:thauminite`, 0.85, craft cost 6) which the thaumium
+bracelet now wears; the Thauminite Compass (full 3D model; a red beam to the nearest loaded spawner while held in the main hand);
+three research entries (`thauminite` 9,0; `cap_thauminite` 10,-2; `thauminite_compass` 11,0) and 20 recipes. Design:
+`../../docs/design/tb-b3-design.md`; open decisions `tb-b3-decisions.md`.
+
+### Decisions answered by the user (2026-11-28, `docs/design/tb-b3-decisions.md`)
+- **D1 A:** the compass is infused on a vanilla `minecraft:lodestone` (the original's Sinister Lodestone has no host counterpart); its
+  research parents are `thauminite` and the hidden host `thaumaturge:infusion`. One constant at the top of `tools/gen_b3.py`.
+- **D2 A:** the compass finds mob spawners and trial spawners: block tag `thaumicbases:compass_targets` (a data change).
+
+### Lane calls (design note section 3)
+1. No Repair infusion target in the host: TC4 `IRepairable` dropped. `IRunicArmor` returned 0: nothing to port.
+2. Armour toughness 1.0 and the iron equip sound, as the host's thaumium and void armour.
+3. Thaumium bracelet: cap `thaumicbases:thauminite`, recipe takes `wand_cap_thauminite`; its research parents are unchanged.
+4. A wand with the cap is named "Thauminite Bossed" (the host builds the key from the cap id's path: `wand.thaumaturge.cap.thauminite`).
+5. Ids by the original's names; `c:` tags `ingots/thauminite`, `nuggets/thauminite`, `storage_blocks/thauminite`; `thaumaturge:wand_caps`;
+   vanilla tool and armour tags (and the `enchantable/*` tags, which is how enchantability follows them in 1.21).
+6. Item icons and the block texture are 1.3's PNGs; the cap model texture and armour layers are 1.3's; the compass model and its UV
+   texture are 1.8.9's (CC BY 3.0, `CREDITS.md`). The OBJ is recentred (+0.5) and its material renamed (marked altered).
+
+### Builder notes
+- Crucible: thaumium ingot catalyst, one of each primal, vitreus 8, fabrico 2 (the original's `Aspect.CRYSTAL`, `CRAFT`), 8 nuggets.
+- Arcane costs: tools 15 of each primal, armour and cap 25 (raw TC4 amounts, as B1 and B2 pass them to `arcane_costs`).
+- Compass infusion: instability 3 (TC4) through `instab()`; ring ingot, compass, ingot, Salis Mundus, ingot, compass, ingot, Salis Mundus.
+- Compass search: client side, chunk radius = the client's render distance, only chunks already loaded (`getChunkNow`); the first held tick
+  and every 20 ticks after it; the cache is dropped when no compass is in the main hand; no work at all on other ticks. The original
+  scanned every 20 ticks regardless of what was held (and had no radius limit beyond the loaded world).
+- Beam: host `BeamInstance` 13-argument constructor (the brief said 9), type 2, age 8, end 0.08, red, no source entity, added each tick.
+  0.3.1: checked against `ItemSpawnerCompass.java:25-61` (offset = spawner centre - eye, clamped +-10 per axis, /20; from = eye + look): the
+  code already matched, and the host beam runs source to target. Shot with the spawner left, right and behind (`tb_b3_compass_beam_left/right/behind`):
+  the stub leans toward the spawner each time. `BoreStreamInstance` is an entity-seeking particle stream (needs a target entity id), so
+  `BeamInstance` stays. The pink/orange look is colour 0xFF0000 at the host's 0.4 beam opacity, additive, over sky and grass.
+- **Deviation (user, 2026-11-28), beam reach:** "Longer reach": per-axis clamp stays 10, divisor 20 -> 6 (max offset 0.5 -> 1.67 blocks per
+  axis), not widened (end 0.08 unchanged). `CompassClient.REACH_DIVISOR`.
+- **Deviation (user, 2026-11-28), calmer flicker** ("tone down its noisiness ... less spastic"): per-tick beams kept, but a new beam every
+  2 ticks (was every tick: `BEAM_EVERY`) and age 8 -> 6 (`BEAM_AGE`), so at most three overlap (was up to eight). Start point (eye + look) unchanged.
+  Open look question: the harness's recorded frames do not show the beam (only its stills do), so flicker is unjudged; 0.3.1 frames not taken.
+- Display transforms: third person 0.125 (the original's 1.8.9 matrices halve the 0.25), GUI and ground ours, judged in the harness.
+  First person (0.3.2): `client/CompassFirstPerson` (`RenderHandEvent`, HIGH, main hand only) draws vanilla's one-handed-map arm (a copy of
+  `renderPlayerArm`, private in vanilla, as `BraceletFirstPerson` does) and the ring through the model's firstperson display transform
+  (rotation [30, +-45, 0], translation [-+2, -1, 0], scale 0.08), face-up in the palm. A compass in the off hand keeps a plain display transform.
+- Research notes: the originals' amounts divided by 2.5 (`note()`, at least 1); the compass's 3s become 1s.
+- The research page for each recipe set is a single text page (stage 1) listing the recipes; stage 0 is the original's text.
+- Vanilla (non-arcane) recipes (nugget, ingot, block round trips) are not research gated, as in the original.
+
+### Needs testing in game (for the QA sweep, written as a chapter by the chief)
+Crucible step and the three-way ingot/nugget/block round trips; the six tools and the four armour pieces (stats, enchanting, set vis
+discount 11 percent shown on the wand's costs); a wand with the cap and the thaumium bracelet; the compass: held in the main hand it
+shows a red beam toward the nearest spawner (mob and trial spawners) and stops when not held; rescan after moving to a new area.
+
 ## B2 (0.2.0): built 2026-11-28, pack-tested (batch `bases_`), not tested in game
 
 Content: the thirteen casting bracelets (iron, gold, greatwood, thaumium, silverwood, reed, bone, obsidian, blaze, ice, quartz, void,
@@ -11,7 +64,7 @@ Design: `../../docs/design/tb-b2-design.md`.
 
 ### Lane calls (design note)
 1. Thaumium and void bracelets recharge (`WandRodPrimalOnUpdate`, all primals), as 1.3's rods did.
-2. Thaumium bracelet cap: thaumium until B3 adds thauminite.
+2. Thaumium bracelet cap: thaumium until B3 added thauminite (B3 gives it the thauminite cap).
 3. All bracelet rods are wand rods, not staffs (the primal one too).
 4. Cast key, radial, HUD, Curios slot and band rendering moved as built; the drum stance and the guard stance become `BraceletStance` and
    `BraceletCastGate`; the volley stays a kind flag (no Bases kind sets it).

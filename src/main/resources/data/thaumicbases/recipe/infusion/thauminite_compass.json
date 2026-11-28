@@ -1,0 +1,59 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "minecraft:lodestone"
+  },
+  "components": [
+    {
+      "item": "thaumicbases:thauminite_ingot"
+    },
+    {
+      "item": "minecraft:compass"
+    },
+    {
+      "item": "thaumicbases:thauminite_ingot"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumicbases:thauminite_ingot"
+    },
+    {
+      "item": "minecraft:compass"
+    },
+    {
+      "item": "thaumicbases:thauminite_ingot"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 36
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:thauminite_compass",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:thauminite_compass"
+  }
+}

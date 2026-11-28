@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thaumicbases:thauminite_pickaxe",
+    "thaumicbases:thauminite_axe",
+    "thaumicbases:thauminite_shovel",
+    "thaumicbases:thauminite_hoe"
+  ]
+}

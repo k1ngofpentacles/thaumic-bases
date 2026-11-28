@@ -13,6 +13,9 @@
 - `item/TobaccoItem` and the `api/ITobacco` interface: from `TBTobacco` and `ITobacco` (the nine effects).
 - `item/SmokingPipeItem`: from `ItemSmokingPipe` (use, smoke, finish), with the 1.8.9 version's fix for a finish without tobacco.
 - `item/MortarItem`: from `ItemMortarAndPestle`.
+- `registry/TBMaterials`, `item/ThauminiteArmorItem`: from `TBItems` (tool and armour materials) and `ItemThauminiteArmor` (vis discount 5/2/3/1).
+- `item/ThauminiteCompassItem`, `client/CompassClient`, `compass/SpawnerFinder`: from 1.8.9's `ItemSpawnerCompass`, `TBUtils` and
+  `TBEventHandler` (the beam numbers and the nearest-spawner search).
 - `api/bracelet/*`, `bracelet/*`, `client/Bracelet*`, `network/Bracelet*`: from `ItemCastingBracelet` (the thirteen kinds, capacities, caps,
   rods' recharge, recipes and research). The casting code, key, radial, HUD and rendering are Thaumic Concilium's (WTFPL), moved here.
 
@@ -30,3 +33,11 @@
 | `blocks/sugarcaneblock.png`, `blocks/blazeblock.png` | `block/sugarcaneblock.png`, `block/blazeblock.png` (the reed and blaze bracelet bands) | unaltered |
 | (bracelet item icons) | `item/<kind>_bracelet.png` | new art drawn by `tools/gen_b2.py` (colours taken from the original's band materials) |
 | `thaumonomicon/background.png` | `researchback.png` | altered: scaled 2x (nearest neighbour) from 512 to 1024 pixels to match the host's research background size |
+| `items/nuggetthauminite.png`, `items/thauminite/thauminite_ingot.png`, `blocks/thauminiteblock.png` (1.3.1710.4) | `item/thauminite_nugget.png`, `item/thauminite_ingot.png`, `block/thauminite_block.png` | unaltered |
+| `items/thauminite/thauminite{axe,hoe,pick,shovel,sword,shears,helm,chest,legs,boots}.png` (1.3.1710.4) | `item/thauminite_{axe,hoe,pickaxe,shovel,sword,shears,helmet,chestplate,leggings,boots}.png` | unaltered |
+| `items/thauminite/wand_cap_thauminite.png` (1.3.1710.4) | `item/wand_cap_thauminite.png` | unaltered |
+| `items/thauminite/wand_cap_thauminite_uv.png` (1.3.1710.4) | `models/wand_cap_thauminite.png` (the cap's model texture) | unaltered |
+| `items/armor/thauminite/thauminite_1.png`, `thauminite_2.png` (1.3.1710.4) | `models/armor/thauminite_layer_1.png`, `thauminite_layer_2.png` | unaltered |
+| `textures/blocks/spawnerCompassUV.png` (1.8.9, 2.1.189.32) | `item/thauminite_compass_uv.png` | unaltered |
+| `models/spawnerCompass/compass.obj` (1.8.9, 2.1.189.32) | `models/item/thauminite_compass.obj` (+ our `.mtl`) | altered: every vertex moved by +0.5 (recentred on the item pivot), material renamed `tex` |
+| `assets/thaumicbases/lang/en_US.lang` text of thauminite, its tools, caps and research (1.3.1710.4), and the compass lines (1.8.9) | `lang/en_us.json` | verbatim; port-only recipe lines are ours |
