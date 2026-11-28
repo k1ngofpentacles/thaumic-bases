@@ -137,6 +137,7 @@ for i, v in enumerate(UK):
     L[f'item.{NS}.{v}_ukulele.desc'] = old18[f'tb.ukulele.type.{v}']
 L[f'item.{NS}.ukulele.cost_use'] = 'Costs %s vis per use'
 L[f'item.{NS}.ukulele.cost_tick'] = 'Costs %s vis per tick'
+L[f'subtitles.{NS}.ukulele.play'] = 'Ukulele plays'           # port-only: subtitle for all nine guitar.* tracks (the original had none)
 title18('ukulele', 'TB.Ukulele')
 L[f'research.{NS}.ukulele.stage_0'] = join(sub18('TB.Ukulele'), old18['tb.rec.ukulele.base.page.0'], old18['tb.rec.ukulele.base.page.1'])
 L[f'research.{NS}.ukulele.stage_1'] = ('An infusion: a greatwood log in the centre; around it four note blocks, a jukebox, a redstone lamp, a string, two arcane ears '

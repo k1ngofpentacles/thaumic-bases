@@ -1,5 +1,17 @@
 # Thaumic Bases port status
 
+## 0.4.2 (2026-11-28): audio pass (launch sweep step 3), hygiene only
+
+- The nine `guitar.*` events carry one shared subtitle, `subtitles.thaumicbases.ukulele.play` = "Ukulele plays" (port-only: the
+  original 1.8.9 had no subtitles; all nine tracks are the one instrument). Generators: `gen_b4.py` (sounds.json), `gen_lang.py`.
+- Every sound call in both originals was checked: the ukulele's two `thaumcraft:jacobs` plays are ported (`TTSounds.JACOBS`); the
+  crystal cluster has none in the original (our `GLASS_BREAK` is an addition); every other call (revolver, brazier and campfire
+  `fire.loop`, crying obelisk, pyrofluid, overchanter, relocator, scythe, concentrated taint, aspect orb, 1.3 foci, slabs) is in
+  content outside the port's picks (U4, V-decisions).
+- Test `bases_sounds_have_subtitles` (`BasesAudioTests`): each event has a subtitle under `subtitles.thaumicbases.`, its key is in
+  `en_us.json`, its files are in the jar, it is registered, and every registered `thaumicbases` sound has an entry.
+- Nothing to test in game (no QA check: hygiene).
+
 ## 0.4.1 (2026-11-28): launch audit fixes, deployed, look approved by the user (steel-blue, SAT 1.4)
 
 - **Thauminite art (launch audit D1, user answer a):** the 14 textures inherited from Thaumic Bases 1.7.10 were recolours of Thaumcraft 4.

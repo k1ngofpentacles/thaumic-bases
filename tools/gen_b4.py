@@ -76,7 +76,8 @@ if os.path.exists(gold):
 else:
     print('Thaumaturge assets not found, brass cap texture not refreshed:', gold)
 
-w(f'assets/{NS}/sounds.json', {f'guitar.{u}': {'sounds': [{'name': f'{NS}:guitar/{u}', 'stream': True}]} for u in UKULELES})
+# one shared subtitle: the original (1.8.9) had no subtitles, and all nine tracks are the one instrument playing (audio pass, 2026-11-28)
+w(f'assets/{NS}/sounds.json', {f'guitar.{u}': {'subtitle': f'subtitles.{NS}.ukulele.play', 'sounds': [{'name': f'{NS}:guitar/{u}', 'stream': True}]} for u in UKULELES})
 
 # ---------------------------------------------------------------- models
 w(f'assets/{NS}/models/item/wand_cap_brass.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{T}:item/wand_cap_gold'}})  # tinted in TBClient

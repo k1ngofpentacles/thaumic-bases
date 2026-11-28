@@ -1,5 +1,6 @@
 {
   "guitar.simple": {
+    "subtitle": "subtitles.thaumicbases.ukulele.play",
     "sounds": [
       {
         "name": "thaumicbases:guitar/simple",
@@ -8,6 +9,7 @@
     ]
   },
   "guitar.knowledge": {
+    "subtitle": "subtitles.thaumicbases.ukulele.play",
     "sounds": [
       {
         "name": "thaumicbases:guitar/knowledge",
@@ -16,6 +18,7 @@
     ]
   },
   "guitar.calming": {
+    "subtitle": "subtitles.thaumicbases.ukulele.play",
     "sounds": [
       {
         "name": "thaumicbases:guitar/calming",
@@ -24,6 +27,7 @@
     ]
   },
   "guitar.electric": {
+    "subtitle": "subtitles.thaumicbases.ukulele.play",
     "sounds": [
       {
         "name": "thaumicbases:guitar/electric",
@@ -32,6 +36,7 @@
     ]
   },
   "guitar.resistance": {
+    "subtitle": "subtitles.thaumicbases.ukulele.play",
     "sounds": [
       {
         "name": "thaumicbases:guitar/resistance",
@@ -40,6 +45,7 @@
     ]
   },
   "guitar.buffing": {
+    "subtitle": "subtitles.thaumicbases.ukulele.play",
     "sounds": [
       {
         "name": "thaumicbases:guitar/buffing",
@@ -48,6 +54,7 @@
     ]
   },
   "guitar.confusion": {
+    "subtitle": "subtitles.thaumicbases.ukulele.play",
     "sounds": [
       {
         "name": "thaumicbases:guitar/confusion",
@@ -56,6 +63,7 @@
     ]
   },
   "guitar.growth": {
+    "subtitle": "subtitles.thaumicbases.ukulele.play",
     "sounds": [
       {
         "name": "thaumicbases:guitar/growth",
@@ -64,6 +72,7 @@
     ]
   },
   "guitar.love": {
+    "subtitle": "subtitles.thaumicbases.ukulele.play",
     "sounds": [
       {
         "name": "thaumicbases:guitar/love",
