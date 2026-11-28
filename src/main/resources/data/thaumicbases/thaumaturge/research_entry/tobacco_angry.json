@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.tobacco_angry.title",
+  "parents": [
+    "thaumicbases:tobacco"
+  ],
+  "column": 3,
+  "row": -16,
+  "icons": [
+    "thaumicbases:tobacco_fighting"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.tobacco_angry.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.tobacco_angry.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/tobacco_fighting"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

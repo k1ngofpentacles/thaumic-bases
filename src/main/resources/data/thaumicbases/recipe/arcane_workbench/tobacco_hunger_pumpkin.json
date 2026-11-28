@@ -1,0 +1,34 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumicbases:tobacco_pile"
+    },
+    {
+      "item": "minecraft:pumpkin_seeds"
+    }
+  ],
+  "vis": 30,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumicbases:tobacco_saturating",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:tobacco_hunger"
+  }
+}

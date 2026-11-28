@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.tobacco_sanity.title",
+  "parents": [
+    "thaumicbases:tobacco"
+  ],
+  "column": 3,
+  "row": -14,
+  "icons": [
+    "thaumicbases:tobacco_sanity"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.tobacco_sanity.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.tobacco_sanity.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/tobacco_sanity"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

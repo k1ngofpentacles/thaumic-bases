@@ -1,0 +1,33 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumicbases:tobacco_pile"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:tobacco_wispy",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:tobacco_wispy"
+  }
+}

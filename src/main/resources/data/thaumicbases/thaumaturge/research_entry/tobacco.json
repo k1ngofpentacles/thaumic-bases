@@ -1,0 +1,51 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.tobacco.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": 1,
+  "row": -13,
+  "icons": [
+    "thaumicbases:tobacco_leaves"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.tobacco.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.tobacco.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/tobacco_seeds",
+        "thaumicbases:arcane_workbench/greatwood_pipe",
+        "thaumicbases:arcane_workbench/mortar",
+        "thaumicbases:arcane_workbench/tobacco_pile"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

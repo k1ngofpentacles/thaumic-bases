@@ -1,0 +1,22 @@
+# Thaumic Bases (Thaumaturge port)
+
+Thaumic Bases 1.3 (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge.
+Mod id `thaumicbases`, version 0.1.0 (**beta**: built and pack-tested, not yet played through).
+
+**B1, tobacco:**
+- the Tobacco crop (eight growth stages, farmland, light), Tobacco Seeds, Tobacco Leaves Pile;
+- the Pestle and Mortar (256 uses, comes back from crafting) and the Tobacco Pile;
+- eight flavoured piles: Eldritch, Angry, Saturating, Wisdom, Miner's, Relaxing, Tainted and Wispy;
+- the Greatwood and Silverwood Smoking Pipes (hold to draw for 64 ticks; the first tobacco in your inventory is burnt);
+- a "Thaumic Bases" tab of ten research entries.
+
+Later releases add the casting bracelets (Curios) and thauminite.
+
+Requires NeoForge 21.1.265+, Thaumaturge 1.1.x and Curios 9.5.1+.
+
+## Licences
+
+Our code is MIT. The art, text and numbers adapted from Thaumic Bases by Modbder are under Creative Commons Attribution 3.0
+(https://creativecommons.org/licenses/by/3.0/); changes were made (a new implementation for 1.21.1, one scaled background).
+`CREDITS.md` lists every adapted file. Thaumaturge (Leclowndu93150 and contributors) is a dependency and is not included; this
+mod is not affiliated with or endorsed by its author or by Modbder.

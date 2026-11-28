@@ -1,0 +1,32 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:wheat_seeds"
+  },
+  "research": {
+    "entry": "thaumicbases:tobacco",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:tobacco_seeds"
+  }
+}

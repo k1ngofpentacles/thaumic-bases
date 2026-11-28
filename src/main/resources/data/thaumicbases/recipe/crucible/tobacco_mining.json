@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "thaumicbases:tobacco_pile"
+  },
+  "research": {
+    "entry": "thaumicbases:tobacco_mining",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:tobacco_mining"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "background": "thaumicbases:textures/researchback.png",
+  "overlay_background": "thaumaturge:textures/gui/gui_research_back_over.png",
+  "icon": "thaumicbases:textures/category.png",
+  "index": 23,
+  "required_research": "thaumaturge:base_alchemy",
+  "formula": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 5
+    }
+  ]
+}

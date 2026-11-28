@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.silverwood_pipe.title",
+  "parents": [
+    "thaumicbases:tobacco",
+    "thaumaturge:infusion"
+  ],
+  "column": 5,
+  "row": -17,
+  "icons": [
+    "thaumicbases:silverwood_pipe"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.silverwood_pipe.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.silverwood_pipe.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/silverwood_pipe"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

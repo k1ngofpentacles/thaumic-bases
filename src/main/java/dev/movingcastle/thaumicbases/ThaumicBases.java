@@ -1,0 +1,30 @@
+package dev.movingcastle.thaumicbases;
+
+import dev.movingcastle.thaumicbases.registry.TBBlocks;
+import dev.movingcastle.thaumicbases.registry.TBCreativeTabs;
+import dev.movingcastle.thaumicbases.registry.TBItems;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Thaumic Bases (Modbder, CC BY 3.0) ported to NeoForge 1.21.1 on top of Thaumaturge. B1 is the tobacco: the crop, the Pestle
+ * and Mortar, nine powders and the two smoking pipes.
+ */
+@Mod(ThaumicBases.MODID)
+public final class ThaumicBases {
+    public static final String MODID = "thaumicbases";
+    public static final Logger LOG = LoggerFactory.getLogger("Thaumic Bases");
+
+    public ThaumicBases(IEventBus modBus) {
+        TBBlocks.BLOCKS.register(modBus);
+        TBItems.ITEMS.register(modBus);
+        TBCreativeTabs.TABS.register(modBus);
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+}

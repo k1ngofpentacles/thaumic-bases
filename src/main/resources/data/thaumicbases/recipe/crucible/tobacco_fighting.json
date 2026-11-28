@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "thaumicbases:tobacco_pile"
+  },
+  "research": {
+    "entry": "thaumicbases:tobacco_angry",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:tobacco_fighting"
+  }
+}

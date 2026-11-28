@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.tobacco_mining.title",
+  "parents": [
+    "thaumicbases:tobacco"
+  ],
+  "column": 4,
+  "row": -15,
+  "icons": [
+    "thaumicbases:tobacco_mining"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.tobacco_mining.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.tobacco_mining.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/tobacco_mining"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

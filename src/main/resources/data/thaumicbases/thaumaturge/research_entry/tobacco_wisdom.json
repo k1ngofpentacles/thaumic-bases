@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.tobacco_wisdom.title",
+  "parents": [
+    "thaumicbases:tobacco"
+  ],
+  "column": 4,
+  "row": -14,
+  "icons": [
+    "thaumicbases:tobacco_knowledge"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.tobacco_wisdom.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.tobacco_wisdom.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/tobacco_knowledge"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

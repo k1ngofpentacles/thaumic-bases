@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumicbases:greatwood_pipe"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:plank_silverwood"
+    },
+    {
+      "item": "thaumaturge:plank_silverwood"
+    },
+    {
+      "item": "thaumaturge:plank_silverwood"
+    },
+    {
+      "item": "thaumaturge:plank_silverwood"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 16
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:silverwood_pipe",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:silverwood_pipe"
+  }
+}

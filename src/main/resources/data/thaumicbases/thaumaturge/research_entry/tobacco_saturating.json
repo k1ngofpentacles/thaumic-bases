@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.tobacco_saturating.title",
+  "parents": [
+    "thaumicbases:tobacco"
+  ],
+  "column": 2,
+  "row": -15,
+  "icons": [
+    "thaumicbases:tobacco_hunger"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.tobacco_saturating.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.tobacco_saturating.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/tobacco_hunger_pumpkin",
+        "thaumicbases:arcane_workbench/tobacco_hunger_melon"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

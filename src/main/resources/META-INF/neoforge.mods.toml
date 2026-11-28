@@ -1,0 +1,44 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT AND CC-BY-3.0"
+issueTrackerURL = "https://github.com/k1ngofpentacles/thaumic-bases/issues"
+
+[[mods]]
+modId = "thaumicbases"
+version = "${file.jarVersion}"
+displayName = "Thaumic Bases (Thaumaturge port)"
+displayURL = "https://github.com/k1ngofpentacles/thaumic-bases"
+authors = "Modbder (original Thaumic Bases), k1ngofpentacles (port)"
+credits = "Port of Modbder's Thaumic Bases (CC BY 3.0) for Thaumaturge by Leclowndu93150; not affiliated with or endorsed by them."
+description = '''
+Thaumic Bases ported to Thaumaturge: B1 is tobacco, the Pestle and Mortar, nine tobacco powders and the two smoking pipes.
+'''
+
+[[dependencies.thaumicbases]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.265,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.thaumicbases]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.thaumicbases]]
+modId = "thaumaturge"
+type = "required"
+versionRange = "[1.1.0,1.2)"
+ordering = "AFTER"
+side = "BOTH"
+
+# B2's casting bracelets are Curios items (required, as Thaumaturge's own amulets are).
+[[dependencies.thaumicbases]]
+modId = "curios"
+type = "required"
+versionRange = "[9.5.1,)"
+ordering = "AFTER"
+side = "BOTH"

@@ -1,0 +1,33 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumicbases:tobacco_pile"
+  },
+  "components": [
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:arrow"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 1
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:tobacco_eldritch",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:tobacco_eldritch"
+  }
+}

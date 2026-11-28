@@ -1,0 +1,30 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "ingredients": [
+    {
+      "tag": "thaumicbases:pestle_and_mortar"
+    },
+    {
+      "item": "thaumicbases:tobacco_leaves"
+    }
+  ],
+  "vis": 2,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumicbases:tobacco",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:tobacco_pile"
+  }
+}

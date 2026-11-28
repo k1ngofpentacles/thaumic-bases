@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.tobacco_wispy.title",
+  "parents": [
+    "thaumicbases:tobacco",
+    "thaumaturge:infusion"
+  ],
+  "column": 2,
+  "row": -16,
+  "icons": [
+    "thaumicbases:tobacco_wispy"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.tobacco_wispy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.tobacco_wispy.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/tobacco_wispy"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

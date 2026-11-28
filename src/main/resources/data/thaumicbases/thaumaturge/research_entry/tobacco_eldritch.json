@@ -1,0 +1,46 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.tobacco_eldritch.title",
+  "parents": [
+    "thaumicbases:tobacco",
+    "thaumaturge:infusion"
+  ],
+  "column": 1,
+  "row": -16,
+  "icons": [
+    "thaumicbases:tobacco_eldritch"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.tobacco_eldritch.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 2
+    },
+    {
+      "text": "research.thaumicbases.tobacco_eldritch.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/tobacco_eldritch"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}
