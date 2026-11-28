@@ -1,0 +1,56 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.blaze_bracelet.title",
+  "parents": [
+    "~thaumaturge:rod_blaze"
+  ],
+  "column": -15,
+  "row": -5,
+  "icons": [
+    "thaumicbases:blaze_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.blaze_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.blaze_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/blaze_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.bone_bracelet.title",
+  "parents": [
+    "~thaumaturge:rod_bone"
+  ],
+  "column": -16,
+  "row": 0,
+  "icons": [
+    "thaumicbases:bone_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.bone_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.bone_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/bone_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

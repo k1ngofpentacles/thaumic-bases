@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.iron_bracelet.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": -5,
+  "row": 0,
+  "icons": [
+    "thaumicbases:iron_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.iron_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.iron_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/iron_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

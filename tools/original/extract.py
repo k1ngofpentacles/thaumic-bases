@@ -3,7 +3,8 @@ Run from the module root: python -I tools/original/extract.py"""
 import re
 SRC = '../../reference/src/ThaumicBases-1.3.1710.4/assets/thaumicbases/lang/en_US.lang'
 KEEP = re.compile(r'^(tc\.research_category\.THAUMICBASES|tile\.tobacco\.name|item\.resourcetobacco_leaves\.name|item\.greatwoodPipe\.name|'
-                  r'item\.silverwoodPipe\.name|item\.tobacco\.|item\.tobaccoSeeds\.name|item\.mortar\.name|'
+                  r'item\.silverwoodPipe\.name|item\.tobacco\.|item\.tobaccoSeeds\.name|item\.mortar\.name|item\.tb\.bracelet\.|'
+                  r'tc\.research_(name|text)\.TB\.Bracelet\.|tb\.rec\.bracelet\.|'
                   r'tc\.research_(name|text)\.TB\.(Tobacco|SilverwoodPipe)|tb\.rec\.(tobacco|etobacco|wtobacco|atobacco|mtobacco|witobacco|'
                   r'ttobacco|stobacco|satobacco|silverPipe)\.)')
 out = []

@@ -1,0 +1,71 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:wand_cap_void"
+    },
+    {
+      "item": "thaumicbases:reed_bracelet"
+    },
+    {
+      "item": "thaumicbases:bone_bracelet"
+    },
+    {
+      "item": "thaumicbases:obsidian_bracelet"
+    },
+    {
+      "item": "thaumaturge:wand_cap_void"
+    },
+    {
+      "item": "thaumicbases:blaze_bracelet"
+    },
+    {
+      "item": "thaumicbases:ice_bracelet"
+    },
+    {
+      "item": "thaumicbases:quartz_bracelet"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 96
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "thaumicbases:primal_bracelet",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:primal_bracelet"
+  }
+}

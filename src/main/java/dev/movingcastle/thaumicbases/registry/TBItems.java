@@ -1,6 +1,7 @@
 package dev.movingcastle.thaumicbases.registry;
 
 import dev.movingcastle.thaumicbases.ThaumicBases;
+import dev.movingcastle.thaumicbases.bracelet.TBBracelets;
 import dev.movingcastle.thaumicbases.item.MortarItem;
 import dev.movingcastle.thaumicbases.item.SmokingPipeItem;
 import dev.movingcastle.thaumicbases.item.TobaccoItem;
@@ -42,6 +43,7 @@ public final class TBItems {
         out.addAll(POWDERS.values());
         out.add(GREATWOOD_PIPE);
         out.add(SILVERWOOD_PIPE);
+        out.addAll(TBBracelets.items());
         return out;
     }
 

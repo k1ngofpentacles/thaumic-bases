@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.greatwood_bracelet.title",
+  "parents": [
+    "thaumicbases:gold_bracelet",
+    "~thaumaturge:rod_greatwood"
+  ],
+  "column": -11,
+  "row": -1,
+  "icons": [
+    "thaumicbases:greatwood_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.greatwood_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.greatwood_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/greatwood_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

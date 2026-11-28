@@ -1,0 +1,57 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.void_bracelet.title",
+  "parents": [
+    "thaumicbases:silverwood_bracelet"
+  ],
+  "column": -13,
+  "row": 0,
+  "icons": [
+    "thaumicbases:void_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.void_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 2
+    },
+    {
+      "text": "research.thaumicbases.void_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/void_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

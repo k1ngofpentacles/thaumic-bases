@@ -1,7 +1,7 @@
 # Thaumic Bases (Thaumaturge port)
 
 Thaumic Bases 1.3 (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge.
-Mod id `thaumicbases`, version 0.1.0 (**beta**: built and pack-tested, not yet played through).
+Mod id `thaumicbases`, version 0.2.0 (**beta**: built and pack-tested, not yet played through).
 
 **B1, tobacco:**
 - the Tobacco crop (eight growth stages, farmland, light), Tobacco Seeds, Tobacco Leaves Pile;
@@ -10,7 +10,12 @@ Mod id `thaumicbases`, version 0.1.0 (**beta**: built and pack-tested, not yet p
 - the Greatwood and Silverwood Smoking Pipes (hold to draw for 64 ticks; the first tobacco in your inventory is burnt);
 - a "Thaumic Bases" tab of ten research entries.
 
-Later releases add the casting bracelets (Curios) and thauminite.
+**B2, casting bracelets:**
+- thirteen bracelets (iron to primal, 10 to 30 vis), worn in the Curios bracelet slot; V casts, the change-focus key picks the focus;
+  a cast costs two thirds of a wand's and cools down in half the time; the elemental, thaumium, void and primal ones recharge themselves;
+- the bracelet API (`dev.movingcastle.thaumicbases.api.bracelet`): other mods register their own kinds, stances and cast gates.
+
+A later release adds thauminite.
 
 Requires NeoForge 21.1.265+, Thaumaturge 1.1.x and Curios 9.5.1+.
 

@@ -1,0 +1,57 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.silverwood_bracelet.title",
+  "parents": [
+    "thaumicbases:greatwood_bracelet",
+    "~thaumaturge:rod_silverwood"
+  ],
+  "column": -13,
+  "row": -3,
+  "icons": [
+    "thaumicbases:silverwood_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.silverwood_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.silverwood_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/silverwood_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

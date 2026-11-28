@@ -2,6 +2,9 @@
   "values": {
     "thaumicbases:tobacco_eldritch": {
       "amount": 1
+    },
+    "thaumicbases:primal_bracelet": {
+      "amount": 3
     }
   }
 }

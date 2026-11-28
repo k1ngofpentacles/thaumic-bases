@@ -1,0 +1,56 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.obsidian_bracelet.title",
+  "parents": [
+    "~thaumaturge:rod_obsidian"
+  ],
+  "column": -17,
+  "row": -4,
+  "icons": [
+    "thaumicbases:obsidian_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.obsidian_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.obsidian_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/obsidian_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

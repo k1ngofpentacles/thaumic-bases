@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumicbases:iron_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:gold_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:greatwood_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:thaumium_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:silverwood_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:reed_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:bone_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:obsidian_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:blaze_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:ice_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:quartz_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:void_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicbases:primal_bracelet",
+      "required": false
+    }
+  ]
+}

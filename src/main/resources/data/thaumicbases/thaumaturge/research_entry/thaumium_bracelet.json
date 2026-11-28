@@ -1,0 +1,52 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.thaumium_bracelet.title",
+  "parents": [
+    "thaumicbases:greatwood_bracelet"
+  ],
+  "column": -11,
+  "row": 2,
+  "icons": [
+    "thaumicbases:thaumium_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.thaumium_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.thaumium_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/thaumium_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

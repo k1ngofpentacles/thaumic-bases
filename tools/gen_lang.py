@@ -56,6 +56,42 @@ for name, key, page, recipe in ENTRIES:
     L[f'research.{NS}.{name}.stage_0'] = join(sub(key), o(f'tb.rec.{page}.page.0'))
     L[f'research.{NS}.{name}.stage_1'] = recipe
 
+# ---------------------------------------------------------------- B2: the casting bracelets (names, research, the port's own keys)
+BRACELETS = [('iron', 'Iron'), ('gold', 'Gold'), ('greatwood', 'Greatwood'), ('thaumium', 'Thaumium'), ('silverwood', 'Silverwood'),
+             ('reed', 'Reed'), ('bone', 'Bone'), ('obsidian', 'Obsidian'), ('blaze', 'Blaze'), ('ice', 'Ice'), ('quartz', 'Quartz'),
+             ('void', 'Void'), ('primal', 'Primal')]
+RECIPE_TEXT = {
+    'iron': 'In the arcane workbench: an iron cap on each upper corner, an iron ingot between them, and iron nuggets below.',
+    'gold': 'In the arcane workbench: a gold cap on each upper corner, a gold ingot between them, and gold nuggets below.',
+    'greatwood': 'In the arcane workbench: a gold cap on each upper corner, a greatwood log between them and one on each side below.',
+    'thaumium': 'In the arcane workbench: two thaumium caps, thaumium ingots and Salis Mundus, in the shape of the band.',
+    'silverwood': 'An infusion: a silverwood wand rod in the centre; around it two thaumium caps, two balanced shards, two silverwood logs '
+                  'and two balanced crystal clusters.',
+    'void': 'An infusion: a void ingot in the centre; around it two thaumium caps, two Salis Mundus, two void nuggets and two vacuos crystals.',
+    'primal': 'An infusion: a primal charm in the centre; around it two void caps and the reed, bone, obsidian, blaze, ice and quartz bracelets.',
+}
+ELEMENT_OF = {'reed': 'aer', 'bone': 'perditio', 'obsidian': 'terra', 'blaze': 'ignis', 'ice': 'aqua', 'quartz': 'ordo'}
+for kind, cap in BRACELETS:
+    L[f'item.{NS}.{kind}_bracelet'] = o(f'item.tb.bracelet.{kind}')
+    name = f'{kind}_bracelet'
+    key = f'TB.Bracelet.{cap}'
+    title(name, key)
+    pages = [o(f'tb.rec.bracelet.{kind}.page.0')]
+    if kind == 'primal':   # D1 (tb-b2-decisions.md, answer A, user 2026-11-28): the free Potency level is not built, so the sentence is cut (altered)
+        pages = [pages[0].replace(" Lastly, similar to the primal staff core it will automatically add 1 level of Potency to any foci used with it.", "")]
+    L[f'research.{NS}.{name}.stage_0'] = join(sub(key), pages[0])
+    recipe = RECIPE_TEXT.get(kind) or (f'An infusion: the {kind} wand rod in the centre; around it two thaumium caps and two essentia crystals of '
+                                       f'{ELEMENT_OF[kind]}.')
+    if kind == 'iron':
+        L[f'research.{NS}.{name}.stage_1'] = join(o('tb.rec.bracelet.iron.page.1'), o('tb.rec.bracelet.iron.page.2'), recipe)
+    else:
+        L[f'research.{NS}.{name}.stage_1'] = recipe
+L[f'item.{NS}.casting_bracelet.desc'] = 'Worn or in the shield slot: cast key (V) casts. In hand: a wand'
+L[f'item.{NS}.casting_bracelet.volley'] = 'Casts instant spells ten at once, at triple cooldown'
+L[f'key.categories.{NS}'] = 'Thaumic Bases'
+L[f'key.{NS}.bracelet_cast'] = 'Cast from bracelet'
+L[f'message.{NS}.bracelet_no_focus'] = 'Your bracelet holds no focus'
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

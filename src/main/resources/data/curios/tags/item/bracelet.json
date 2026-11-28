@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "thaumicbases:iron_bracelet",
+    "thaumicbases:gold_bracelet",
+    "thaumicbases:greatwood_bracelet",
+    "thaumicbases:thaumium_bracelet",
+    "thaumicbases:silverwood_bracelet",
+    "thaumicbases:reed_bracelet",
+    "thaumicbases:bone_bracelet",
+    "thaumicbases:obsidian_bracelet",
+    "thaumicbases:blaze_bracelet",
+    "thaumicbases:ice_bracelet",
+    "thaumicbases:quartz_bracelet",
+    "thaumicbases:void_bracelet",
+    "thaumicbases:primal_bracelet"
+  ]
+}

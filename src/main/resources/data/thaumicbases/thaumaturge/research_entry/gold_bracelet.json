@@ -1,0 +1,46 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.gold_bracelet.title",
+  "parents": [
+    "thaumicbases:iron_bracelet",
+    "~thaumaturge:cap_gold"
+  ],
+  "column": -8,
+  "row": -1,
+  "icons": [
+    "thaumicbases:gold_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.gold_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.gold_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/gold_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

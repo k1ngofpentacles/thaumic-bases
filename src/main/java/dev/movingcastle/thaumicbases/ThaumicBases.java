@@ -1,5 +1,8 @@
 package dev.movingcastle.thaumicbases;
 
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
+import dev.movingcastle.thaumicbases.bracelet.TBBracelets;
+import dev.movingcastle.thaumicbases.network.TBNetwork;
 import dev.movingcastle.thaumicbases.registry.TBBlocks;
 import dev.movingcastle.thaumicbases.registry.TBCreativeTabs;
 import dev.movingcastle.thaumicbases.registry.TBItems;
@@ -19,8 +22,12 @@ public final class ThaumicBases {
     public static final Logger LOG = LoggerFactory.getLogger("Thaumic Bases");
 
     public ThaumicBases(IEventBus modBus) {
+        TBBracelets.init();   // registers the 13 bracelets and their rods before the registers are wired
         TBBlocks.BLOCKS.register(modBus);
         TBItems.ITEMS.register(modBus);
+        TBBracelets.RODS.register(modBus);
+        modBus.addListener(BraceletApi::defaultComponents);
+        modBus.addListener(TBNetwork::register);
         TBCreativeTabs.TABS.register(modBus);
     }
 

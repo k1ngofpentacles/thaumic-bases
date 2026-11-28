@@ -1,0 +1,76 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.primal_bracelet.title",
+  "parents": [
+    "~thaumaturge:staff_primal",
+    "thaumicbases:bone_bracelet",
+    "thaumicbases:quartz_bracelet",
+    "thaumicbases:ice_bracelet",
+    "thaumicbases:obsidian_bracelet",
+    "thaumicbases:blaze_bracelet",
+    "thaumicbases:reed_bracelet",
+    "thaumicbases:silverwood_bracelet"
+  ],
+  "column": -19,
+  "row": -4,
+  "icons": [
+    "thaumicbases:primal_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.primal_bracelet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.primal_bracelet.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/primal_bracelet"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 5
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden",
+    "spiky"
+  ]
+}
