@@ -1,5 +1,14 @@
 # Thaumic Bases port status
 
+## 0.4.1 (2026-11-28): launch audit fixes, deployed, look approved by the user (steel-blue, SAT 1.4)
+
+- **Thauminite art (launch audit D1, user answer a):** the 14 textures inherited from Thaumic Bases 1.7.10 were recolours of Thaumcraft 4.
+  They are replaced by recolours of Thaumaturge's thaumium set (`tools/gen_b3.py` `recolour_thaumium`: hue rotated to blue, lightened;
+  handles, outlines and gems kept). The cap model texture is replaced the same way. The cap icon now animates like the host's. This is an
+  art change from the original: the user approves the look (`../../docs/consults/thaumic-bases-launch-thauminite-art.md`).
+- Bracelet focus payload key capped at 256 characters. The `neoforge.mods.toml` description covers B1-B4. `CREDITS.md` links the original.
+- Needs in-game testing: nothing new beyond the look (icons, worn armour, the cap on a wand), which belongs to the existing B3 QA check.
+
 ## B4 (0.4.0): deployed 2026-11-28, pack-tested, not tested in game
 
 Content (1.8.9 extras): the Brass Wand Cap and Brass Bracelet; eight Crystal Clusters (fire, water, earth, air, order, entropy, mixed,

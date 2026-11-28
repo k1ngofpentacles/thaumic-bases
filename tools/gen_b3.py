@@ -21,24 +21,54 @@ D2_TARGETS = ['minecraft:spawner', 'minecraft:trial_spawner']    # D2 A (user, 2
 
 # ---------------------------------------------------------------- art (CC BY 3.0, Modbder; see CREDITS.md)
 copy_from_tb({
-    'textures/items/nuggetthauminite.png': 'item/thauminite_nugget.png',
-    'textures/items/thauminite/thauminite_ingot.png': 'item/thauminite_ingot.png',
     'textures/blocks/thauminiteblock.png': 'block/thauminite_block.png',
-    'textures/items/thauminite/thauminiteaxe.png': 'item/thauminite_axe.png',
-    'textures/items/thauminite/thauminitehoe.png': 'item/thauminite_hoe.png',
-    'textures/items/thauminite/thauminitepick.png': 'item/thauminite_pickaxe.png',
-    'textures/items/thauminite/thauminiteshovel.png': 'item/thauminite_shovel.png',
-    'textures/items/thauminite/thauminitesword.png': 'item/thauminite_sword.png',
     'textures/items/thauminite/thauminiteshears.png': 'item/thauminite_shears.png',
-    'textures/items/thauminite/thauminitehelm.png': 'item/thauminite_helmet.png',
-    'textures/items/thauminite/thauminitechest.png': 'item/thauminite_chestplate.png',
-    'textures/items/thauminite/thauminitelegs.png': 'item/thauminite_leggings.png',
-    'textures/items/thauminite/thauminiteboots.png': 'item/thauminite_boots.png',
-    'textures/items/thauminite/wand_cap_thauminite.png': 'item/wand_cap_thauminite.png',
-    'textures/items/thauminite/wand_cap_thauminite_uv.png': 'models/wand_cap_thauminite.png',
-    'textures/items/armor/thauminite/thauminite_1.png': 'models/armor/thauminite_layer_1.png',
-    'textures/items/armor/thauminite/thauminite_2.png': 'models/armor/thauminite_layer_2.png',
 })
+
+# ---- thauminite item and armour art: Thaumaturge's thaumium set recoloured blue (launch audit D1 a; Thaumaturge assets, by the author's
+# permission, altered: CREDITS.md). Only the purple metal pixels move; wood, outlines and transparent pixels are untouched.
+# The same three constants are used for every file. Measured on ingot_thaumium.png: metal hue 252-255 deg, mean RGB 76/64/112.
+METAL_HUE = (240.0, 300.0)   # degrees: the host's purple metal band (hue histogram of the ingot, nugget, armour and cap: all in 240-300)
+METAL_SAT_MIN = 0.12         # HSL saturation floor: greys and near-greys are outline, not metal
+HUE_SHIFT = 233.0 - 254.03   # rotate the ingot's mean metal hue (254.03) onto 233 deg (a clear blue); same turn for every pixel
+GAIN = 1.65                  # L' = min(1, L * GAIN): ingot peaks reach white, as the old thauminite ingot did
+SAT = 1.4                    # S' = min(1, S * SAT): steel-blue (user, 2026-11-28: soften from 2.4; ingot mean near 111/118/172)
+TT_TEX = os.environ.get('TT_TEXTURES', '../../reference/unpacked/thaumaturge/assets/thaumaturge') + '/textures'
+
+
+def recolour_thaumium(src, dst):
+    """Copy the host texture src (under textures/) to our textures/dst, recolouring the metal pixels from purple to blue."""
+    import colorsys
+    path = os.path.join(TT_TEX, src)
+    if not os.path.exists(path):
+        print('Thaumaturge assets not found, not refreshed:', path); return
+    wid, hei, px = read_png(open(path, 'rb').read())
+    out = []
+    for r_, g, b, a in px:
+        if a:
+            hh, l, s = colorsys.rgb_to_hls(r_ / 255, g / 255, b / 255)
+            if METAL_HUE[0] <= hh * 360 <= METAL_HUE[1] and s >= METAL_SAT_MIN:
+                hh = (hh + HUE_SHIFT / 360) % 1.0
+                r_, g, b = (round(c * 255) for c in colorsys.hls_to_rgb(hh, min(1.0, l * GAIN), min(1.0, s * SAT)))
+        out.append((r_, g, b, a))
+    write_png(os.path.join(A, 'textures', dst), wid, hei, out)
+
+
+for _s, _d in [('item/ingot_thaumium.png', 'item/thauminite_ingot.png'), ('item/nugget_thaumium.png', 'item/thauminite_nugget.png'),
+               ('item/thaumium_axe.png', 'item/thauminite_axe.png'), ('item/thaumium_hoe.png', 'item/thauminite_hoe.png'),
+               ('item/thaumium_pickaxe.png', 'item/thauminite_pickaxe.png'), ('item/thaumium_shovel.png', 'item/thauminite_shovel.png'),
+               ('item/thaumium_sword.png', 'item/thauminite_sword.png'), ('item/thaumium_helm.png', 'item/thauminite_helmet.png'),
+               ('item/thaumium_chest.png', 'item/thauminite_chestplate.png'), ('item/thaumium_legs.png', 'item/thauminite_leggings.png'),
+               ('item/thaumium_boots.png', 'item/thauminite_boots.png'),
+               ('models/armor/thaumium_layer_1.png', 'models/armor/thauminite_layer_1.png'),
+               ('models/armor/thaumium_layer_2.png', 'models/armor/thauminite_layer_2.png'),
+               ('item/wand_cap_thaumium.png', 'item/wand_cap_thauminite.png'),
+               ('models/wand_cap_thaumium.png', 'models/wand_cap_thauminite.png')]:
+    recolour_thaumium(_s, _d)
+# the cap icon is a 4-frame strip: ship the host's animation file beside it so ours animates the same way
+if os.path.exists(os.path.join(TT_TEX, 'item/wand_cap_thaumium.png.mcmeta')):
+    import shutil
+    shutil.copyfile(os.path.join(TT_TEX, 'item/wand_cap_thaumium.png.mcmeta'), os.path.join(A, 'textures/item/wand_cap_thauminite.png.mcmeta'))
 if os.path.isdir(TB18):
     out = os.path.join(A, 'textures/item/thauminite_compass_uv.png')
     os.makedirs(os.path.dirname(out), exist_ok=True)

@@ -16,9 +16,11 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * {@link CasterManager#REMOVE_FOCUS}; Thaumaturge's own {@code changeFocus} does the swap with the inventory and pouches.
  */
 public record BraceletFocusPayload(String key) implements CustomPacketPayload {
+    /** A sort key is a description id or a custom name plus a hash; 256 is well above both, and a longer key is refused. */
+    public static final int MAX_KEY_LENGTH = 256;
     public static final Type<BraceletFocusPayload> TYPE = new Type<>(ThaumicBases.id("bracelet_focus"));
     public static final StreamCodec<ByteBuf, BraceletFocusPayload> STREAM_CODEC =
-            ByteBufCodecs.STRING_UTF8.map(BraceletFocusPayload::new, BraceletFocusPayload::key);
+            ByteBufCodecs.stringUtf8(MAX_KEY_LENGTH).map(BraceletFocusPayload::new, BraceletFocusPayload::key);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

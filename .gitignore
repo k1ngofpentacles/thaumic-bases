@@ -5,3 +5,6 @@ out/
 .idea/
 *.iml
 libs/*.jar
+.claude/
+__pycache__/
+*.pyc

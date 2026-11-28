@@ -1,6 +1,7 @@
 # Credits
 
-- **Thaumic Bases** by Modbder (Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/; 1.7.10 version 1.3.1710.4,
+- **Thaumic Bases** by Modbder (https://www.curseforge.com/minecraft/mc-mods/thaumic-bases, source https://github.com/Modbder/ThaumicBases;
+  Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/; 1.7.10 version 1.3.1710.4,
   and 1.8.9 version 2.1.189.32 for the finish-without-tobacco fix): the design, numbers, text and art this mod ports. Changes were made:
   the code is a new implementation for NeoForge 1.21.1, and the files below are marked "unaltered" or "altered".
 - **Thaumaturge** by Leclowndu93150 and contributors: the host mod this is built on (compile-only, never shipped here). Not affiliated
@@ -39,11 +40,12 @@
 | `blocks/sugarcaneblock.png`, `blocks/blazeblock.png` | `block/sugarcaneblock.png`, `block/blazeblock.png` (the reed and blaze bracelet bands) | unaltered |
 | (bracelet item icons) | `item/<kind>_bracelet.png` | new art drawn by `tools/gen_b2.py` (colours taken from the original's band materials) |
 | `thaumonomicon/background.png` | `researchback.png` | altered: scaled 2x (nearest neighbour) from 512 to 1024 pixels to match the host's research background size |
-| `items/nuggetthauminite.png`, `items/thauminite/thauminite_ingot.png`, `blocks/thauminiteblock.png` (1.3.1710.4) | `item/thauminite_nugget.png`, `item/thauminite_ingot.png`, `block/thauminite_block.png` | unaltered |
-| `items/thauminite/thauminite{axe,hoe,pick,shovel,sword,shears,helm,chest,legs,boots}.png` (1.3.1710.4) | `item/thauminite_{axe,hoe,pickaxe,shovel,sword,shears,helmet,chestplate,leggings,boots}.png` | unaltered |
-| `items/thauminite/wand_cap_thauminite.png` (1.3.1710.4) | `item/wand_cap_thauminite.png` | unaltered |
-| `items/thauminite/wand_cap_thauminite_uv.png` (1.3.1710.4) | `models/wand_cap_thauminite.png` (the cap's model texture) | unaltered |
-| `items/armor/thauminite/thauminite_1.png`, `thauminite_2.png` (1.3.1710.4) | `models/armor/thauminite_layer_1.png`, `thauminite_layer_2.png` | unaltered |
+| `blocks/thauminiteblock.png` (1.3.1710.4) | `block/thauminite_block.png` | unaltered |
+| `items/thauminite/thauminiteshears.png` (1.3.1710.4) | `item/thauminite_shears.png` | unaltered |
+| Thaumaturge `textures/item/ingot_thaumium.png`, `nugget_thaumium.png`, `thaumium_{axe,hoe,pickaxe,shovel,sword,helm,chest,legs,boots}.png` (Thaumaturge assets, by its author's permission, `docs/licences/thaumaturge-assets-permission.md` in the workspace) | `item/thauminite_{ingot,nugget,axe,hoe,pickaxe,shovel,sword,helmet,chestplate,leggings,boots}.png` | altered: hue rotated to blue and lightened by `tools/gen_b3.py` (handles and outlines kept) |
+| Thaumaturge `textures/models/armor/thaumium_layer_1.png`, `thaumium_layer_2.png` (same permission) | `models/armor/thauminite_layer_1.png`, `thauminite_layer_2.png` | altered: hue rotated to blue and lightened by `tools/gen_b3.py` |
+| Thaumaturge `textures/item/wand_cap_thaumium.png` and its `.png.mcmeta` (same permission) | `item/wand_cap_thauminite.png` and `.png.mcmeta` | altered: hue rotated to blue and lightened by `tools/gen_b3.py`; the animation file is copied unchanged |
+| Thaumaturge `textures/models/wand_cap_thaumium.png` (same permission) | `models/wand_cap_thauminite.png` (the cap's model texture) | altered: hue rotated to blue and lightened by `tools/gen_b3.py` |
 | `textures/blocks/spawnerCompassUV.png` (1.8.9, 2.1.189.32) | `item/thauminite_compass_uv.png` | unaltered |
 | `models/spawnerCompass/compass.obj` (1.8.9, 2.1.189.32) | `models/item/thauminite_compass.obj` (+ our `.mtl`) | altered: every vertex moved by +0.5 (recentred on the item pivot), material renamed `tex` |
 | `assets/thaumicbases/lang/en_US.lang` text of thauminite, its tools, caps and research (1.3.1710.4), and the compass lines (1.8.9) | `lang/en_us.json` | verbatim; port-only recipe lines are ours |
