@@ -3,6 +3,7 @@ package dev.movingcastle.thaumicbases.client;
 import dev.movingcastle.thaumicbases.ThaumicBases;
 import dev.movingcastle.thaumicbases.item.UkuleleItem;
 import dev.movingcastle.thaumicbases.registry.TBSounds;
+import dev.movingcastle.thaumicbases.ukulele.UkuleleMusic;
 import dev.movingcastle.thaumicbases.ukulele.UkuleleVariant;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
@@ -20,14 +21,16 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * The ukulele's music and notes (1.8.9 {@code ItemUkulele.onUsingTick} client half, {@code TBEventHandler.clientUkuleleSoundPlayDelay} and
- * {@code TBClient.GuitarSound}). While the local player plays, the variant's track starts, and again after its delay in ticks; the
- * track follows the player and stops eight ticks after the playing stops. Every playing player sheds a note a beat ({@code spacedNotes}).
+ * {@code TBClient.GuitarSound}). The variant's track starts when the local player starts playing, loops seamlessly while playing
+ * continues, follows the player and stops eight ticks after the playing stops. The original's restart timer ({@code soundDelays})
+ * is replaced by the loop (user deviation, 2026-11-28). Every playing player sheds a note a beat ({@code spacedNotes}).
  */
 @EventBusSubscriber(modid = ThaumicBases.MODID, value = Dist.CLIENT)
 public final class UkuleleClient {
     /** Ticks of not playing before the track is cut (the original's 8). */
     private static final int STOP_AFTER_TICKS = 8;
-    private static int delay;
+    @Nullable
+    private static GuitarSound current;
 
     private UkuleleClient() {
     }
@@ -39,16 +42,21 @@ public final class UkuleleClient {
 
     @SubscribeEvent
     public static void clientTick(ClientTickEvent.Post event) {
-        delay--;
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null) {
+            current = null;
             return;
         }
         UkuleleVariant variant = playing(player);
-        if (variant != null && delay <= 0) {
-            delay = variant.soundDelay;
-            mc.getSoundManager().play(new GuitarSound(player, variant));
+        GuitarSound c = current;
+        UkuleleVariant live = c != null && !c.isStopped() && c.player == player && mc.getSoundManager().isActive(c) ? c.variant : null;
+        if (UkuleleMusic.shouldStart(variant, live)) {
+            if (c != null) {
+                mc.getSoundManager().stop(c);
+            }
+            current = new GuitarSound(player, variant);
+            mc.getSoundManager().play(current);
         }
     }
 
@@ -132,12 +140,15 @@ public final class UkuleleClient {
     /** A track that follows the local player and ends when they stop playing. */
     private static final class GuitarSound extends AbstractTickableSoundInstance {
         private final Player player;
+        private final UkuleleVariant variant;
         private int notPlaying;
 
         GuitarSound(Player player, UkuleleVariant variant) {
             super(TBSounds.GUITAR.get(variant).get(), SoundSource.RECORDS, player.getRandom());
             this.player = player;
-            this.looping = false;
+            this.variant = variant;
+            this.looping = true;
+            this.delay = 0;
             this.volume = 1.0F;
             this.pitch = 1.0F;
             this.x = player.getX();
@@ -157,9 +168,14 @@ public final class UkuleleClient {
                 this.y = this.player.getY();
                 this.z = this.player.getZ();
             } else if (++this.notPlaying >= STOP_AFTER_TICKS) {
-                delay = 0;
                 this.stop();
             }
+        }
+
+        /** A muted Records slider still starts the instance, so {@code isActive} holds and no new one starts every tick. */
+        @Override
+        public boolean canStartSilent() {
+            return true;
         }
     }
 }

@@ -1,5 +1,17 @@
 # Thaumic Bases port status
 
+## 0.4.3 (2026-11-28): ukulele music loops seamlessly (user deviation), not deployed
+
+- **Deviation (user, 2026-11-28):** "If there's no mechanic tied to the sound being played where looping it instead of having the
+  timer silence would change how it functionally plays, then, yes, loop it." The original restarts each track on a fixed timer
+  (1.8.9 `soundDelays`), which does not match the tracks (love: 5.33 s track every 10 s, 4.67 s of silence; simple overlaps itself by
+  2.8 s, buffing by 0.67 s, the rest by 0.1-0.4 s; confusion and growth exact). Now one looping instance per play session: it starts
+  when playing starts, repeats with no gap, and stops eight ticks after playing stops (as before); switching to another ukulele
+  replaces it. No mechanic is tied to the sound: every effect keeps its own server interval (`UkuleleVariant.interval`, the
+  original's `count % N`). `UkuleleVariant.soundDelay` is removed.
+- Code: `client/UkuleleClient` (one `current` track, `looping = true`), pure `ukulele/UkuleleMusic.shouldStart`; test
+  `bases_ukulele_music_loops_once` replaces the delay-table assertion in `BasesB4Tests`. QA check text: the tune loops with no gap.
+
 ## 0.4.2 (2026-11-28): audio pass (launch sweep step 3), hygiene only
 
 - The nine `guitar.*` events carry one shared subtitle, `subtitles.thaumicbases.ukulele.play` = "Ukulele plays" (port-only: the
