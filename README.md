@@ -1,7 +1,7 @@
 # Thaumic Bases (Thaumaturge port)
 
 Thaumic Bases 1.3 (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge.
-Mod id `thaumicbases`, version 0.4.0 (**beta**: built and pack-tested, not yet played through).
+Mod id `thaumicbases`, version 0.9.0 (**beta**: built and pack-tested, not yet played through).
 
 **B1, tobacco:**
 - the Tobacco crop (eight growth stages, farmland, light), Tobacco Seeds, Tobacco Leaves Pile;
@@ -29,7 +29,39 @@ Mod id `thaumicbases`, version 0.4.0 (**beta**: built and pack-tested, not yet p
 - the Magical Ukulele and eight variants (hold use to play: knowledge, warp ward, lightning, steady health, party buffs, confusion, growth,
   love), vis from the host's rechargeable pool, the original's model and nine guitar tracks.
 
-Requires NeoForge 21.1.265+, Thaumaturge 1.1.x and Curios 9.5.1+. Create is optional.
+**B5, decor, alchemy and plants:**
+- decor blocks and slabs: quicksilver block and bricks, salis mundus block, gold-etched obsidian, iron-framed greatwood, nine ancient
+  blocks, eight crystal blocks and their slabs; the alchemy entries (entropy, restoration, backprocessing, duplication, ore destruction,
+  amber, quicksilver) as crucible recipes;
+- fourteen magical plants grown from crafted seeds (sweed, plax, metalleat, lazullia, lucrite, glieonia, void crop, primal shroom, knose,
+  aurelia, fluxium, briar, rainbow cactus, redlon), knowledge fragments, aurelia petals, Rosehip Syrup, and Pyrofluid with its bucket.
+
+**B6, trees and wood:**
+- four trees from infused saplings: golden oak (golden apples), peaceful (spawns the biome's animals), nether and ender (turn the ground and
+  call their mobs); logs, leaves, planks and slabs; on Dynamic Trees as species when it is installed, plain trees otherwise.
+
+**B7, fire, spikes and gear:**
+- the Campfire and Brazier (monsters flee them; the brazier burns Ignis essentia from nearby jars), iron, thaumic and void spikes (bloody
+  ones stain enchanted fabric), Bloody Robes, void shears and flint and steel, the Crying Obelisk (a respawn point);
+- the Thaumium Anvil (cost cap 60, no repair penalty) and Void Anvil (a flat 7 levels, repairs itself), thaumium and void wand rods and
+  staffs, and Herobrine's Scythe (each hit sends a pulse bouncing from monster to monster).
+
+**B8, enchantments and foci:**
+- five enchantments, infused or from the table: Elder Wisdom (aspect points from kills), Eldritch Bane, Magic Touched (primal orbs),
+  Vaporising (essentia crystals) and Tainted (also from a sword left in a tainted node);
+- four wand foci as Thaumaturge spell parts with their upgrades as settings: Liquid Drain, Experience, Flux Scrubber and Activation (use a
+  block from afar).
+
+**B9, Thaumaturge's Revolver:**
+- a revolver loaded with a jar of Aversio essentia (sneak and left-click to open it), its bullets shattering glass and plants; aim by sneaking;
+- fifteen upgrades by infusion, each level costing twice the last: Power, Accuracy, Silver (undead, and Witchery's demons and werewolves),
+  Bane of Arthropods, Bane of Eldritch, Piercing (with Thaumic Concilium), Dueling, Tainted, Primal (hit-scan through walls), Speed,
+  Efficiency, Eldritch, Void, Knowledge and Heavy; the original's model with its turning barrel.
+
+Requires NeoForge 21.1.265+, Thaumaturge 1.1.x and Curios 9.5.1+. Create, Dynamic Trees 1.7.2+, Thaumic Concilium and Just Another Witchery
+Remake are optional.
+
+Oculifelis' separate "Thaumic/Thaumaturge Bases" port uses the same mod id `thaumicbases`, so the two cannot be installed together.
 
 ## Licences
 
