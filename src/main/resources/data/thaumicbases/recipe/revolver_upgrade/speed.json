@@ -1,0 +1,33 @@
+{
+  "type": "thaumicbases:revolver_upgrade",
+  "upgrade": "speed",
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "thaumicbases:revolver"
+  },
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:revolver_speed",
+    "stage": 1
+  }
+}

@@ -87,5 +87,29 @@
         "name": "thaumicbases:fire_loop"
       }
     ]
+  },
+  "revolver.shot": {
+    "subtitle": "subtitles.thaumicbases.revolver.shot",
+    "sounds": [
+      {
+        "name": "thaumicbases:revolver_shot"
+      }
+    ]
+  },
+  "revolver.click": {
+    "subtitle": "subtitles.thaumicbases.revolver.click",
+    "sounds": [
+      {
+        "name": "thaumicbases:revolver_no_ammo"
+      }
+    ]
+  },
+  "revolver.reload": {
+    "subtitle": "subtitles.thaumicbases.revolver.reload",
+    "sounds": [
+      {
+        "name": "thaumicbases:revolver_reload"
+      }
+    ]
   }
 }

@@ -123,3 +123,11 @@ recoloured thauminite and brass copies. They derive from Thaumaturge's art, not 
 | Our Forbidden Magic adapter, `TtEnchantInfusion` (MIT, same author) | `enchantment/TBEnchantInfusion.java` (`thaumicbases:infusion_enchantment`) | adapted from our Forbidden Magic adapter |
 | `textures/items/foci/{drain,experience,flux,activation}/foci.png` (1.3.1710.4) | `textures/foci/{drain,experience,flux_scrub,remote_use}.png` (the four spell-part icons and their research icons) | unaltered |
 | `lang/en_US.lang` lines for the four foci, their upgrade names and research (1.3.1710.4) | `lang/en_us.json` (from `tools/original/en_US.lang`) | the first page of each entry verbatim; the upgrade pages reworded for the part settings (ours) |
+| `textures/items/revolver/revolverHandleUV.png` (1.3.1710.4) | `textures/item/revolver.png` (stand-in item sprite) | unaltered |
+| `textures/items/revolver/*.png` (nine files: handle, barrel, dark metal, gun, press and the four upgrade sets, 1.3.1710.4) | `textures/item/revolver/{handle,barrel,dark_metal,gun,press,dark_metal_eldritch,gun_primal,gun_tainted,handle_void}.png` (lower-case names) | unaltered |
+| `models/revolver/revolver.obj` and `.mtl` (1.3.1710.4) | `models/item/revolver.obj` (drawn by the revolver's item renderer) | unaltered |
+| `textures/gui/revolver.png` (1.3.1710.4) | `textures/gui/revolver.png` | unaltered |
+| `sounds/revolver_shot.ogg`, `revolver_no_ammo.ogg`, `revolver_reload.ogg` (1.3.1710.4) | `sounds/revolver_shot.ogg`, `revolver_no_ammo.ogg`, `revolver_reload.ogg` | unaltered |
+| `textures/thaumonomicon/revolver/*.png` (fifteen upgrade icons, 128 px, 1.3.1710.4) | `textures/research/revolver/<upgrade>.png` | altered: scaled to 32 px by block averaging (`box_down` in `tools/gen_b9.py`) |
+| `lang/en_US.lang` lines for the revolver, its fifteen upgrades and their research (1.3.1710.4) | `lang/en_us.json` (from `tools/original/en_US.lang`) | verbatim except: Efficiency's line and the cost sentence of the third page reworded, "Telum" is "Aversio", "Atropods" is "Arthropods", the recipe lines are ours |
+| `RevolverUpgrade.java`, `ItemRevolver.java`, `EntityRevolverBullet.java`, `RevolverInfusionRecipe.java` (1.3.1710.4) | `revolver/**`, `item/RevolverItem.java`, `entity/RevolverBullet.java`, `menu/RevolverMenu.java`, `client/Revolver*` | the numbers and logic, reimplemented |

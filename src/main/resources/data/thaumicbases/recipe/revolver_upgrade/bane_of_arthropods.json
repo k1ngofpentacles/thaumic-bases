@@ -1,0 +1,40 @@
+{
+  "type": "thaumicbases:revolver_upgrade",
+  "upgrade": "bane_of_arthropods",
+  "components": [
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "thaumicbases:revolver"
+  },
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:revolver_bane_of_arthropods",
+    "stage": 1
+  }
+}

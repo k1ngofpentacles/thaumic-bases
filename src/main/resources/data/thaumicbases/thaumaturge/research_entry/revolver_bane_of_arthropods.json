@@ -1,0 +1,48 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_bane_of_arthropods.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -9,
+  "row": -20,
+  "icons": [
+    "thaumicbases:textures/research/revolver/bane_of_arthropods.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_bane_of_arthropods.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_bane_of_arthropods.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/bane_of_arthropods"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

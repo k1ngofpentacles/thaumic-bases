@@ -1,0 +1,36 @@
+{
+  "type": "thaumicbases:revolver_upgrade",
+  "upgrade": "tainted",
+  "components": [
+    {
+      "item": "thaumaturge:tainted_goo"
+    },
+    {
+      "item": "thaumaturge:taint_tendril"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "thaumicbases:revolver"
+  },
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:revolver_tainted",
+    "stage": 1
+  }
+}

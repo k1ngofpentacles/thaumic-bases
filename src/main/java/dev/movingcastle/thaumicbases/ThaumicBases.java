@@ -49,6 +49,8 @@ public final class ThaumicBases {
         TBDataComponents.COMPONENTS.register(modBus);
         TBSounds.SOUNDS.register(modBus);
         TBEnchantInfusion.SERIALIZERS.register(modBus);
+        dev.movingcastle.thaumicbases.revolver.RevolverUpgradeRecipe.SERIALIZERS.register(modBus);
+        dev.movingcastle.thaumicbases.registry.TBEntities.TYPES.register(modBus);
         dev.movingcastle.thaumicbases.registry.TBSpellBehaviors.BEHAVIORS.register(modBus);
         modBus.addListener(AddonAspectPacks::onAddPackFinders);
         modBus.addListener(BraceletApi::defaultComponents);

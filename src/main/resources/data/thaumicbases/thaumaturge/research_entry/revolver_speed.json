@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_speed.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -5,
+  "row": -24,
+  "icons": [
+    "thaumicbases:textures/research/revolver/speed.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_speed.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_speed.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/speed"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "thaumicbases:revolver_upgrade",
+  "upgrade": "heavy",
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:iron_sword"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "thaumicbases:revolver"
+  },
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:revolver_heavy",
+    "stage": 1
+  }
+}

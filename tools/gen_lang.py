@@ -463,6 +463,64 @@ L[f'research.{NS}.focus_activation.stage_1'] = join(
     'An infusion on a blank wand focus: mirrored glass, two Illuminating Curiosities and two Salis Mundus around it. It is cast alone, under the origin.',
     'Amplify (the modifier, any level): each level increases the range of interaction by 10 blocks. Will not work in unloaded chunks!')
 
+# ---------------------------------------------------------------- B9 part A: Thaumaturge's Revolver (items, sounds, death message, research)
+# Text changes from the original (all listed in the build report): "Atropods" is spelt Arthropods (D3, as "Eldrich"); the host's name of the ammo aspect,
+# Aversio, stands for TC4's Telum; the Efficiency line says what the code does (user answer H1); the cost line of the revolver's third page says the cost doubles
+# (user answer H1b).
+def rev(t): return t.replace('Atropods', 'Arthropods').replace('Telum', 'Aversio')
+
+
+L[f'item.{NS}.revolver'] = o('item.tb.revolver.name')
+L[f'item.{NS}.revolver.shots'] = 'Shots: %s'   # port-only (the original's tooltip listed the jar and the upgrades only)
+L[f'death.attack.revolver'] = '%1$s was shot'
+L[f'death.attack.revolver.player'] = '%1$s was shot by %2$s'
+L[f'subtitles.{NS}.revolver.shot'] = 'Revolver fires'
+L[f'subtitles.{NS}.revolver.click'] = 'Revolver clicks'
+L[f'subtitles.{NS}.revolver.reload'] = 'Revolver reloads'
+REVOLVER_UPGRADES = [   # (id, original upgrade key, original research key, original page key, the port's recipe line)
+    ('power', 'POWER', 'Power', 'pow',
+     'An infusion on the revolver: gunpowder, a fire charge, a firework rocket and two Salis Mundus around it.'),
+    ('accuracy', 'ACCURACY', 'Accuracy', 'acc', 'An infusion on the revolver: four glass panes, a carrot and a Salis Mundus around it.'),
+    ('silver', 'SILVER', 'Silver', 'sil',
+     'An infusion on the revolver: two Salis Mundus, two quicksilver and a silver ingot around it. A primal charm will do in the '
+     'silver ingot\'s place.'),
+    ('bane_of_arthropods', 'BANE_OF_ATROPODS', 'Atropods', 'atr',
+     'An infusion on the revolver: two spider eyes, a fermented spider eye and a Salis Mundus around it.'),
+    ('bane_of_eldritch', 'BANE_OF_ELDRITCH', 'EldritchBane', 'elb',
+     'An infusion on the revolver: an eye of ender, a Salis Mundus and an ender pearl around it.'),
+    ('piercing', 'PIERCING', 'Piercing', 'pir',
+     'An infusion on the revolver (with Thaumic Concilium): the six primal arrows and a diamond sword around it.'),
+    ('dueling', 'DUELING', 'Dueling', 'duel', 'An infusion on the revolver: three Salis Mundus, a bed and a ghast tear around it.'),
+    ('tainted', 'TAINTED', 'Tainted', 'tai', 'An infusion on the revolver: taint goo, a taint tendril and two Salis Mundus around it.'),
+    ('primal', 'PRIMAL', 'Primal', 'primal',
+     'An infusion on the revolver: two Salis Mundus, two primordial pearls and a diamond around it. Its shots reach out to 900 blocks, through walls, '
+     'and stop at the edge of the loaded world.'),
+    ('speed', 'SPEED', 'Speed', 'spe', 'An infusion on the revolver: two Salis Mundus and a feather around it.'),
+    ('efficiency', 'EFFICIENCY', 'Efficiency', 'eff',
+     'An infusion on the revolver: three Salis Mundus, blaze powder and an enchanted book around it.'),
+    ('eldritch', 'ELDRITCH', 'Eldritch', 'eld', 'An infusion on the revolver: two eldritch eyes and two Salis Mundus around it.'),
+    ('void', 'VOID', 'Void', 'void', 'An infusion on the revolver: five void ingots around it.'),
+    ('knowledge', 'KNOWLEDGE', 'Knowledge', 'kno', 'An infusion on the revolver: scribing tools, two Salis Mundus, a book and paper around it.'),
+    ('heavy', 'HEAVY', 'Heavy', 'hev', 'An infusion on the revolver: two Salis Mundus and an iron sword around it.'),
+]
+LEVELS = ' Each infusion raises the level by one, up to the maximum; each level already on the revolver doubles the cost in essentia and adds to the instability.'
+title('revolver', 'TB.Revolver')
+_p2 = o('tb.rec.revolver.page.2').replace('The aspect cost will also increase for each level of improvement by the amount it originally cost.',
+                                          'The aspect cost will also double for each level of improvement already installed.')
+L[f'research.{NS}.revolver.stage_0'] = rev(join(sub('TB.Revolver'), o('tb.rec.revolver.page.0'), o('tb.rec.revolver.page.1'), _p2))
+L[f'research.{NS}.revolver.stage_1'] = ('An infusion: an iron block in the centre; around it two fire charges, four gunpowder, a primal charm, two greatwood logs, '
+                                        'a wand focus, a bow and a repeater.')
+for up, okey, rkey, page, recipe in REVOLVER_UPGRADES:
+    L[f'item.{NS}.revolver.upgrade.{up}'] = rev(o(f'revolverUpgrade.{okey}.name'))
+    L[f'research.{NS}.revolver_{up}.title'] = rev(o(f'tc.research_name.TB.Revolver.{rkey}'))
+    text = o(f'tb.rec.revolver.{page}.page.0')
+    if up == 'efficiency':
+        text = ('You have found a way to get more out of the essentia the revolver uses. Each level of this upgrade gives one more shot for every point of '
+                'Aversio the revolver is loaded with. With the Primal upgrade, level 5 brings the cost of a shot down from 2 points to 1.<BR>'
+                + text.split('<BR>', 1)[1])
+    L[f'research.{NS}.revolver_{up}.stage_0'] = rev(join(sub(f'TB.Revolver.{rkey}'), text))
+    L[f'research.{NS}.revolver_{up}.stage_1'] = recipe + LEVELS
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

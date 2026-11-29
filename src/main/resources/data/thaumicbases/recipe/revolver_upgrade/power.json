@@ -1,0 +1,35 @@
+{
+  "type": "thaumicbases:revolver_upgrade",
+  "upgrade": "power",
+  "components": [
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:firework_rocket"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 16
+    }
+  ],
+  "display_catalyst": {
+    "item": "thaumicbases:revolver"
+  },
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:revolver_power",
+    "stage": 1
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_piercing.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -7,
+  "row": -25,
+  "icons": [
+    "thaumicbases:textures/research/revolver/piercing.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_piercing.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_piercing.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/piercing"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumicconcilium"
+    }
+  ]
+}

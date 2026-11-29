@@ -1,0 +1,70 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_primal.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -10,
+  "row": -25,
+  "icons": [
+    "thaumicbases:textures/research/revolver/primal.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_primal.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 4
+    },
+    {
+      "text": "research.thaumicbases.revolver_primal.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/primal"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 6
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "spiky"
+  ]
+}

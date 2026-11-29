@@ -1,0 +1,33 @@
+{
+  "type": "thaumicbases:revolver_upgrade",
+  "upgrade": "bane_of_eldritch",
+  "components": [
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "thaumicbases:revolver"
+  },
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:revolver_bane_of_eldritch",
+    "stage": 1
+  }
+}

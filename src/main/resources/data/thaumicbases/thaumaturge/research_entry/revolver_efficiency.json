@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_efficiency.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -9,
+  "row": -22,
+  "icons": [
+    "thaumicbases:textures/research/revolver/efficiency.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_efficiency.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_efficiency.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/efficiency"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,3 +1,14 @@
+## B9 (0.9.0, Thaumaturge's Revolver): deployed 2026-11-29, pack-tested (full run 943/943, `bases_` 151), not tested in game
+
+Design `../../docs/design/tb-b9-design.md` (the user's answers H1 Efficiency as coded with the install order fixed, H1b cost doubles per
+level, H2 Silver hits undead, Witchery demons, vampires, werewolf mobs and werewolf players (level > 0, by reflection), H3 Primal reach 900
+blocks). The revolver, jar ammo of aversio, the bullet (shatters glass and plants, 14 damage), 15 upgrades by the `thaumicbases:revolver_upgrade`
+infusion (no Poisoned: D4), 16 research entries. Look: the original OBJ and textures; hold, aim (sneak) and the recoil kick by the chief's Fable
+agent on the Sonnet builder's code, approved by the user. Recipe substitutions (`PROVISIONAL(recipes)` in `tools/gen_b9.py`): the bone bow -> a
+bow; the fire focus -> a blank `focus_1`; Silver's middle slot takes a silver ingot or a primal charm (`SILVER_OR_CHARM`); Piercing loads only
+with Thaumic Concilium (its primal arrows). Text: "Telum" -> "Aversio", "Atropods" -> "Arthropods", the Efficiency and cost lines reworded.
+In-game checks: the QA chapter (`tb_revolver`, `tb_revolver_look`, `tb_revolver_upgrades`, `tb_revolver_upgrade_effects`).
+
 ## 0.7.1 (2026-11-29, deployed): B7 plus the scythe's look
 - Herobrine's Scythe: carry and reaping stroke (chief's Fable agent; approved by the user), own 18-tick stroke timer, attack speed 0.8/s (user). The blade travels tip first, edge toward the wielder. Design `../../docs/design/tb-b7-design.md` section 7.
 - Needs in-game testing: every B7 QA check (`tools/qa-quests/specs/thaumic_bases.json`, ids `tb_*` from `tb_campfire` to `tb_herobrines_scythe`); for the scythe also left hand, sneaking, multiplayer, mobs holding it.

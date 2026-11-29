@@ -1,0 +1,48 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_accuracy.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -9,
+  "row": -19,
+  "icons": [
+    "thaumicbases:textures/research/revolver/accuracy.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_accuracy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_accuracy.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/accuracy"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

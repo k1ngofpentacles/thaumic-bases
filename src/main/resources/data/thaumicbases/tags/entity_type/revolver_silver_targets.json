@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:undead",
+    {
+      "id": "#witchery:demonic_entity",
+      "required": false
+    },
+    {
+      "id": "witchery:vampire",
+      "required": false
+    },
+    {
+      "id": "witchery:werewolf",
+      "required": false
+    }
+  ]
+}

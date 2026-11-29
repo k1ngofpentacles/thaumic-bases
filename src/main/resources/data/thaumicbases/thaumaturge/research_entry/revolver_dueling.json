@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_dueling.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -9,
+  "row": -21,
+  "icons": [
+    "thaumicbases:textures/research/revolver/dueling.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_dueling.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_dueling.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/dueling"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

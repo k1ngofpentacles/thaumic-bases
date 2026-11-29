@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_bane_of_eldritch.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -10,
+  "row": -20,
+  "icons": [
+    "thaumicbases:textures/research/revolver/bane_of_eldritch.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_bane_of_eldritch.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_bane_of_eldritch.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/bane_of_eldritch"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

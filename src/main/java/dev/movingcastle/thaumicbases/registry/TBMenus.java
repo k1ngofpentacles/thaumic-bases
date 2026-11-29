@@ -24,6 +24,11 @@ public final class TBMenus {
         }
     }
 
+    /** B9: the revolver's jar menu; the extra data is the hotbar slot (0 to 8) the revolver is in. */
+    public static final DeferredHolder<MenuType<?>, MenuType<dev.movingcastle.thaumicbases.menu.RevolverMenu>> REVOLVER = MENUS.register("revolver",
+            () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create((id, inv, buf) ->
+                    new dev.movingcastle.thaumicbases.menu.RevolverMenu(id, inv, buf.readVarInt())));
+
     private TBMenus() {
     }
 }

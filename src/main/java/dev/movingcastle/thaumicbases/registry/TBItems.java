@@ -193,6 +193,9 @@ public final class TBItems {
     public static final DeferredItem<Item> HEROBRINES_SCYTHE = ITEMS.registerItem("herobrines_scythe",
             p -> new HerobrinesScytheItem(p.rarity(Rarity.UNCOMMON)));
 
+    /** B9: Thaumaturge's Revolver (1561 uses and rare come from the item; the upgrades, shots, jar and barrel are data components). */
+    public static final DeferredItem<Item> REVOLVER = ITEMS.registerItem("revolver", dev.movingcastle.thaumicbases.item.RevolverItem::new);
+
     private static DeferredItem<Item> bloody(String id, ArmorItem.Type type) {
         return ITEMS.registerItem(id, p -> new BloodyArmorItem(TBMaterials.BLOODY, type,
                 p.durability(type.getDurability(TBMaterials.BLOODY_DURABILITY_FACTOR))));
@@ -232,7 +235,7 @@ public final class TBItems {
         out.addAll(SPIKES.values());
         out.addAll(List.of(BLOODY_FABRIC, BLOODY_ROBE, BLOODY_LEGGINGS, BLOODY_BOOTS, VOID_SHEARS, VOID_FLINT_AND_STEEL, CRYING_OBELISK));
         ANVILS.values().forEach(out::addAll);
-        out.addAll(List.of(THAUMIUM_WAND_ROD, VOID_WAND_ROD, THAUMIUM_STAFF_ROD, VOID_STAFF_ROD, HEROBRINES_SCYTHE));
+        out.addAll(List.of(THAUMIUM_WAND_ROD, VOID_WAND_ROD, THAUMIUM_STAFF_ROD, VOID_STAFF_ROD, HEROBRINES_SCYTHE, REVOLVER));
         return out;
     }
 

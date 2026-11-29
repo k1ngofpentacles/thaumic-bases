@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_knowledge.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -8,
+  "row": -24,
+  "icons": [
+    "thaumicbases:textures/research/revolver/knowledge.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_knowledge.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_knowledge.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/knowledge"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

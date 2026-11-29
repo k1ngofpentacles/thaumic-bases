@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumicconcilium"
+    }
+  ],
+  "type": "thaumicbases:revolver_upgrade",
+  "upgrade": "piercing",
+  "components": [
+    {
+      "item": "thaumicconcilium:primal_arrow_aer"
+    },
+    {
+      "item": "thaumicconcilium:primal_arrow_terra"
+    },
+    {
+      "item": "thaumicconcilium:primal_arrow_ignis"
+    },
+    {
+      "item": "thaumicconcilium:primal_arrow_aqua"
+    },
+    {
+      "item": "thaumicconcilium:primal_arrow_ordo"
+    },
+    {
+      "item": "thaumicconcilium:primal_arrow_perditio"
+    },
+    {
+      "item": "minecraft:diamond_sword"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 64
+    }
+  ],
+  "display_catalyst": {
+    "item": "thaumicbases:revolver"
+  },
+  "instability": 5,
+  "research": {
+    "entry": "thaumicbases:revolver_piercing",
+    "stage": 1
+  }
+}

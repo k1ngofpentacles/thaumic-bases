@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_void.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -5,
+  "row": -25,
+  "icons": [
+    "thaumicbases:textures/research/revolver/void.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_void.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 2
+    },
+    {
+      "text": "research.thaumicbases.revolver_void.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/void"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

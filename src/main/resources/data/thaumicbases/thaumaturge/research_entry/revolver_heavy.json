@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_heavy.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -9,
+  "row": -23,
+  "icons": [
+    "thaumicbases:textures/research/revolver/heavy.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_heavy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_heavy.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/heavy"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -18,6 +18,14 @@ public final class TBSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> FIRE_LOOP = SOUNDS.register("fire.loop",
             () -> SoundEvent.createVariableRangeEvent(ThaumicBases.id("fire.loop")));
 
+    /** B9: the revolver's three sounds ({@code revolver_shot.ogg}, {@code revolver_no_ammo.ogg}, {@code revolver_reload.ogg}, 1.3.1710.4). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_SHOT = SOUNDS.register("revolver.shot",
+            () -> SoundEvent.createVariableRangeEvent(ThaumicBases.id("revolver.shot")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_CLICK = SOUNDS.register("revolver.click",
+            () -> SoundEvent.createVariableRangeEvent(ThaumicBases.id("revolver.click")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_RELOAD = SOUNDS.register("revolver.reload",
+            () -> SoundEvent.createVariableRangeEvent(ThaumicBases.id("revolver.reload")));
+
     static {
         for (UkuleleVariant v : UkuleleVariant.values()) {
             GUITAR.put(v, SOUNDS.register(v.soundPath(), () -> SoundEvent.createVariableRangeEvent(ThaumicBases.id(v.soundPath()))));

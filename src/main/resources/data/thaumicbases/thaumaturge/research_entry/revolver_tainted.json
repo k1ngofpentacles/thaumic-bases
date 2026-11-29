@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_tainted.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -4,
+  "row": -24,
+  "icons": [
+    "thaumicbases:textures/research/revolver/tainted.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_tainted.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 3
+    },
+    {
+      "text": "research.thaumicbases.revolver_tainted.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/tainted"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

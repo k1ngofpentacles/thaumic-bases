@@ -32,6 +32,20 @@ public final class TBClient {
                 : dev.movingcastle.thaumicbases.registry.TBMenus.TYPES.values()) {
             event.<net.minecraft.world.inventory.AnvilMenu, TBAnvilScreen>register(type.get(), TBAnvilScreen::new);
         }
+        event.register(dev.movingcastle.thaumicbases.registry.TBMenus.REVOLVER.get(), RevolverScreen::new);
+    }
+
+    /** B9 part B: the revolver's item renderer (the OBJ, its barrel and pulse). */
+    @SubscribeEvent
+    public static void revolverExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+        event.registerItem(new RevolverRenderer.Extensions(), TBItems.REVOLVER.get());
+    }
+
+    /** B9: the revolver's bullet draws nothing (the original's {@code RenderBullet}); its trail is particles. */
+    @SubscribeEvent
+    public static void entityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(dev.movingcastle.thaumicbases.registry.TBEntities.REVOLVER_BULLET.get(),
+                net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
 
     @SubscribeEvent

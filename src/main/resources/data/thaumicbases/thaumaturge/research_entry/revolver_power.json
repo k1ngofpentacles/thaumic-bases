@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_power.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -7,
+  "row": -24,
+  "icons": [
+    "thaumicbases:textures/research/revolver/power.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_power.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_power.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/power"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

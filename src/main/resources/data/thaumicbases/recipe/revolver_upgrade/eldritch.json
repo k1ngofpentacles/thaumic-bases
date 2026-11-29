@@ -1,0 +1,36 @@
+{
+  "type": "thaumicbases:revolver_upgrade",
+  "upgrade": "eldritch",
+  "components": [
+    {
+      "item": "thaumaturge:eldritch_eye"
+    },
+    {
+      "item": "thaumaturge:eldritch_eye"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "thaumicbases:revolver"
+  },
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:revolver_eldritch",
+    "stage": 1
+  }
+}
