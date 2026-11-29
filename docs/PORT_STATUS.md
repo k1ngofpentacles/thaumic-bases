@@ -8,6 +8,9 @@ agent on the Sonnet builder's code, approved by the user. Recipe substitutions (
 bow; the fire focus -> a blank `focus_1`; Silver's middle slot takes a silver ingot or a primal charm (`SILVER_OR_CHARM`); Piercing loads only
 with Thaumic Concilium (its primal arrows). Text: "Telum" -> "Aversio", "Atropods" -> "Arthropods", the Efficiency and cost lines reworded.
 In-game checks: the QA chapter (`tb_revolver`, `tb_revolver_look`, `tb_revolver_upgrades`, `tb_revolver_upgrade_effects`).
+Asset audit note: `block/briar_stage_0_top.png` and `briar_stage_1_top.png` are fully transparent 16x16 sprites (the short briar stages have
+no top half), so the audit's CHECK rows for them are false matches of an empty image against every source (chief, 2026-11-29); they ship.
+Not shot in the harness: a zombie holding the revolver after the last `RevolverPose.THIRD` fix (x 25°, pivot (0, 2.0, -1.8)).
 
 ## 0.7.1 (2026-11-29, deployed): B7 plus the scythe's look
 - Herobrine's Scythe: carry and reaping stroke (chief's Fable agent; approved by the user), own 18-tick stroke timer, attack speed 0.8/s (user). The blade travels tip first, edge toward the wielder. Design `../../docs/design/tb-b7-design.md` section 7.
