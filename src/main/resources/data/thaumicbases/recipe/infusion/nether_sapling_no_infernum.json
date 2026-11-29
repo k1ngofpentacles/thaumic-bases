@@ -1,0 +1,97 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:sapling_greatwood"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:cinderpearl"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:ignis"
+        }
+      }
+    },
+    {
+      "item": "thaumaturge:cinderpearl"
+    },
+    {
+      "item": "thaumaturge:ethereal_bloom"
+    },
+    {
+      "item": "thaumaturge:cinderpearl"
+    },
+    {
+      "item": "thaumaturge:cinderpearl"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:ignis"
+        }
+      }
+    },
+    {
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:ignis"
+        }
+      }
+    },
+    {
+      "item": "thaumaturge:ethereal_bloom"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 32
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:nether_tree",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:nether_sapling"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:or",
+        "values": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "thaumadditions"
+          },
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "forbiddenmagic"
+          }
+        ]
+      }
+    }
+  ]
+}

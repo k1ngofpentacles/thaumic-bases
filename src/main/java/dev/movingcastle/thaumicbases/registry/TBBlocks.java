@@ -13,10 +13,19 @@ import dev.movingcastle.thaumicbases.block.RedlonStemBlock;
 import dev.movingcastle.thaumicbases.block.TBCropBlock;
 import dev.movingcastle.thaumicbases.block.TobaccoCropBlock;
 import java.util.List;
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.LinkedHashMap;
 import java.util.function.Supplier;
+import dev.movingcastle.thaumicbases.block.TBLeavesBlock;
+import dev.movingcastle.thaumicbases.block.TBLogBlock;
+import dev.movingcastle.thaumicbases.block.TBPlanksBlock;
+import dev.movingcastle.thaumicbases.block.TBSaplingBlock;
+import dev.movingcastle.thaumicbases.tree.TBTree;
+import dev.movingcastle.thaumicbases.tree.TBTreeGrowers;
 import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -158,6 +167,60 @@ public final class TBBlocks {
     public static final DeferredBlock<PyrofluidBlock> PYROFLUID = BLOCKS.register("pyrofluid",
             () -> new PyrofluidBlock(BlockBehaviour.Properties.of().mapColor(MapColor.FIRE).strength(5.0F).lightLevel(s -> 15).noOcclusion()
                     .sound(SoundType.STONE)));
+
+    // ---- B6: the four trees and their wood (1.3's BlockTBLog/BlockTBLeaves/BlockTBSapling, 1.8.9's planks and wood slabs)
+    public static final Map<TBTree, DeferredBlock<TBLogBlock>> LOGS = new EnumMap<>(TBTree.class);
+    public static final Map<TBTree, DeferredBlock<TBLeavesBlock>> LEAVES = new EnumMap<>(TBTree.class);
+    public static final Map<TBTree, DeferredBlock<TBSaplingBlock>> SAPLINGS = new EnumMap<>(TBTree.class);
+    public static final Map<TBTree, DeferredBlock<TBPlanksBlock>> PLANKS = new EnumMap<>(TBTree.class);
+    public static final Map<TBTree, DeferredBlock<SlabBlock>> SLABS = new EnumMap<>(TBTree.class);
+
+    private static MapColor treeColor(TBTree t) {
+        return switch (t) {
+            case GOLDEN_OAK -> MapColor.GOLD;
+            case PEACEFUL -> MapColor.COLOR_GREEN;
+            case NETHER -> MapColor.NETHER;
+            case ENDER -> MapColor.COLOR_BLACK;
+        };
+    }
+
+    static {
+        for (TBTree t : TBTree.values()) {
+            // Log: BlockOldLog's numbers (hardness 2, resistance 2 on 1.21's scale), wood sound; the nether wood is not ignited by lava.
+            LOGS.put(t, BLOCKS.register(t.log(), () -> {
+                BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(treeColor(t)).instrument(NoteBlockInstrument.BASS)
+                        .strength(2.0F).sound(SoundType.WOOD);
+                BlockBehaviour.Properties q = t.fireSource ? p : p.ignitedByLava();
+                return t == TBTree.PEACEFUL ? new dev.movingcastle.thaumicbases.block.PeacefulLogBlock(q) : new TBLogBlock(t, q);
+            }));
+            // Leaves: BlockLeaves' numbers (hardness 0.2); the ender leaves are light 11 (BlockTBLeaves.getLightValue).
+            LEAVES.put(t, BLOCKS.register(t.leaves(), () -> {
+                BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks()
+                        .sound(SoundType.GRASS).noOcclusion().isValidSpawn((s, l, pos, e) -> e == EntityType.OCELOT || e == EntityType.PARROT)
+                        .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false).pushReaction(PushReaction.DESTROY)
+                        .isRedstoneConductor((s, l, pos) -> false);
+                if (!t.fireSource) {
+                    p = p.ignitedByLava();
+                }
+                if (t.dragonImmune) {
+                    p = p.lightLevel(s -> 11);
+                }
+                return new TBLeavesBlock(t, p);
+            }));
+            SAPLINGS.put(t, BLOCKS.register(t.sapling(), () -> new TBSaplingBlock(TBTreeGrowers.of(t),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS)
+                            .pushReaction(PushReaction.DESTROY))));
+            // Planks: hardness 2, resistance 45 in 1.7.10's units = 27 on 1.21's scale (x 0.6, as B5a); wood sound.
+            PLANKS.put(t, BLOCKS.register(t.planks(), () -> {
+                BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(treeColor(t)).instrument(NoteBlockInstrument.BASS)
+                        .strength(2.0F, 27.0F).sound(SoundType.WOOD);
+                return new TBPlanksBlock(t, t.fireSource ? p : p.ignitedByLava());
+            }));
+            // Wood slab: hardness 2, resistance 1.0 (0.6 here). The original sets no fire info on the slabs, so they stay inert.
+            SLABS.put(t, BLOCKS.register(t.slab(), () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(treeColor(t))
+                    .instrument(NoteBlockInstrument.BASS).strength(2.0F, 0.6F).sound(SoundType.WOOD))));
+        }
+    }
 
     private TBBlocks() {
     }

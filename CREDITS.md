@@ -14,7 +14,7 @@ Modbder's statements disagree (repo LICENSE CC0, README CC BY-SA 4.0, CurseForge
 (`docs/audits/oculifelis-comparison.md` in the workspace). Share-alike: the adapted parts stay CC BY-SA 4.0 in every copy and fork.
 
 **CC BY-SA 4.0 (adapted from Thaumic Bases, or mixed):**
-- Java: `block/**`, `item/**` (all classes ported from the original's logic), `bracelet/**`, `api/**`, `compass/**`, `ukulele/**`,
+- Java: `block/**`, `item/**`, `tree/**` (the four trees: the aura and fire numbers are the original's) (all classes ported from the original's logic), `bracelet/**`, `api/**`, `compass/**`, `ukulele/**`,
   `client/Bracelet*`, `client/Ukulele*`, `client/Compass*`, `network/Bracelet*`, `registry/TBSounds.java` and `registry/TBMaterials.java`
   (the numbers and tracks come from the original). Their bracelet casting code from Thaumic Concilium (WTFPL) is a permissive source and
   travels with them.
@@ -48,6 +48,10 @@ recoloured thauminite and brass copies. They derive from Thaumaturge's art, not 
   first-person and third-person playing poses (`client/UkuleleFirstPerson`, `UkuleleStrum`, `UkuleleArmPose`, `UkuleleBodyLayer`) are ours,
   changed from 1.8.9 `UkuleleRenderer` (user decisions D7-D9).
   `bracelet/BraceletAuraDraw` and the brass kind are new (the original's text only claimed the draw).
+- `block/TBLogBlock`, `block/TBLeavesBlock`, `block/TBPlanksBlock`, `block/TBSaplingBlock`, `tree/TBTree`, `tree/TreeAura`: from `BlockTBLog`,
+  `BlockTBLeaves` and `BlockTBSapling` (1.3.1710.4) and 1.8.9's `BlockTBPlanks` and `BlockWoodSlab` (fire values, particles, the ground conversion
+  ratios, the spawn lists, the drop chances). The Dynamic Trees glue (`compat/dynamictrees/**`, `tree/OptionalTreeFeature`) is ours (MIT), written
+  against the public layout of Dynamic Trees and Thaumaturge.
 - `item/ThauminiteCompassItem`, `client/CompassClient`, `compass/SpawnerFinder`: from 1.8.9's `ItemSpawnerCompass`, `TBUtils` and
   `TBEventHandler` (the beam numbers and the nearest-spawner search).
 - `api/bracelet/*`, `bracelet/*`, `client/Bracelet*`, `network/Bracelet*`: from `ItemCastingBracelet` (the thirteen kinds, capacities, caps,
@@ -92,3 +96,9 @@ recoloured thauminite and brass copies. They derive from Thaumaturge's art, not 
 | (primal shroom, mature stage) | `block/primal_shroom_stage_3.png`, `block/primal_shroom_stage_3_glow.png` (animated) | new art drawn with the art kit by `tools/draw_primal_shroom.py` (the original's file matched a tier C texture, so it is not used); the fleck colours are the six primal aspect colour values from Thaumaturge's aspect definitions |
 | `blocks/briar/stage_N_{bot,top}.png`, `aurelia/{closed,open,petal}.png`, `flaxium.png`, `rainbowCacti/{top,side,bottom}.png`, `redlon/redlon_{disconnected,connected}.png`, `blazingFluid/block.png` (+ `.mcmeta`) and `leftovers.png` (1.3.1710.4) | `block/briar_stage_N_{bot,top}.png`, `aurelia_{closed,open}.png`, `aurelia_petal.png`, `flaxium.png`, `rainbow_cactus_{top,side,bottom}.png`, `redlon_stem.png`, `redlon_stem_connected.png`, `pyrofluid.png` (+ `.mcmeta`), `pyrofluid_hardened.png` | unaltered |
 | `items/{plax_seeds,metalleat_seeds,lucrite_seeds,lazullia_seeds,briar_seedbag,aurelia_petal,rosehip_syrup}.png`, `knose_seed.png`, `seeds_sweed.png`, `redlon_seed.png`, `glieonia_seed.png`, `void_seed.png`, `bucket_blazing_fluid.png`, `knose/<kind>Fragment.png` (1.3.1710.4) | `item/<same name>.png`, `knose_sprout.png`, `sweed_seeds.png`, `redlon_seeds.png`, `glieonia_seeds.png`, `void_seeds.png`, `pyrofluid_bucket.png`, `<kind>_fragment.png` | unaltered |
+| `blocks/{goldenOak,peacefullTree,netherTree,enderTree}/sapling.png` and `blocks/{peacefullTree,netherTree,enderTree}/leaves.png` (1.3.1710.4) | `block/<tree>_sapling.png`, `block/{peaceful,nether,ender}_leaves.png` (tree = `golden_oak`, `peaceful`, `nether`, `ender`) | unaltered |
+| `blocks/{peacefullTree,netherTree,enderTree}/{log,log_top}.png` and `blocks/enderTree/planks.png` (1.3.1710.4) | `block/<tree>_log.png`, `block/<tree>_log_top.png`, `block/ender_planks.png` | unaltered |
+| `blocks/goldenOak/{log,log_top,planks}.png`, `blocks/{peacefullTree,netherTree}/planks.png` (1.8.9, 2.1.189.32) | `block/golden_oak_log.png`, `block/golden_oak_log_top.png`, `block/golden_oak_planks.png`, `block/{peaceful,nether}_planks.png` | unaltered |
+| `assets/thaumicbases/lang/en_US.lang` lines for the four trees, their wood and research (1.3.1710.4; the wood and slab names 1.8.9, "Peacefull" corrected to "Peaceful") | `lang/en_us.json` (from `tools/original/en_US.lang` and `en_US_tb18.lang`) | verbatim except that spelling; port-only recipe lines are ours |
+| Thaumaturge `textures/block/leaves_silverwood.png` (Thaumaturge assets, by its author's permission, `docs/licences/thaumaturge-assets-permission.md` in the workspace; altered Thaumaturge (leaves_silverwood)) | `block/golden_oak_leaves.png` | altered: hue turned to gold, lightness and alpha kept, by `tools/gen_b6.py` (user decision E5; replaces the Thaumic Bases original, which the asset audit found derived from Thaumcraft art) |
+| `blocks/peacefullTree/log.png` (1.3.1710.4) | `block/peaceful_log_plain.png` (the side of every peaceful log but the heart-state one) | altered: the heart pixels inpainted from the surrounding bark by `tools/gen_b6.py` (user decision E10); `block/peaceful_log.png` stays the unaltered original with the heart |

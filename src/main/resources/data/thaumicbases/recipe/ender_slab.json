@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_slab",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumicbases:ender_planks"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:ender_slab",
+    "count": 6
+  }
+}

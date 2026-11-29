@@ -1,0 +1,51 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "minecraft:birch_sapling"
+  },
+  "components": [
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:lamp_fertility"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 18
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:peaceful_tree",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:peaceful_sapling"
+  }
+}

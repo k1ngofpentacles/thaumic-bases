@@ -1,0 +1,7 @@
+{
+  "parent": "dynamictrees:item/branch",
+  "textures": {
+    "bark": "thaumicbases:block/golden_oak_log",
+    "rings": "thaumicbases:block/golden_oak_log_top"
+  }
+}

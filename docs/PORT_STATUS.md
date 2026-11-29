@@ -1,5 +1,28 @@
 # Thaumic Bases port status
 
+## B6 (the four trees and their wood): built 2026-11-28, pack-tested (batch `bases_`, 15 new tests in `BasesB6Tests`), version not bumped (the lane bumps to 0.6.0)
+
+- Built: four logs (`golden_oak_log` is 1.8.9's), leaves, saplings, planks and wood slabs (20 blocks, 20 items); fire rules (logs 5/5, leaves 30/60,
+  planks 5/20; nether wood, leaves and planks never burn and are fire sources; ender log, leaves, planks in `minecraft:dragon_immune`, ender leaves light
+  11; E4); leaves loot with sticks, the sapling at 1/50 (golden) and 1/30 (others) with 1.7.10's fortune steps, the golden oak's golden apple 1/200 (E1),
+  shears and silk touch give the leaves (peaceful too); planks 1 log to 4, slabs 3 to 6, every log smelts to charcoal; four infusions (the nether one in two
+  files, with and without Thaumic Additions: infernum 32, else ignis 48) and four hidden research entries on the original's cells.
+- Dynamic Trees (data in `trees/thaumicbases/`, generator `tools/gen_b6.py`): family, species and leaves properties `thaumicbases:tb_<tree>`; DT names its
+  blocks after the path alone, so the blocks are `dynamictrees:tb_<tree>_branch`, `_leaves`, `_sapling`, `_seed`. `compat/dynamictrees/`: the
+  `thaumicbases:tree_aura` `GenFeature` (property `kind`), registered on DT's `RegistryEvent` (`TBDynamicTrees.init`, behind a mod-list check), the built-in
+  client pack (`resourcepacks/dynamictrees`). A sapling's grower places the species' first stage (`Species.transitionToTree`: a twig on rooty soil), which
+  Dynamic Trees then grows; the host places a full tree from a JoCode. Without DT the same sapling grows the vanilla tree (`<tree>_tree` configured features,
+  `OptionalTreeFeature`) and the leaves roll `1/60` of the aura on their random tick (`TreeAura.LEAF_SCALE`).
+- Gaps and lane calls for review: the tree names `tb_<tree>` also name the species and leaves properties (the design named only the families);
+  `dynamictrees:branches` lists the nether and ender branches (the design left them out of `branches_that_burn` only; without a `branches` entry they are not
+  in `minecraft:logs`, so Sable Trees cannot fell them); the aura scans from a branch end, so a tall tree's ends can be above the scan depth (6, 8, 11) and
+  the roll then misses (see the report); DT leaves are Dynamic Trees' own block, which has no light level: the ender tree's leaves glow only as the
+  primitive block (placed by hand or in the vanilla fallback tree); the golden oak log smelts (the original's 1.8.9 list stopped at the other three);
+  planks 45 and slab 1.0 are converted to 1.21's scale (27 and 0.6, as B5a); the slabs have no fire values (the original sets none); peaceful planks and
+  slab read "Peaceful" (1.8.9's "Peacefull" corrected); the nether research notes use ignis for both `fire` and `nether` (a note cannot name an add-on aspect).
+- Fix round (lane review): the four DT tree shots looked identical because the harness scene's `/fill` exceeded the 32768-block limit and failed, so later trees were never placed (scenes now place the trees side by side). The nether recipe, research notes and item aspects use infernum when Thaumic Additions or Forbidden Magic is loaded (recipe `neoforge:or`; notes and item aspects in the pack `resourcepacks/addon_infernum`, `AddonAspectPacks`), else fire 32 (`nether_sapling_no_infernum`). The aura reach counts from the lowest tree block of the column (`TreeAura.canopyFloor`). Golden oak leaves: host silverwood leaves recoloured gold (E5). (Ender DT leaves: see E7 below.)
+- Needs testing in game (the QA chapter is the chief's): see the report.
+
 ## 0.5.0 (2026-11-28): B5 close-out, not deployed
 
 - B5a and B5b together (below). Close-out fixes: the briar is a `CropBlock` (mature lower half) so golems harvest it, as the original's standard golem crop
@@ -312,3 +335,5 @@ entries appear in order and the eldritch (warp 2) and tainted (warp 3) entries c
 All adapted Thaumic Bases material is now CC BY-SA 4.0 (our own code stays MIT); user decision 2026-11-28, evidence `docs/audits/oculifelis-comparison.md`
 (Modbder: repo LICENSE CC0, README CC BY-SA 4.0, CurseForge CC BY 3.0; strictest applies). Changed: `LICENSE`, `CREDITS.md` (licence boundary list),
 `PERMISSIONS.md`, `README.md`, `neoforge.mods.toml` (`MIT AND CC-BY-SA-4.0`), source comments, generator comments, `CLAUDE.md`. No behaviour change.
+
+- User deviations from the original (decisions E6, E8, E9, E10 in `docs/design/tb-b6-decisions.md`): E6 the aura reach counts from the lowest tree block of the column (6/8/11), not from each leaf; E7 ender DT leaves give light 11 (`"light": 11` in `tb_ender` leaves properties; replaces the earlier "no light" note); E8 the golden oak log smelts to one gold nugget (0.15 xp), the other three to charcoal; E9 saplings grow by Dynamic Trees growth, not a full tree at once; E10 the peaceful log shows its heart only on the trunk block two above the soil of a grown tree (a client model, `compat/dynamictrees/client/HeartBranch`, for Dynamic Trees; `heart=true` set by the `thaumicbases:heart_log` decorator for the vanilla fallback tree); every other peaceful log, item and branch is plain bark (`peaceful_log_plain.png`).

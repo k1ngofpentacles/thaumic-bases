@@ -266,6 +266,38 @@ for name, key, pages, recipe in PLANT_RES:
     L[f'research.{NS}.{name}.stage_0'] = join(sub(f'TB.{key}'), *[o(f'tb.rec.{p}') for p in pages])
     L[f'research.{NS}.{name}.stage_1'] = recipe
 
+# ---------------------------------------------------------------- B6: the four trees and their wood (1.3 names, 1.8.9 wood names; the port's recipe lines)
+TREE_KEYS = {   # tree: (sapling key, log key, leaves key, planks key (1.8.9), research key, page key)
+    'golden_oak': ('goldenOakSapling', None, 'goldenOakLeaves', 'goldenOakPlanks', 'GoldenOak', 'goldenOak'),
+    'peaceful': ('peacefullTreeSapling', 'peacefullTreeLog', 'peacefullTreeLeaves', 'peacefullTreePlanks', 'PeacefulSapling', 'peacefulTree'),
+    'nether': ('netherTreeSapling', 'netherTreeLog', 'netherTreeLeaves', 'netherTreePlanks', 'NetherSapling', 'netherTree'),
+    'ender': ('enderTreeSapling', 'enderTreeLog', 'enderTreeLeaves', 'enderTreePlanks', 'EnderSapling', 'enderTree'),
+}
+TREE_RES = {'golden_oak': 'golden_oak', 'peaceful': 'peaceful_tree', 'nether': 'nether_tree', 'ender': 'ender_tree'}
+TREE_RECIPE = {
+    'golden_oak': 'An infusion: an oak sapling in the centre; around it two apples and two golden apples.',
+    'peaceful': 'An infusion: a birch sapling in the centre; around it two slime balls, three Salis Mundus, two shimmerleaf and a Lamp of Fertility.',
+    'nether': 'An infusion: a greatwood sapling in the centre; around it four cinderpearls, three fire crystals, two ethereal blooms and a bucket of lava. '
+              'The essentia is infernum with Thaumic Additions or Forbidden Magic, else 32 ignis.',
+    'ender': 'An infusion: a silverwood sapling in the centre; around it four balanced shards, four ender pearls, two nitor and an ethereal bloom.',
+}
+for tree, (sap, lg, lv, pl, res, page) in TREE_KEYS.items():
+    L[f'block.{NS}.{tree}_sapling'] = o(f'tile.{sap}.name')
+    L[f'block.{NS}.{tree}_leaves'] = o(f'tile.{lv}.name')
+    L[f'block.{NS}.{tree}_log'] = old18['tile.goldenTreeLog.name'] if lg is None else o(f'tile.{lg}.name')
+    L[f'block.{NS}.{tree}_planks'] = old18[f'tile.{pl}.name'].replace('Peacefull', 'Peaceful')   # the 1.8.9 text spells it "Peacefull"
+    L[f'block.{NS}.{tree}_slab'] = old18[f'tile.tb.woodSlab.{pl}.name'].replace('Peacefull', 'Peaceful')
+    title(TREE_RES[tree], f'TB.{res}')
+    L[f'research.{NS}.{TREE_RES[tree]}.stage_0'] = join(sub(f'TB.{res}'), o(f'tb.rec.{page}.page.0'))
+    L[f'research.{NS}.{TREE_RES[tree]}.stage_1'] = TREE_RECIPE[tree]
+    # the blocks Dynamic Trees generates for the species (the host does the same for greatwood: its keys are the host's own text)
+    name = old18['tile.goldenTreeLog.name'].replace(' Wood', '') if lg is None else o(f'tile.{lg}.name').replace(' Wood', '')
+    L[f'block.dynamictrees.tb_{tree}_branch'] = f'{name} Tree'
+    L[f'block.dynamictrees.tb_{tree}_leaves'] = o(f'tile.{lv}.name')
+    L[f'block.dynamictrees.tb_{tree}_sapling'] = o(f'tile.{sap}.name')
+    L[f'item.dynamictrees.tb_{tree}_branch'] = f'{name} Tree'
+    L[f'item.dynamictrees.tb_{tree}_seed'] = f'{name} Seed'
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

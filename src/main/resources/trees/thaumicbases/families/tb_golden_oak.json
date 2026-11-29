@@ -1,0 +1,11 @@
+{
+  "common_leaves": "thaumicbases:tb_golden_oak",
+  "common_species": "thaumicbases:tb_golden_oak",
+  "primitive_log": "thaumicbases:golden_oak_log",
+  "max_branch_radius": 8,
+  "generate_stripped_branch": false,
+  "texture_overrides": {
+    "branch": "thaumicbases:block/golden_oak_log",
+    "branch_top": "thaumicbases:block/golden_oak_log_top"
+  }
+}

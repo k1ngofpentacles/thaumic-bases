@@ -1,0 +1,8 @@
+{
+  "primitive_leaves": "thaumicbases:nether_leaves",
+  "cell_kit": "dynamictrees:dark_oak",
+  "smother": 3,
+  "has_tick_particles": true,
+  "fire_spread": 0,
+  "flammability": 0
+}

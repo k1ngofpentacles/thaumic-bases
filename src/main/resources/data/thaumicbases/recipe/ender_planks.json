@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "thaumicbases:ender_log"
+    }
+  ],
+  "result": {
+    "id": "thaumicbases:ender_planks",
+    "count": 4
+  }
+}

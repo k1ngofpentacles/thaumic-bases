@@ -1,0 +1,8 @@
+{
+  "loader": "dynamictrees:thick_branch",
+  "family": "thaumicbases:tb_nether",
+  "textures": {
+    "bark": "thaumicbases:block/nether_log",
+    "rings": "thaumicbases:block/nether_log_top"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "common_leaves": "thaumicbases:tb_peaceful",
+  "common_species": "thaumicbases:tb_peaceful",
+  "primitive_log": "thaumicbases:peaceful_log",
+  "max_branch_radius": 8,
+  "generate_stripped_branch": false,
+  "texture_overrides": {
+    "branch": "thaumicbases:block/peaceful_log_plain",
+    "branch_top": "thaumicbases:block/peaceful_log_top"
+  }
+}

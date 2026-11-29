@@ -1,0 +1,7 @@
+{
+  "parent": "dynamictrees:item/branch",
+  "textures": {
+    "bark": "thaumicbases:block/ender_log",
+    "rings": "thaumicbases:block/ender_log_top"
+  }
+}

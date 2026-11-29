@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.nether_tree.title",
+  "parents": [
+    "thaumicbases:golden_oak"
+  ],
+  "column": -6,
+  "row": -15,
+  "icons": [
+    "thaumicbases:nether_sapling"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.nether_tree.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.nether_tree.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/nether_sapling",
+        "thaumicbases:infusion/nether_sapling_no_infernum"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 6
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

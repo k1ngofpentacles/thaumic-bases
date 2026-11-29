@@ -24,11 +24,17 @@ KEEP = re.compile(r'^(tc\.research_category\.THAUMICBASES|tile\.tobacco\.name|it
                   r'rosehipSyrup|voidSeed|resourcebriar_seedbag|resourceaurelia_petal|pyrofluidBucket)|tb\.txt\.knoseFragment|'
                   r'tc\.research_(name|text)\.TB\.(BasicPlants|Plax|Briar|Aurelia|Knose|Ashroom|Glieonia|Flaxium|Metalleat|Lazullia|RainbowCacti|Lucrite|'
                   r'Redlon|VoidSeed|Pyrofluid)=|tb\.rec\.(basicPlants|plax|briar|aurelia|knose|ashroom|glieonia|flaxium|metalleat|lazullia|rainCacti|'
-                  r'lucrite|redlon|voidSeed|pyrofluid)\.)')
+                  r'lucrite|redlon|voidSeed|pyrofluid)\.|'
+                  # B6: the four trees
+                  r'tile\.(goldenOak(Sapling|Leaves)|peacefullTree(Sapling|Log|Leaves)|netherTree(Sapling|Log|Leaves)|enderTree(Sapling|Log|Leaves)|'
+                  r'enderPlanks)\.name|tc\.research_(name|text)\.TB\.(GoldenOak|EnderSapling|NetherSapling|PeacefulSapling)=|'
+                  r'tb\.rec\.(goldenOak|enderTree|netherTree|peacefulTree)\.)')
 KEEP18 = re.compile(r'^(item\.tb\.spawnerCompass\.name|tc\.research_(name|text)\.TB\.SpawnerCompass|tb\.rec\.sc\.page\.0|'
                     # B4: ukuleles, crystal clusters, brass bracelet
                     r'item\.tb\.ukulele\.\d\.name|tb\.ukulele\.type\.|item\.tb\.shardCluster\.|item\.tb\.bracelet\.brass|'
-                    r'tc\.research_(name|text)\.TB\.(Clusters|Bracelet\.Brass|Ukulele)|tb\.rec\.(clusters|bracelet\.brass|ukulele)\.)')
+                    r'tc\.research_(name|text)\.TB\.(Clusters|Bracelet\.Brass|Ukulele)|tb\.rec\.(clusters|bracelet\.brass|ukulele)\.|'
+                    # B6: the 1.8.9 wood (golden oak log, the four planks and slabs)
+                    r'tile\.(goldenTreeLog|enderTreePlanks|goldenOakPlanks|peacefullTreePlanks|netherTreePlanks)\.name|tile\.tb\.woodSlab\.)')
 
 
 def lines(src, rx):

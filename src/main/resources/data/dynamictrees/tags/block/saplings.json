@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "dynamictrees:tb_golden_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:tb_peaceful_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:tb_nether_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:tb_ender_sapling",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "thaumicbases:block/nether_log_top",
+    "side": "thaumicbases:block/nether_log"
+  }
+}

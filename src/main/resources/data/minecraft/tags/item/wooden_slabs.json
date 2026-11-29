@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thaumicbases:golden_oak_slab",
+    "thaumicbases:peaceful_slab",
+    "thaumicbases:nether_slab",
+    "thaumicbases:ender_slab"
+  ]
+}

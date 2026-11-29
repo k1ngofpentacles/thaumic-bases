@@ -1,0 +1,23 @@
+{
+  "family": "thaumicbases:tb_peaceful",
+  "tapering": 0.3,
+  "signal_energy": 12.0,
+  "max_branch_radius": 8,
+  "lowest_branch_height": 4,
+  "growth_rate": 1.0,
+  "leaves_properties": "thaumicbases:tb_peaceful",
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.9,
+  "primitive_sapling": "thaumicbases:peaceful_sapling",
+  "lang_overrides": {
+    "seed": "Peaceful Seed"
+  },
+  "features": [
+    {
+      "name": "thaumicbases:tree_aura",
+      "properties": {
+        "kind": "peaceful"
+      }
+    }
+  ]
+}

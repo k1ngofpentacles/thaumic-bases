@@ -16,6 +16,10 @@
     "thaumicbases:ancient_diamond_slab",
     "thaumicbases:ancient_gold_slab",
     "thaumicbases:ancient_iron_slab",
-    "thaumicbases:ancient_lapis_slab"
+    "thaumicbases:ancient_lapis_slab",
+    "thaumicbases:golden_oak_slab",
+    "thaumicbases:peaceful_slab",
+    "thaumicbases:nether_slab",
+    "thaumicbases:ender_slab"
   ]
 }

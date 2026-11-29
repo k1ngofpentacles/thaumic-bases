@@ -1,0 +1,39 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "minecraft:oak_sapling"
+  },
+  "components": [
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 64
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:golden_oak",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:golden_oak_sapling"
+  }
+}

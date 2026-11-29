@@ -1,3 +1,12 @@
+tile.goldenTreeLog.name=Golden Oak Wood
+tile.enderTreePlanks.name=Ender Wood Planks
+tile.goldenOakPlanks.name=Golden Oak Wood Planks
+tile.peacefullTreePlanks.name=Peacefull Wood Planks
+tile.netherTreePlanks.name=Nether Wood Planks
+tile.tb.woodSlab.enderTreePlanks.name=Ender Wood Slab
+tile.tb.woodSlab.goldenOakPlanks.name=Golden Oak Wood Slab
+tile.tb.woodSlab.peacefullTreePlanks.name=Peacefull Wood Slab
+tile.tb.woodSlab.netherTreePlanks.name=Nether Wood Slab
 item.tb.spawnerCompass.name=Thauminite Compass
 item.tb.ukulele.0.name=Magical Ukulele
 item.tb.ukulele.1.name=Old Magical Ukulele

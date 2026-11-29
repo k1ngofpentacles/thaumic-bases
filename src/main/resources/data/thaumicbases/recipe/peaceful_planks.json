@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "thaumicbases:peaceful_log"
+    }
+  ],
+  "result": {
+    "id": "thaumicbases:peaceful_planks",
+    "count": 4
+  }
+}

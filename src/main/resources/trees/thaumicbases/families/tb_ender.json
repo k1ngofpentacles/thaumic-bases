@@ -1,0 +1,11 @@
+{
+  "common_leaves": "thaumicbases:tb_ender",
+  "common_species": "thaumicbases:tb_ender",
+  "primitive_log": "thaumicbases:ender_log",
+  "max_branch_radius": 16,
+  "generate_stripped_branch": false,
+  "texture_overrides": {
+    "branch": "thaumicbases:block/ender_log",
+    "branch_top": "thaumicbases:block/ender_log_top"
+  }
+}

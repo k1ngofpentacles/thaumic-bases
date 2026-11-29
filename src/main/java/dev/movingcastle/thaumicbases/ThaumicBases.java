@@ -9,7 +9,10 @@ import dev.movingcastle.thaumicbases.registry.TBDataComponents;
 import dev.movingcastle.thaumicbases.registry.TBSounds;
 import dev.movingcastle.thaumicbases.registry.TBItems;
 import dev.movingcastle.thaumicbases.registry.TBMaterials;
+import dev.movingcastle.thaumicbases.compat.dynamictrees.TBDynamicTrees;
+import dev.movingcastle.thaumicbases.registry.TBFeatures;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.ModList;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
@@ -27,12 +30,18 @@ public final class ThaumicBases {
     public ThaumicBases(IEventBus modBus) {
         TBBracelets.init();   // registers the 13 bracelets and their rods before the registers are wired
         TBBlocks.BLOCKS.register(modBus);
+        TBFeatures.FEATURES.register(modBus);
+        TBFeatures.DECORATORS.register(modBus);
+        if (ModList.get().isLoaded("dynamictrees")) {
+            TBDynamicTrees.init(modBus);   // the tree_aura gen feature; every DT type stays behind this check
+        }
         TBItems.ITEMS.register(modBus);
         TBMaterials.ARMOR_MATERIALS.register(modBus);
         TBMaterials.CAPS.register(modBus);
         TBBracelets.RODS.register(modBus);
         TBDataComponents.COMPONENTS.register(modBus);
         TBSounds.SOUNDS.register(modBus);
+        modBus.addListener(AddonAspectPacks::onAddPackFinders);
         modBus.addListener(BraceletApi::defaultComponents);
         modBus.addListener(TBItems::defaultComponents);
         modBus.addListener(TBNetwork::register);

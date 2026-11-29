@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "dynamictrees:block/tb_nether_branch"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thaumicbases:block/ender_slab"
+    },
+    "type=top": {
+      "model": "thaumicbases:block/ender_slab_top"
+    },
+    "type=double": {
+      "model": "thaumicbases:block/ender_planks"
+    }
+  }
+}

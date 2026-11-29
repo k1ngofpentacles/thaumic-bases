@@ -1,0 +1,9 @@
+{
+  "loader": "thaumicbases:heart_branch",
+  "family": "thaumicbases:tb_peaceful",
+  "textures": {
+    "bark": "thaumicbases:block/peaceful_log_plain",
+    "bark_heart": "thaumicbases:block/peaceful_log",
+    "rings": "thaumicbases:block/peaceful_log_top"
+  }
+}

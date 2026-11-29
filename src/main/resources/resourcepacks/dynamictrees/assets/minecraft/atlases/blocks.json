@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "type": "dynamictrees:thick_branch_rings",
+      "resource": "thaumicbases:block/golden_oak_log_top"
+    },
+    {
+      "type": "dynamictrees:thick_branch_rings",
+      "resource": "thaumicbases:block/peaceful_log_top"
+    },
+    {
+      "type": "dynamictrees:thick_branch_rings",
+      "resource": "thaumicbases:block/nether_log_top"
+    },
+    {
+      "type": "dynamictrees:thick_branch_rings",
+      "resource": "thaumicbases:block/ender_log_top"
+    }
+  ]
+}

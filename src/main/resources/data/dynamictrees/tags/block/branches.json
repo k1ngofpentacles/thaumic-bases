@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "dynamictrees:tb_nether_branch",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:tb_ender_branch",
+      "required": false
+    }
+  ]
+}

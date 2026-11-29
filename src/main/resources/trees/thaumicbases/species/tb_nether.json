@@ -1,0 +1,23 @@
+{
+  "family": "thaumicbases:tb_nether",
+  "tapering": 0.3,
+  "signal_energy": 17.0,
+  "max_branch_radius": 16,
+  "lowest_branch_height": 5,
+  "growth_rate": 0.9,
+  "leaves_properties": "thaumicbases:tb_nether",
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.9,
+  "primitive_sapling": "thaumicbases:nether_sapling",
+  "lang_overrides": {
+    "seed": "Nether Seed"
+  },
+  "features": [
+    {
+      "name": "thaumicbases:tree_aura",
+      "properties": {
+        "kind": "nether"
+      }
+    }
+  ]
+}

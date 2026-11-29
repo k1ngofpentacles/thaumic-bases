@@ -1,0 +1,12 @@
+{
+  "common_leaves": "thaumicbases:tb_nether",
+  "common_species": "thaumicbases:tb_nether",
+  "primitive_log": "thaumicbases:nether_log",
+  "max_branch_radius": 16,
+  "generate_stripped_branch": false,
+  "texture_overrides": {
+    "branch": "thaumicbases:block/nether_log",
+    "branch_top": "thaumicbases:block/nether_log_top"
+  },
+  "fire_proof": true
+}

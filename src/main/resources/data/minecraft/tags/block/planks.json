@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thaumicbases:golden_oak_planks",
+    "thaumicbases:peaceful_planks",
+    "thaumicbases:nether_planks",
+    "thaumicbases:ender_planks"
+  ]
+}

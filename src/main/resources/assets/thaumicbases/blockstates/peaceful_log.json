@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=y,heart=false": {
+      "model": "thaumicbases:block/peaceful_log"
+    },
+    "axis=y,heart=true": {
+      "model": "thaumicbases:block/peaceful_log_heart"
+    },
+    "axis=z,heart=false": {
+      "model": "thaumicbases:block/peaceful_log_horizontal",
+      "x": 90
+    },
+    "axis=z,heart=true": {
+      "model": "thaumicbases:block/peaceful_log_heart_horizontal",
+      "x": 90
+    },
+    "axis=x,heart=false": {
+      "model": "thaumicbases:block/peaceful_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,heart=true": {
+      "model": "thaumicbases:block/peaceful_log_heart_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

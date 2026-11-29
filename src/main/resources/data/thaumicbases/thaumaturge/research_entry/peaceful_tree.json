@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.peaceful_tree.title",
+  "parents": [
+    "thaumicbases:golden_oak"
+  ],
+  "column": -7,
+  "row": -16,
+  "icons": [
+    "thaumicbases:peaceful_sapling"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.peaceful_tree.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.peaceful_tree.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/peaceful_sapling"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

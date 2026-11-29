@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "dynamictrees:tb_golden_oak_branch",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:tb_peaceful_branch",
+      "required": false
+    }
+  ]
+}

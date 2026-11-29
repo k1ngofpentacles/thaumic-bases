@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.golden_oak.title",
+  "parents": [
+    "thaumicbases:briar",
+    "thaumaturge:infusion"
+  ],
+  "column": -4,
+  "row": -16,
+  "icons": [
+    "thaumicbases:golden_oak_sapling"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.golden_oak.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.golden_oak.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/golden_oak_sapling"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

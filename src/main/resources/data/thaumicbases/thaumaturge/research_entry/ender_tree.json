@@ -1,0 +1,48 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.ender_tree.title",
+  "parents": [
+    "thaumicbases:golden_oak"
+  ],
+  "column": -6,
+  "row": -17,
+  "icons": [
+    "thaumicbases:ender_sapling"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.ender_tree.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.ender_tree.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/ender_sapling"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

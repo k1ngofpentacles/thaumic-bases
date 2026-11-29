@@ -1,0 +1,8 @@
+{
+  "loader": "dynamictrees:thick_branch",
+  "family": "thaumicbases:tb_golden_oak",
+  "textures": {
+    "bark": "thaumicbases:block/golden_oak_log",
+    "rings": "thaumicbases:block/golden_oak_log_top"
+  }
+}

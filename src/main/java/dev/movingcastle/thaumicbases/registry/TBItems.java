@@ -133,6 +133,17 @@ public final class TBItems {
     public static final DeferredItem<Item> PYROFLUID_BUCKET = ITEMS.registerItem("pyrofluid_bucket",
             p -> new dev.movingcastle.thaumicbases.item.PyrofluidBucketItem(p.stacksTo(1)));
 
+    /** B6: the block items of the four trees' wood, leaves and saplings, per tree in tab order (log, planks, slab, leaves, sapling). */
+    public static final Map<dev.movingcastle.thaumicbases.tree.TBTree, List<DeferredItem<BlockItem>>> TREE_ITEMS =
+            new EnumMap<>(dev.movingcastle.thaumicbases.tree.TBTree.class);
+    static {
+        for (dev.movingcastle.thaumicbases.tree.TBTree t : dev.movingcastle.thaumicbases.tree.TBTree.values()) {
+            TREE_ITEMS.put(t, List.of(ITEMS.registerSimpleBlockItem(TBBlocks.LOGS.get(t)), ITEMS.registerSimpleBlockItem(TBBlocks.PLANKS.get(t)),
+                    ITEMS.registerSimpleBlockItem(TBBlocks.SLABS.get(t)), ITEMS.registerSimpleBlockItem(TBBlocks.LEAVES.get(t)),
+                    ITEMS.registerSimpleBlockItem(TBBlocks.SAPLINGS.get(t))));
+        }
+    }
+
     /** The ukuleles' host charge profile (decision D4 A: one pool of 300 vis), set as a default component once the host's registered. */
     public static void defaultComponents(ModifyDefaultComponentsEvent event) {
         ChargeProfile profile = new ChargeProfile(UkuleleVariant.CAPACITY, ChargeDisplay.ALWAYS);
@@ -162,6 +173,7 @@ public final class TBItems {
         out.addAll(PLANTS.values());
         out.addAll(FRAGMENTS.values());
         out.addAll(List.of(BRIAR_SEEDBAG, AURELIA_PETAL, ROSEHIP_SYRUP, PYROFLUID_BUCKET));
+        TREE_ITEMS.values().forEach(out::addAll);
         return out;
     }
 

@@ -2,6 +2,18 @@
   "replace": false,
   "values": [
     "thaumicbases:iron_framed_greatwood",
-    "thaumicbases:rainbow_cactus"
+    "thaumicbases:rainbow_cactus",
+    "thaumicbases:golden_oak_log",
+    "thaumicbases:peaceful_log",
+    "thaumicbases:nether_log",
+    "thaumicbases:ender_log",
+    "thaumicbases:golden_oak_planks",
+    "thaumicbases:peaceful_planks",
+    "thaumicbases:nether_planks",
+    "thaumicbases:ender_planks",
+    "thaumicbases:golden_oak_slab",
+    "thaumicbases:peaceful_slab",
+    "thaumicbases:nether_slab",
+    "thaumicbases:ender_slab"
   ]
 }

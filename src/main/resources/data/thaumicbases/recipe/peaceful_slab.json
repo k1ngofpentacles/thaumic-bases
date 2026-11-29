@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_slab",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumicbases:peaceful_planks"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:peaceful_slab",
+    "count": 6
+  }
+}

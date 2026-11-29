@@ -1,0 +1,38 @@
+{
+  "values": {
+    "thaumicbases:nether_leaves": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 1
+      }
+    ],
+    "thaumicbases:nether_log": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 1
+      }
+    ],
+    "thaumicbases:nether_sapling": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 1
+      }
+    ]
+  }
+}

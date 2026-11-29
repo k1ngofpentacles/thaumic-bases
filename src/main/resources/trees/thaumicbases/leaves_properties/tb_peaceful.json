@@ -1,0 +1,6 @@
+{
+  "primitive_leaves": "thaumicbases:peaceful_leaves",
+  "cell_kit": "dynamictrees:deciduous",
+  "smother": 4,
+  "has_tick_particles": true
+}
