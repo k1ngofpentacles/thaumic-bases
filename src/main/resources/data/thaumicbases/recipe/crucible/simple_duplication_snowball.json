@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:gelum",
+      "amount": 1
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:snowball"
+  },
+  "research": {
+    "entry": "thaumicbases:simple_duplication",
+    "stage": 1
+  },
+  "result": {
+    "id": "minecraft:snowball",
+    "count": 2
+  }
+}

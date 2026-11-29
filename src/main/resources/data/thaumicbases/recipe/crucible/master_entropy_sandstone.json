@@ -1,0 +1,35 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "catalyst": [
+    {
+      "item": "minecraft:sandstone"
+    },
+    {
+      "item": "minecraft:chiseled_sandstone"
+    },
+    {
+      "item": "minecraft:cut_sandstone"
+    },
+    {
+      "item": "minecraft:smooth_sandstone"
+    }
+  ],
+  "research": {
+    "entry": "thaumicbases:master_entropy",
+    "stage": 1
+  },
+  "result": {
+    "id": "minecraft:sand",
+    "count": 4
+  }
+}

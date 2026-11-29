@@ -25,7 +25,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The nine tobacco powders (adapted from Thaumic Bases' {@code TBTobacco}, CC BY 3.0, Modbder). One class, one flavour each.
+ * The nine tobacco powders (adapted from Thaumic Bases' {@code TBTobacco}, CC BY-SA 4.0, Modbder). One class, one flavour each.
  * Durations, amplifiers and chances are the original's; every potion effect is ambient with visible particles.
  * "Temporary warp" is TC4's temporary warp ({@link WarpType#TEMPORARY}), "sticky" is {@link WarpType#NORMAL}.
  */

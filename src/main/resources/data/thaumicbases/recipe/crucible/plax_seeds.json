@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:wheat_seeds"
+  },
+  "research": {
+    "entry": "thaumicbases:plax",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:plax_seeds",
+    "count": 1
+  }
+}

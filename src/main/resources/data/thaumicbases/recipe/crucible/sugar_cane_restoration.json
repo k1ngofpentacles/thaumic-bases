@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:sugar"
+  },
+  "research": {
+    "entry": "thaumicbases:backprocessing",
+    "stage": 1
+  },
+  "result": {
+    "id": "minecraft:sugar_cane",
+    "count": 1
+  }
+}

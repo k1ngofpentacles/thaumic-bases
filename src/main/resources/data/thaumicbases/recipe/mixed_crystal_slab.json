@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumicbases:mixed_crystal_block"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:mixed_crystal_slab",
+    "count": 6
+  }
+}

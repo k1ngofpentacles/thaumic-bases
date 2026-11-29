@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "thaumicbases:block/ancient_lapis_block",
+    "top": "thaumicbases:block/ancient_lapis_block",
+    "side": "thaumicbases:block/ancient_lapis_block"
+  }
+}

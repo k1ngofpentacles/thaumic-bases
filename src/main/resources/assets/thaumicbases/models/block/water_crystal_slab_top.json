@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "thaumicbases:block/water_crystal_block",
+    "top": "thaumicbases:block/water_crystal_block",
+    "side": "thaumicbases:block/water_crystal_block"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:vishroom"
+  },
+  "research": {
+    "entry": "thaumicbases:primal_shroom",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:primal_shroom",
+    "count": 1
+  }
+}

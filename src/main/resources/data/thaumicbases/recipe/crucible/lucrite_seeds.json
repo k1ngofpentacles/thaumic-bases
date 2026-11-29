@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:carrot"
+  },
+  "research": {
+    "entry": "thaumicbases:lucrite",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:lucrite_seeds",
+    "count": 1
+  }
+}

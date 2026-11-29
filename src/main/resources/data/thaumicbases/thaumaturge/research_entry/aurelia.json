@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.aurelia.title",
+  "parents": [
+    "thaumicbases:basic_plants"
+  ],
+  "column": 3,
+  "row": -9,
+  "icons": [
+    "thaumicbases:aurelia"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.aurelia.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.aurelia.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/aurelia"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

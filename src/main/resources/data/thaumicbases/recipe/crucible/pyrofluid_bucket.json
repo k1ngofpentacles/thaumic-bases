@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:lava_bucket"
+  },
+  "research": {
+    "entry": "thaumicbases:pyrofluid",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:pyrofluid_bucket",
+    "count": 1
+  }
+}

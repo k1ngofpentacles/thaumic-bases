@@ -1,0 +1,56 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.primal_shroom.title",
+  "parents": [
+    "thaumicbases:aurelia"
+  ],
+  "column": 4,
+  "row": -11,
+  "icons": [
+    "thaumicbases:primal_shroom"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.primal_shroom.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.primal_shroom.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/primal_shroom"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

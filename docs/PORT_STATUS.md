@@ -1,5 +1,54 @@
 # Thaumic Bases port status
 
+## 0.5.0 (2026-11-28): B5 close-out, not deployed
+
+- B5a and B5b together (below). Close-out fixes: the briar is a `CropBlock` (mature lower half) so golems harvest it, as the original's standard golem crop
+  (`TBRecipes.java:143`); redlon's stem turns into the connected (attached) stem when its fruit grows and back when the fruit is gone, and a stem with a
+  redstone block beside it grows no more (`BlockRedlonStem`); the primal shroom's mature sprite is new art (D12, `tools/draw_primal_shroom.py`, CREDITS.md).
+  A mature sweed now keeps spreading (vanilla `CropBlock` stops random ticks at max age; `TBCropBlock.isRandomlyTicking`; no other B5 plant acts once mature).
+  Asset audit: briar `stage_0_top`/`stage_1_top` and the pyrofluid `.mcmeta` are byte-identical to the original TB files.
+
+## B5b (plants, fragments, syrup, pyrofluid): built 2026-11-28, pack-tested (batch `bases_`, 12 new tests), version not bumped
+
+- Built: `block/TBCropBlock` (+ `Short`, four ages): plax, metalleat, lazullia, lucrite, void crop, sweed, glieonia, primal shroom, knose, as vanilla
+  `CropBlock`s (golems harvest them: the host's `CropUtils` takes any `CropBlock` at max age; tobacco keeps `TobaccoCropBlock`); `AureliaBlock` and
+  `AureliaPetalBlock`, `FlaxiumBlock`, `BriarBlock` (two high), `RainbowCactusBlock`, `RedlonStemBlock`, `PyrofluidBlock` (stage 0-8, not a fluid);
+  items: ten seeds and plant items, eight `FragmentItem`s, `RosehipSyrupItem`, `PyrofluidBucketItem`. Generator `tools/gen_b5b.py`; 15 research entries on the
+  original's cells; 15 crucible recipes, the void seed infusion, the syrup. Random ticks only. The fragment wash gives the host's `curio_knowledge`.
+- Text over code (D3): Redlon, text "much more time than melons or pumpkins" (`tb.rec.redlon.page.0`), code the melon rate 25
+  (`BlockRedlonStem`, copy of `BlockStem`): delay 50, `PROVISIONAL(D3)`. Lucrite, text "infusing a carrot" and "obtain one from the crop"
+  (`tb.rec.lucrite.page.0`), code a golden carrot as catalyst and drop (`TBThaumonomicon` lucriteRec, `BlockLucritePlant`): a plain carrot. Fluxium, text "actively
+  absorbs flux from nearby air ... releases it as Flux Gas above itself" (`tb.rec.flaxium.page.0`), code a gas block placed on every random tick
+  (`BlockFlaxium.java:15-25`): each gas block takes 1 flux from the aura first (`FlaxiumBlock.FLUX_PER_GAS`, `PROVISIONAL(D3)`).
+- Fixed original bugs: the primal shroom's orb count re-rolled each pass of its loop (`BlockAshroom.java:37`): one roll, 8 to 39. The pyrofluid bucket set its
+  block with no check: here only into a replaceable block.
+- Presentation: the crop light rule is vanilla's 8 to survive, the original's 9 to grow. (Redlon's connected stem model was added in 0.5.0.)
+
+## B5a (alchemy recipes and decor blocks): built 2026-11-28, pack-tested (batch `bases_`, 11 new tests in `BasesB5Tests`), version not bumped
+
+- Built: 37 blocks and block items (quicksilver block and brick, salis mundus block, gold etched obsidian, iron framed greatwood, the eight
+  ancient blocks, eight crystal blocks, eight crystal slabs, eight ancient/etched slabs), 13 research entries (`deco_blocks`,
+  `advanced_entropy`, `alchemy_restoration`, `crystal_blocks`, `backprocessing`, `master_entropy`, `strong_entropy`, `simple_duplication`, `amber`,
+  `quicksilver`, `salis_duplication`, `salis_block`, `ore_destruction`), 42 crucible recipes, the ancient-block and salis-block arcane recipes,
+  the crafting-grid recipes and 16 slab recipes. Generator `tools/gen_b5.py`; code `registry/TBBlocks.DECOR`, `block/GlassyBlock`.
+  The B3 thauminite block now joins the `thaumaturge:infusion_stabilisers` tag (the original's `stabilise()`; B3 had left it out).
+- Stabilisers (original `TBBlock.stabilise()`, `BlockCrystalBlock`, `BlockCrystalSlab`): quicksilver block and brick, salis mundus block, thauminite
+  block, crystal blocks and crystal slabs. Ancient and etched slabs and blocks do not stabilise (`BlockHalfSlab.parents` are all non-stabilisers).
+- `PROVISIONAL(recipes)` substitutions (for the user to accept): the **mixed** crystal block's catalyst is our `mixed_crystal_cluster` (the host has no
+  mixed cluster; the original's was `blockCrystal` meta 6); the **Ore Destruction** catalyst is the host's `crystal_<primal>` cluster block (TC4's
+  infused stone `blockCustomOre` 1-6 has no host twin; the original gives `shardsFromOre` = 8 shards, here 8 essentia crystals of the primal).
+- Original differences kept faithful on purpose: the crystal blocks are opaque full cubes (the original's `BlockCrystalBlock` never overrides
+  `isOpaqueCube`; only the quicksilver brick has the `isGlass` flag: non-opaque, light opacity 7, translucent texture). The ancient blocks are
+  eight, not nine (cobblestone, mossy cobblestone, gravel, bricks, lapis, iron, gold, diamond). Ancient bricks come from vanilla `bricks`
+  (the original's `Blocks.field_150336_V`, clay bricks), not stone bricks.
+- Aspect mapping as `forbidden-magic-thaumaturge`'s `TtAspects.CONCEPTS` (poison -> mortuus: the original text says Venenum; tree -> herba; weapon -> aversio;
+  greed -> desiderium). The two 1-vis arcane costs (ancient blocks, salis block) use `vis` with no crystals, as the B4 cluster recipes do.
+- Research cells: the original's, except `crystal_blocks` at 3,-6 (1.8.9's cell; 1.3's 2,-4 is taken by B4's `crystal_clusters`) with parents
+  `crystal_clusters` and `alchemy_restoration`. B4's `crystal_clusters` keeps its stand-in parent `~crystal_farmer` (BasesB4Tests checks it): its
+  original parent `alchemy_restoration` now exists and could replace it.
+- Needs testing in game (QA quests, written by the chief): light 7 and the crystal step sound, the brick's translucency, the sided iron/gold/diamond
+  look, slab placement and doubling, ancient gravel falling, the infusion altar counting the stabilisers.
+
 ## 0.4.3 (2026-11-28): ukulele music loops seamlessly (user deviation), not deployed
 
 - **Deviation (user, 2026-11-28):** "If there's no mechanic tied to the sound being played where looping it instead of having the
@@ -140,7 +189,7 @@ three research entries (`thauminite` 9,0; `cap_thauminite` 10,-2; `thauminite_co
 5. Ids by the original's names; `c:` tags `ingots/thauminite`, `nuggets/thauminite`, `storage_blocks/thauminite`; `thaumaturge:wand_caps`;
    vanilla tool and armour tags (and the `enchantable/*` tags, which is how enchantability follows them in 1.21).
 6. Item icons and the block texture are 1.3's PNGs; the cap model texture and armour layers are 1.3's; the compass model and its UV
-   texture are 1.8.9's (CC BY 3.0, `CREDITS.md`). The OBJ is recentred (+0.5) and its material renamed (marked altered).
+   texture are 1.8.9's (CC BY-SA 4.0, `CREDITS.md`). The OBJ is recentred (+0.5) and its material renamed (marked altered).
 
 ### Builder notes
 - Crucible: thaumium ingot catalyst, one of each primal, vitreus 8, fabrico 2 (the original's `Aspect.CRYSTAL`, `CRAFT`), 8 nuggets.
@@ -207,7 +256,7 @@ Design: `../../docs/design/tb-b2-design.md`.
   rarity ours; void recipe via Concilium's translation; band sprites `bone_block_side` and `arcane_stone_1` chosen.
 - Rarity is ours (1.3 sets none): common to 20 vis, uncommon from 23, void uncommon, primal rare.
 - Item warp: primal bracelet 3 (`:1436`); research warp: void 2 (`:3014`).
-- The band sprites `sugarcaneblock` and `blazeblock` are copied from 1.3 (CC BY 3.0, `CREDITS.md`); the other bands are host or vanilla block
+- The band sprites `sugarcaneblock` and `blazeblock` are copied from 1.3 (CC BY-SA 4.0, `CREDITS.md`); the other bands are host or vanilla block
   sprites by reference. The primal band is the host's `arcane_stone_1` (1.3: TC4 `deco_3`).
 - Item icons are drawn by `tools/gen_b2.py` (Concilium's ring shape, band and rim colours); art-style lint: no FAIL.
 - Unmigrated by design: Concilium's own bracelet ids stay Concilium's until its next build.
@@ -257,3 +306,9 @@ Content: tobacco crop, seeds, leaves, Pestle and Mortar, nine powders, two pipes
 Crop growth, drops and bonemeal on farmland; seeds from the crucible; the mortar's wear in the arcane workbench; each of the nine
 flavours with each pipe (the effects, the smoke, the animation), including Wisdom's research points and the wisp; the research
 entries appear in order and the eldritch (warp 2) and tainted (warp 3) entries cost their warp.
+
+### 0.5.1: licence
+
+All adapted Thaumic Bases material is now CC BY-SA 4.0 (our own code stays MIT); user decision 2026-11-28, evidence `docs/audits/oculifelis-comparison.md`
+(Modbder: repo LICENSE CC0, README CC BY-SA 4.0, CurseForge CC BY 3.0; strictest applies). Changed: `LICENSE`, `CREDITS.md` (licence boundary list),
+`PERMISSIONS.md`, `README.md`, `neoforge.mods.toml` (`MIT AND CC-BY-SA-4.0`), source comments, generator comments, `CLAUDE.md`. No behaviour change.

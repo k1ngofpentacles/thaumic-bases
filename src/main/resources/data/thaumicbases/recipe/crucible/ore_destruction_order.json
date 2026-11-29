@@ -1,0 +1,33 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:crystal_ordo"
+  },
+  "research": {
+    "entry": "thaumicbases:ore_destruction",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumaturge:essentia_crystal",
+    "count": 8,
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:ordo"
+      }
+    }
+  }
+}

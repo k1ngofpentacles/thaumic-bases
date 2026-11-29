@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumicbases:quicksilver_block"
+    }
+  ],
+  "result": {
+    "id": "thaumaturge:quicksilver",
+    "count": 9
+  }
+}

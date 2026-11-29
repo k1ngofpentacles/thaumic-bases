@@ -1,5 +1,5 @@
 """Generates B1 data: the tobacco crop (blockstate, models, loot table), item models, tags, the ten research entries, every recipe,
-item aspects and item warp, and copies the original's art (Thaumic Bases 1.7.10, CC BY 3.0, Modbder).
+item aspects and item warp, and copies the original's art (Thaumic Bases 1.7.10, CC BY-SA 4.0, Modbder).
 Run from the module root via gen_all.py; gen_lang.py after it. Design: docs/design/tb-b1-design.md (workspace).
 
 TC4 -> Thaumaturge aspects (the workspace table): messis, meto, arbor -> herba; perfodio -> instrumentum; telum -> aversio;
@@ -17,7 +17,7 @@ POWDERS = [f'tobacco_{f}' for f in FLAVOURS]
 CRUCIBLE_ENTRY = f'{T}:base_alchemy'     # the host's crucible guide: the root of the original's TB.CRUCIBLE chain
 INFUSION_ENTRY = f'{T}:infusion'         # the original's TB.INFUSION copy
 
-# ---------------------------------------------------------------- art (CC BY 3.0, Modbder; see CREDITS.md)
+# ---------------------------------------------------------------- art (CC BY-SA 4.0, Modbder; see CREDITS.md)
 art = {'textures/items/smokingPipe.png': 'item/greatwood_pipe.png',
        'textures/items/smokingPipe_silverwood.png': 'item/silverwood_pipe.png',
        'textures/items/mortar.png': 'item/mortar.png',

@@ -1,0 +1,22 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "# #",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:gravel"
+    }
+  },
+  "vis": 1,
+  "crystals": [],
+  "research": {
+    "entry": "thaumicbases:deco_blocks"
+  },
+  "result": {
+    "id": "thaumicbases:ancient_gravel",
+    "count": 6
+  }
+}

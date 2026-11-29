@@ -28,6 +28,7 @@ import net.minecraft.world.item.SwordItem;
 import dev.movingcastle.thaumicbases.item.TobaccoItem;
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.world.item.Item;
@@ -98,6 +99,40 @@ public final class TBItems {
         }
     }
 
+    /** B5a: the block item of every decor block, by registry path (same order as {@code TBBlocks.DECOR}). */
+    public static final Map<String, DeferredItem<BlockItem>> DECOR = new LinkedHashMap<>();
+    static {
+        TBBlocks.DECOR.forEach((id, block) -> DECOR.put(id, ITEMS.registerSimpleBlockItem(block)));
+    }
+
+    // ---- B5b: seeds, plant items, fragments, syrup, the pyrofluid bucket
+    /** Seed and plant items by registry path, in tab order. */
+    public static final Map<String, DeferredItem<Item>> PLANTS = new LinkedHashMap<>();
+    public static final Map<String, DeferredItem<Item>> FRAGMENTS = new LinkedHashMap<>();
+    static {
+        for (var e : TBBlocks.CROPS.entrySet()) {
+            var block = e.getValue();
+            String seed = e.getKey().seedId();
+            PLANTS.put(seed, e.getKey() == dev.movingcastle.thaumicbases.block.TBCropBlock.Plant.SHROOM
+                    ? ITEMS.registerItem(seed, p -> new BlockItem(block.get(), p))
+                    : ITEMS.registerItem(seed, p -> new ItemNameBlockItem(block.get(), p)));
+        }
+        PLANTS.put("redlon_seeds", ITEMS.registerItem("redlon_seeds", p -> new ItemNameBlockItem(TBBlocks.REDLON_STEM.get(), p)));
+        PLANTS.put("aurelia", ITEMS.registerItem("aurelia", p -> new BlockItem(TBBlocks.AURELIA.get(), p)));
+        PLANTS.put("flaxium", ITEMS.registerItem("flaxium", p -> new BlockItem(TBBlocks.FLAXIUM.get(), p)));
+        PLANTS.put("briar", ITEMS.registerItem("briar", p -> new net.minecraft.world.item.DoubleHighBlockItem(TBBlocks.BRIAR.get(), p)));
+        PLANTS.put("rainbow_cactus", ITEMS.registerItem("rainbow_cactus", p -> new BlockItem(TBBlocks.RAINBOW_CACTUS.get(), p)));
+        for (String kind : dev.movingcastle.thaumicbases.item.FragmentItem.KINDS) {
+            FRAGMENTS.put(kind, ITEMS.registerItem(kind + "_fragment", p -> new dev.movingcastle.thaumicbases.item.FragmentItem(kind, p)));
+        }
+    }
+    public static final DeferredItem<Item> BRIAR_SEEDBAG = ITEMS.registerSimpleItem("briar_seedbag", new Item.Properties());
+    public static final DeferredItem<Item> AURELIA_PETAL = ITEMS.registerSimpleItem("aurelia_petal", new Item.Properties());
+    public static final DeferredItem<Item> ROSEHIP_SYRUP = ITEMS.registerItem("rosehip_syrup",
+            p -> new dev.movingcastle.thaumicbases.item.RosehipSyrupItem(p.stacksTo(16)));
+    public static final DeferredItem<Item> PYROFLUID_BUCKET = ITEMS.registerItem("pyrofluid_bucket",
+            p -> new dev.movingcastle.thaumicbases.item.PyrofluidBucketItem(p.stacksTo(1)));
+
     /** The ukuleles' host charge profile (decision D4 A: one pool of 300 vis), set as a default component once the host's registered. */
     public static void defaultComponents(ModifyDefaultComponentsEvent event) {
         ChargeProfile profile = new ChargeProfile(UkuleleVariant.CAPACITY, ChargeDisplay.ALWAYS);
@@ -123,6 +158,10 @@ public final class TBItems {
                 THAUMINITE_BOOTS, WAND_CAP_THAUMINITE, THAUMINITE_COMPASS, WAND_CAP_BRASS));
         out.addAll(CLUSTERS.values());
         out.addAll(UKULELES.values());
+        out.addAll(DECOR.values());
+        out.addAll(PLANTS.values());
+        out.addAll(FRAGMENTS.values());
+        out.addAll(List.of(BRIAR_SEEDBAG, AURELIA_PETAL, ROSEHIP_SYRUP, PYROFLUID_BUCKET));
         return out;
     }
 

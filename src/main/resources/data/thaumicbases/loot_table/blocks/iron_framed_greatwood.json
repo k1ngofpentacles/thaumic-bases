@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "thaumicbases:blocks/iron_framed_greatwood",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumicbases:iron_framed_greatwood"
+        }
+      ]
+    }
+  ]
+}

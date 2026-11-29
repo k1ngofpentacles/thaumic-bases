@@ -1,0 +1,48 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 2
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:crystal_ignis"
+  },
+  "research": {
+    "entry": "thaumicbases:crystal_blocks",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:tainted_crystal_block",
+    "count": 1
+  }
+}

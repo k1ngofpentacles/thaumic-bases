@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "age=0,half=lower": {
+      "model": "thaumicbases:block/briar_stage_0_bot"
+    },
+    "age=0,half=upper": {
+      "model": "thaumicbases:block/briar_stage_0_top"
+    },
+    "age=1,half=lower": {
+      "model": "thaumicbases:block/briar_stage_1_bot"
+    },
+    "age=1,half=upper": {
+      "model": "thaumicbases:block/briar_stage_1_top"
+    },
+    "age=2,half=lower": {
+      "model": "thaumicbases:block/briar_stage_2_bot"
+    },
+    "age=2,half=upper": {
+      "model": "thaumicbases:block/briar_stage_2_top"
+    },
+    "age=3,half=lower": {
+      "model": "thaumicbases:block/briar_stage_3_bot"
+    },
+    "age=3,half=upper": {
+      "model": "thaumicbases:block/briar_stage_3_top"
+    },
+    "age=4,half=lower": {
+      "model": "thaumicbases:block/briar_stage_4_bot"
+    },
+    "age=4,half=upper": {
+      "model": "thaumicbases:block/briar_stage_4_top"
+    },
+    "age=5,half=lower": {
+      "model": "thaumicbases:block/briar_stage_5_bot"
+    },
+    "age=5,half=upper": {
+      "model": "thaumicbases:block/briar_stage_5_top"
+    },
+    "age=6,half=lower": {
+      "model": "thaumicbases:block/briar_stage_6_bot"
+    },
+    "age=6,half=upper": {
+      "model": "thaumicbases:block/briar_stage_6_top"
+    },
+    "age=7,half=lower": {
+      "model": "thaumicbases:block/briar_stage_7_bot"
+    },
+    "age=7,half=upper": {
+      "model": "thaumicbases:block/briar_stage_7_top"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.strong_entropy.title",
+  "parents": [
+    "thaumicbases:advanced_entropy"
+  ],
+  "column": -1,
+  "row": -4,
+  "icons": [
+    "minecraft:sand"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.strong_entropy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.strong_entropy.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/strong_entropy_glass",
+        "thaumicbases:crucible/strong_entropy_gravel",
+        "thaumicbases:crucible/strong_entropy_iron_bars"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 1
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumicbases:ancient_bricks"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:ancient_brick_slab",
+    "count": 6
+  }
+}

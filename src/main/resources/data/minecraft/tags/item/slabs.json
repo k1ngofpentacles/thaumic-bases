@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "thaumicbases:air_crystal_slab",
+    "thaumicbases:fire_crystal_slab",
+    "thaumicbases:water_crystal_slab",
+    "thaumicbases:earth_crystal_slab",
+    "thaumicbases:order_crystal_slab",
+    "thaumicbases:entropy_crystal_slab",
+    "thaumicbases:mixed_crystal_slab",
+    "thaumicbases:tainted_crystal_slab",
+    "thaumicbases:gold_etched_obsidian_slab",
+    "thaumicbases:ancient_brick_slab",
+    "thaumicbases:ancient_cobblestone_slab",
+    "thaumicbases:ancient_mossy_cobblestone_slab",
+    "thaumicbases:ancient_diamond_slab",
+    "thaumicbases:ancient_gold_slab",
+    "thaumicbases:ancient_iron_slab",
+    "thaumicbases:ancient_lapis_slab"
+  ]
+}

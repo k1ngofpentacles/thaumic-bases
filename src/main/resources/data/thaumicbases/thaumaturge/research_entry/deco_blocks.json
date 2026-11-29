@@ -1,0 +1,54 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.deco_blocks.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": -1,
+  "row": 0,
+  "icons": [
+    "thaumicbases:quicksilver_block"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.deco_blocks.stage_0",
+      "recipes": [
+        "thaumicbases:quicksilver_block",
+        "thaumicbases:quicksilver_from_block",
+        "thaumicbases:quicksilver_brick",
+        "thaumicbases:gold_etched_obsidian",
+        "thaumicbases:iron_framed_greatwood",
+        "thaumicbases:arcane_workbench/ancient_cobblestone",
+        "thaumicbases:arcane_workbench/ancient_gravel",
+        "thaumicbases:arcane_workbench/ancient_mossy_cobblestone",
+        "thaumicbases:arcane_workbench/ancient_iron_block",
+        "thaumicbases:arcane_workbench/ancient_diamond_block",
+        "thaumicbases:arcane_workbench/ancient_lapis_block",
+        "thaumicbases:arcane_workbench/ancient_gold_block",
+        "thaumicbases:arcane_workbench/ancient_bricks",
+        "thaumicbases:gold_etched_obsidian_slab",
+        "thaumicbases:ancient_brick_slab",
+        "thaumicbases:ancient_cobblestone_slab",
+        "thaumicbases:ancient_mossy_cobblestone_slab",
+        "thaumicbases:ancient_diamond_slab",
+        "thaumicbases:ancient_gold_slab",
+        "thaumicbases:ancient_iron_slab",
+        "thaumicbases:ancient_lapis_slab",
+        "thaumicbases:air_crystal_slab",
+        "thaumicbases:fire_crystal_slab",
+        "thaumicbases:water_crystal_slab",
+        "thaumicbases:earth_crystal_slab",
+        "thaumicbases:order_crystal_slab",
+        "thaumicbases:entropy_crystal_slab",
+        "thaumicbases:mixed_crystal_slab",
+        "thaumicbases:tainted_crystal_slab"
+      ]
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "round",
+    "autounlock"
+  ]
+}

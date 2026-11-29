@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 3
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:wheat_seeds"
+  },
+  "research": {
+    "entry": "thaumicbases:lazullia",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:lazullia_seeds",
+    "count": 1
+  }
+}

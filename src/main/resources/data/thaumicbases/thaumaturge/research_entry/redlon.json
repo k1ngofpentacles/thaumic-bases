@@ -1,0 +1,60 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.redlon.title",
+  "parents": [
+    "thaumicbases:metalleat"
+  ],
+  "column": -3,
+  "row": -12,
+  "icons": [
+    "thaumicbases:redlon_seeds"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.redlon.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.redlon.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/redlon_seeds"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

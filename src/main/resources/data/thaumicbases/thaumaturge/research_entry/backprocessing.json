@@ -1,0 +1,52 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.backprocessing.title",
+  "parents": [
+    "thaumicbases:alchemy_restoration",
+    "thaumicbases:advanced_entropy"
+  ],
+  "column": 0,
+  "row": -3,
+  "icons": [
+    "minecraft:sugar_cane"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.backprocessing.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.backprocessing.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/blaze_rod_restoration",
+        "thaumicbases:crucible/bone_restoration",
+        "thaumicbases:crucible/sugar_cane_restoration",
+        "thaumicbases:crucible/cactus_restoration"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

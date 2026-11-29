@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumicbases:ancient_gold_block"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:ancient_gold_slab",
+    "count": 6
+  }
+}

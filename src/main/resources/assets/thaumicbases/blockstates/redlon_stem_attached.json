@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "thaumicbases:block/redlon_stem_attached",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "thaumicbases:block/redlon_stem_attached",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumicbases:block/redlon_stem_attached",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "thaumicbases:block/redlon_stem_attached"
+    }
+  }
+}

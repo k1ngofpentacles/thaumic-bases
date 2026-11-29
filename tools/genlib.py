@@ -26,7 +26,7 @@ ROOT = 'src/main/resources'
 A = os.path.join(ROOT, f'assets/{NS}')
 CAT = f'{NS}:thaumicbases'
 PRIMALS = ['aer', 'terra', 'ignis', 'aqua', 'ordo', 'perditio']
-GAD = os.environ.get('TB_REFERENCE', '../../reference/src/ThaumicBases-1.3.1710.4') + '/assets/thaumicbases'  # Thaumic Bases 1.7.10 (CC BY 3.0, Modbder)
+GAD = os.environ.get('TB_REFERENCE', '../../reference/src/ThaumicBases-1.3.1710.4') + '/assets/thaumicbases'  # Thaumic Bases 1.7.10 (CC BY-SA 4.0, Modbder)
 
 
 # ---------------------------------------------------------------- json and ids

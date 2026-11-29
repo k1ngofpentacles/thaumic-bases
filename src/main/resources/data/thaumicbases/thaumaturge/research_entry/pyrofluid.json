@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.pyrofluid.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": 3,
+  "row": -2,
+  "icons": [
+    "thaumicbases:pyrofluid_bucket"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.pyrofluid.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.pyrofluid.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/pyrofluid_bucket"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

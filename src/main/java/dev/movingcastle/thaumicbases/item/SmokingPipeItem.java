@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Greatwood and Silverwood Smoking Pipes (adapted from Thaumic Bases' {@code ItemSmokingPipe}, CC BY 3.0, Modbder; the
+ * The Greatwood and Silverwood Smoking Pipes (adapted from Thaumic Bases' {@code ItemSmokingPipe}, CC BY-SA 4.0, Modbder; the
  * finish without tobacco is the 1.8.9 version's fix). Use starts only with a tobacco in the inventory; the bow animation runs 64
  * ticks, with smoke in the second half; on finish the first tobacco in the inventory is burnt and one is consumed.
  * Smoke is sent from the server so other players see it (design note 3.5).

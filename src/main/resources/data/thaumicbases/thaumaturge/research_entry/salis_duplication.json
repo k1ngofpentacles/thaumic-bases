@@ -1,0 +1,62 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.salis_duplication.title",
+  "parents": [
+    "thaumaturge:base_alchemy",
+    "thaumicbases:quicksilver",
+    "thaumicbases:amber"
+  ],
+  "column": 0,
+  "row": 2,
+  "icons": [
+    "thaumaturge:salis_mundus"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.salis_duplication.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.salis_duplication.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/salis_mundus_duplication"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:pink_tulip"
+  },
+  "research": {
+    "entry": "thaumicbases:aurelia",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:aurelia",
+    "count": 1
+  }
+}

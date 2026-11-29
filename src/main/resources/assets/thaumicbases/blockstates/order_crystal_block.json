@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "thaumicbases:block/order_crystal_block"
+    }
+  }
+}

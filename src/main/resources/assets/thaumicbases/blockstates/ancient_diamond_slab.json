@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thaumicbases:block/ancient_diamond_slab"
+    },
+    "type=top": {
+      "model": "thaumicbases:block/ancient_diamond_slab_top"
+    },
+    "type=double": {
+      "model": "thaumicbases:block/ancient_diamond_block"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.flaxium.title",
+  "parents": [
+    "thaumicbases:aurelia"
+  ],
+  "column": 3,
+  "row": -12,
+  "icons": [
+    "thaumicbases:flaxium"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.flaxium.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.flaxium.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/flaxium"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

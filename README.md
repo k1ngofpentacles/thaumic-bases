@@ -33,7 +33,8 @@ Requires NeoForge 21.1.265+, Thaumaturge 1.1.x and Curios 9.5.1+. Create is opti
 
 ## Licences
 
-Our code is MIT. The art, text and numbers adapted from Thaumic Bases by Modbder are under Creative Commons Attribution 3.0
-(https://creativecommons.org/licenses/by/3.0/); changes were made (a new implementation for 1.21.1, one scaled background).
-`CREDITS.md` lists every adapted file. Thaumaturge (Leclowndu93150 and contributors) is a dependency and is not included; this
+Licence: MIT AND CC-BY-SA-4.0. Our own code is MIT. Everything adapted from Thaumic Bases by Modbder (art, sounds, models, text, and code
+and data ported from its classes) is under Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/);
+changes were made (a new implementation for 1.21.1, scaled or recoloured files). Share-alike applies to the adapted parts and anything
+built from them. `CREDITS.md` lists every adapted file and the licence boundary; `PERMISSIONS.md` the permissions. Thaumaturge (Leclowndu93150 and contributors) is a dependency and is not included; this
 mod is not affiliated with or endorsed by its author or by Modbder.

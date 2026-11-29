@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumaturge:phial"
+    },
+    {
+      "item": "thaumicbases:briar_seedbag"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "vis": 8,
+  "crystals": [],
+  "research": {
+    "entry": "thaumicbases:briar",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:rosehip_syrup",
+    "count": 1
+  }
+}

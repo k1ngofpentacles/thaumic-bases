@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 1
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:arrow"
+  },
+  "research": {
+    "entry": "thaumicbases:simple_duplication",
+    "stage": 1
+  },
+  "result": {
+    "id": "minecraft:arrow",
+    "count": 2
+  }
+}

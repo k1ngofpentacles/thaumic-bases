@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:blaze_rod"
+  },
+  "research": {
+    "entry": "thaumicbases:master_entropy",
+    "stage": 1
+  },
+  "result": {
+    "id": "minecraft:blaze_powder",
+    "count": 4
+  }
+}

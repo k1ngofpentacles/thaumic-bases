@@ -1,0 +1,65 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.salis_block.title",
+  "parents": [
+    "thaumicbases:salis_duplication"
+  ],
+  "column": 0,
+  "row": 3,
+  "icons": [
+    "thaumicbases:salis_mundus_block"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.salis_block.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.salis_block.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/salis_mundus_block",
+        "thaumicbases:salis_mundus_from_block"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

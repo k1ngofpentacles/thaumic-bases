@@ -1,0 +1,47 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.alchemy_restoration.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": 1,
+  "row": -2,
+  "icons": [
+    "minecraft:packed_ice"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.alchemy_restoration.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.alchemy_restoration.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/chiseled_stone_bricks",
+        "thaumicbases:crucible/gravel_to_cobblestone",
+        "thaumicbases:crucible/ice_to_packed_ice"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

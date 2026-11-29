@@ -1,0 +1,41 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.amber.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": 1,
+  "row": 1,
+  "icons": [
+    "thaumaturge:amber"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.amber.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.amber.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/amber"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

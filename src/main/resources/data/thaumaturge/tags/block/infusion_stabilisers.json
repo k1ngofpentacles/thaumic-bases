@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "thaumicbases:thauminite_block",
+    "thaumicbases:quicksilver_block",
+    "thaumicbases:quicksilver_brick",
+    "thaumicbases:salis_mundus_block",
+    "thaumicbases:air_crystal_block",
+    "thaumicbases:fire_crystal_block",
+    "thaumicbases:water_crystal_block",
+    "thaumicbases:earth_crystal_block",
+    "thaumicbases:order_crystal_block",
+    "thaumicbases:entropy_crystal_block",
+    "thaumicbases:mixed_crystal_block",
+    "thaumicbases:tainted_crystal_block",
+    "thaumicbases:air_crystal_slab",
+    "thaumicbases:fire_crystal_slab",
+    "thaumicbases:water_crystal_slab",
+    "thaumicbases:earth_crystal_slab",
+    "thaumicbases:order_crystal_slab",
+    "thaumicbases:entropy_crystal_slab",
+    "thaumicbases:mixed_crystal_slab",
+    "thaumicbases:tainted_crystal_slab"
+  ]
+}

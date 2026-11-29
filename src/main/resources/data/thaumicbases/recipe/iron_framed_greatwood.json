@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "@#@",
+    "###",
+    "@#@"
+  ],
+  "key": {
+    "@": {
+      "tag": "c:nuggets/iron"
+    },
+    "#": {
+      "item": "thaumaturge:plank_greatwood"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:iron_framed_greatwood",
+    "count": 5
+  }
+}

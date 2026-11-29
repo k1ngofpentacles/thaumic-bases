@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cactus",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "top": "thaumicbases:block/rainbow_cactus_top",
+    "side": "thaumicbases:block/rainbow_cactus_side",
+    "bottom": "thaumicbases:block/rainbow_cactus_bottom"
+  }
+}

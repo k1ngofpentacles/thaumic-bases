@@ -1,12 +1,39 @@
 # Credits
 
 - **Thaumic Bases** by Modbder (https://www.curseforge.com/minecraft/mc-mods/thaumic-bases, source https://github.com/Modbder/ThaumicBases;
-  Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/; 1.7.10 version 1.3.1710.4,
+  Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/; 1.7.10 version 1.3.1710.4,
   and 1.8.9 version 2.1.189.32 for the finish-without-tobacco fix): the design, numbers, text and art this mod ports. Changes were made:
   the code is a new implementation for NeoForge 1.21.1, and the files below are marked "unaltered" or "altered".
 - **Thaumaturge** by Leclowndu93150 and contributors: the host mod this is built on (compile-only, never shipped here). Not affiliated
   with or endorsed by them or by Modbder.
 - Port code and adaptation: k1ngofpentacles (MIT).
+
+## Licence boundary (0.5.1: all adapted Thaumic Bases material is CC BY-SA 4.0, our own is MIT)
+
+Modbder's statements disagree (repo LICENSE CC0, README CC BY-SA 4.0, CurseForge CC BY 3.0); the strictest reading applies
+(`docs/audits/oculifelis-comparison.md` in the workspace). Share-alike: the adapted parts stay CC BY-SA 4.0 in every copy and fork.
+
+**CC BY-SA 4.0 (adapted from Thaumic Bases, or mixed):**
+- Java: `block/**`, `item/**` (all classes ported from the original's logic), `bracelet/**`, `api/**`, `compass/**`, `ukulele/**`,
+  `client/Bracelet*`, `client/Ukulele*`, `client/Compass*`, `network/Bracelet*`, `registry/TBSounds.java` and `registry/TBMaterials.java`
+  (the numbers and tracks come from the original). Their bracelet casting code from Thaumic Concilium (WTFPL) is a permissive source and
+  travels with them.
+- Art and sounds copied from Thaumic Bases: every row of the art table below that names a Thaumic Bases original (the files under
+  `assets/thaumicbases/textures/item`, `textures/block` and `textures/*.png`, `models/item/*.obj`, `sounds/guitar/**`), including the altered ones.
+- Text: `assets/thaumicbases/lang/en_us.json` (verbatim original lines mixed with ours: BY-SA as a whole) and `tools/original/*.lang`.
+- Data from the original's recipes, research and aspects: `data/thaumicbases/recipe/**`, `data/thaumicbases/thaumaturge/**`, `data/thaumaturge/data_maps/**`.
+- Generators `tools/gen_b*.py`, `tools/genlib.py`, `tools/gen_lang.py`, `tools/original/**` (they embed the original's numbers and text).
+
+**MIT (ours):** `ThaumicBases.java` wiring, `registry/TBBlocks|TBItems|TBCreativeTabs|TBDataComponents` structure, `client/TBClient`, `network/TBNetwork`,
+build files, tag JSON (`data/**/tags/**`), blockstates and block/item model JSON, `tools/gen_all.py`, `tools/draw_primal_shroom.py`,
+the new art marked "new art" below (the bracelet icons, `primal_shroom_stage_3.png`), and the ukulele pose code (`client/UkuleleFirstPerson`,
+`UkuleleStrum`, `UkuleleArmPose`, `UkuleleBodyLayer`) where it is not adapted from the original. Where a file above is a mix, it is BY-SA.
+
+**Neither (Thaumaturge assets, its author's permission, `PERMISSIONS.md`):** the rows below that start "Thaumaturge `textures/...`" and their
+recoloured thauminite and brass copies. They derive from Thaumaturge's art, not Thaumic Bases', so their terms are Thaumaturge's.
+
+**Unclassified:** none. The thauminite item icons are recoloured Thaumaturge art, not Thaumic Bases art; `thauminite_block.png` and
+`thauminite_shears.png` are Thaumic Bases art (BY-SA).
 
 ## Code adapted from Thaumic Bases classes (rewritten for NeoForge 1.21.1, behaviour and numbers kept)
 
@@ -26,7 +53,7 @@
 - `api/bracelet/*`, `bracelet/*`, `client/Bracelet*`, `network/Bracelet*`: from `ItemCastingBracelet` (the thirteen kinds, capacities, caps,
   rods' recharge, recipes and research). The casting code, key, radial, HUD and rendering are Thaumic Concilium's (WTFPL), moved here.
 
-## Art copied from Thaumic Bases (CC BY 3.0, Modbder), renamed
+## Art copied from Thaumic Bases (CC BY-SA 4.0, Modbder), renamed
 
 | Original (`assets/thaumicbases/textures/`) | Ours (`assets/thaumicbases/textures/`) | State |
 |---|---|---|
@@ -56,3 +83,12 @@
 | Thaumaturge `textures/models/wand_cap_gold.png` (Thaumaturge assets, by its author's permission, `docs/licences/thaumaturge-assets-permission.md` in the workspace) | `textures/models/wand_cap_brass.png` (the brass cap's model texture) | altered: multiplied by a brass tint by `tools/gen_b4.py`; the cap's item icon references Thaumaturge's `item/wand_cap_gold` and is tinted in game |
 | (brass bracelet icon) | `item/brass_bracelet.png` | new art drawn by `tools/gen_b2.py` |
 | `assets/thaumicbases/lang/en_US.lang` lines for the brass bracelet, crystal clusters, ukuleles and their research (1.8.9) | `lang/en_us.json` (from `tools/original/en_US_tb18.lang`) | verbatim; port-only recipe lines are ours |
+| `blocks/quicksilverBlock.png`, `quicksilverBrick.png`, `dust_block.png`, `eldritchArk.png`, `ironGreatwood.png` (1.3.1710.4) | `block/quicksilver_block.png`, `quicksilver_brick.png`, `salis_mundus_block.png`, `gold_etched_obsidian.png`, `iron_framed_greatwood.png` | unaltered |
+| `blocks/cobblestone.png`, `cobblestone_mossy.png`, `gravel.png`, `brick.png`, `lapis_block.png` (1.3.1710.4) | `block/ancient_cobblestone.png`, `ancient_mossy_cobblestone.png`, `ancient_gravel.png`, `ancient_bricks.png`, `ancient_lapis_block.png` | unaltered |
+| `blocks/{iron,gold,diamond}_block.png` and `{iron,gold,diamond}_block_side.png` (1.3.1710.4) | `block/ancient_{iron,gold,diamond}_block.png` and `ancient_{iron,gold,diamond}_block_side.png` | unaltered |
+| `blocks/crystal/{air,fire,water,earth,order,entropy,mixed,tainted}.png` (1.3.1710.4) | `block/<kind>_crystal_block.png` (the slabs use the same files) | unaltered |
+| `assets/thaumicbases/lang/en_US.lang` lines for the decor blocks, slabs, crystal blocks and the alchemy research (1.3.1710.4) | `lang/en_us.json` (from `tools/original/en_US.lang`) | verbatim; port-only recipe lines are ours |
+| `blocks/{plax,metalleat,lazullia,lucrite}/stage_0..7.png`, `{glieonia,voidPlant,sweed,knoze}/stage_0..3.png`, `aspectshroom/stage_0..2.png` (1.3.1710.4) | `block/<plant>_stage_N.png` (`void_crop`, `primal_shroom` stages 0-2, `knose`) | unaltered |
+| (primal shroom, mature stage) | `block/primal_shroom_stage_3.png`, `block/primal_shroom_stage_3_glow.png` (animated) | new art drawn with the art kit by `tools/draw_primal_shroom.py` (the original's file matched a tier C texture, so it is not used); the fleck colours are the six primal aspect colour values from Thaumaturge's aspect definitions |
+| `blocks/briar/stage_N_{bot,top}.png`, `aurelia/{closed,open,petal}.png`, `flaxium.png`, `rainbowCacti/{top,side,bottom}.png`, `redlon/redlon_{disconnected,connected}.png`, `blazingFluid/block.png` (+ `.mcmeta`) and `leftovers.png` (1.3.1710.4) | `block/briar_stage_N_{bot,top}.png`, `aurelia_{closed,open}.png`, `aurelia_petal.png`, `flaxium.png`, `rainbow_cactus_{top,side,bottom}.png`, `redlon_stem.png`, `redlon_stem_connected.png`, `pyrofluid.png` (+ `.mcmeta`), `pyrofluid_hardened.png` | unaltered |
+| `items/{plax_seeds,metalleat_seeds,lucrite_seeds,lazullia_seeds,briar_seedbag,aurelia_petal,rosehip_syrup}.png`, `knose_seed.png`, `seeds_sweed.png`, `redlon_seed.png`, `glieonia_seed.png`, `void_seed.png`, `bucket_blazing_fluid.png`, `knose/<kind>Fragment.png` (1.3.1710.4) | `item/<same name>.png`, `knose_sprout.png`, `sweed_seeds.png`, `redlon_seeds.png`, `glieonia_seeds.png`, `void_seeds.png`, `pyrofluid_bucket.png`, `<kind>_fragment.png` | unaltered |

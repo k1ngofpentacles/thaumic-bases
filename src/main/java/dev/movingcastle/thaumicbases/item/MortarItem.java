@@ -5,7 +5,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The Pestle and Mortar (adapted from Thaumic Bases' {@code ItemMortarAndPestle}, CC BY 3.0, Modbder): durability 256, stack
+ * The Pestle and Mortar (adapted from Thaumic Bases' {@code ItemMortarAndPestle}, CC BY-SA 4.0, Modbder): durability 256, stack
  * size 1, comes back from a crafting grid with one more damage and is gone when that breaks it; cannot be repaired.
  */
 public class MortarItem extends Item {

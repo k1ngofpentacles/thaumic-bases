@@ -1,0 +1,22 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "# #",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "vis": 1,
+  "crystals": [],
+  "research": {
+    "entry": "thaumicbases:deco_blocks"
+  },
+  "result": {
+    "id": "thaumicbases:ancient_iron_block",
+    "count": 6
+  }
+}

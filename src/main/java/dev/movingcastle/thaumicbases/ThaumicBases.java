@@ -16,7 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Thaumic Bases (Modbder, CC BY 3.0) ported to NeoForge 1.21.1 on top of Thaumaturge. B1 is the tobacco: the crop, the Pestle
+ * Thaumic Bases (Modbder, CC BY-SA 4.0) ported to NeoForge 1.21.1 on top of Thaumaturge. B1 is the tobacco: the crop, the Pestle
  * and Mortar, nine powders and the two smoking pipes.
  */
 @Mod(ThaumicBases.MODID)

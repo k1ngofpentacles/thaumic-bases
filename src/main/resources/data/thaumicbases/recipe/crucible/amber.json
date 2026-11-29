@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 2
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:spruce_sapling"
+  },
+  "research": {
+    "entry": "thaumicbases:amber",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumaturge:amber",
+    "count": 1
+  }
+}

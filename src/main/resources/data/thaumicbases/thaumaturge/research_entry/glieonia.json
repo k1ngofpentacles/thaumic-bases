@@ -1,0 +1,56 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.glieonia.title",
+  "parents": [
+    "thaumicbases:aurelia"
+  ],
+  "column": 5,
+  "row": -10,
+  "icons": [
+    "thaumicbases:glieonia_seeds"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.glieonia.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.glieonia.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/glieonia_seeds"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

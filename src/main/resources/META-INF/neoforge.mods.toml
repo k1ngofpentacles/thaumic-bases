@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-license = "MIT AND CC-BY-3.0"
+license = "MIT AND CC-BY-SA-4.0"
 issueTrackerURL = "https://github.com/k1ngofpentacles/thaumic-bases/issues"
 
 [[mods]]
@@ -11,7 +11,7 @@ displayName = "Thaumic Bases (Thaumaturge port)"
 enumExtensions = "META-INF/enumextensions.json"
 displayURL = "https://github.com/k1ngofpentacles/thaumic-bases"
 authors = "Modbder (original Thaumic Bases), k1ngofpentacles (port)"
-credits = "Port of Modbder's Thaumic Bases (CC BY 3.0) for Thaumaturge by Leclowndu93150; not affiliated with or endorsed by them."
+credits = "Port of Modbder's Thaumic Bases (CC BY-SA 4.0) for Thaumaturge by Leclowndu93150; not affiliated with or endorsed by them."
 description = '''
 Thaumic Bases ported to Thaumaturge: tobacco, the Pestle and Mortar, nine tobacco powders and two smoking pipes; thirteen casting
 bracelets, worn in the Curios bracelet slot, with an API other mods register their own bracelets with; thauminite, its tools, armour

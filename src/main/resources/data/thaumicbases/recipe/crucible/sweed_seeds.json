@@ -1,0 +1,29 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    }
+  ],
+  "catalyst": [
+    {
+      "item": "minecraft:short_grass"
+    },
+    {
+      "item": "minecraft:fern"
+    }
+  ],
+  "research": {
+    "entry": "thaumicbases:basic_plants",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:sweed_seeds",
+    "count": 1
+  }
+}

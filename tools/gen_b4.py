@@ -1,5 +1,5 @@
 """Generates B4 data: the brass wand cap and bracelet (recipes, research), the eight crystal clusters, the nine Magical Ukuleles (OBJ model,
-textures, sounds, recipes, research), the item models, and copies the art and sounds (Thaumic Bases 1.8.9 2.1.189.32, CC BY 3.0, Modbder;
+textures, sounds, recipes, research), the item models, and copies the art and sounds (Thaumic Bases 1.8.9 2.1.189.32, CC BY-SA 4.0, Modbder;
 CREDITS.md). Run from the module root via gen_all.py, after gen_b3.py and before gen_lang.py.
 Design: docs/design/tb-b4-design.md (workspace). Decisions: tb-b4-decisions.md (D1 A brass cap, D2 A aura draw, D3 A Create optional,
 D4 A host rechargeable ukulele, X1: the mixed cluster stays its own item, in no shared tag; all answered 2026-11-28).
@@ -33,7 +33,7 @@ def with_conditions(path):
     w(path, obj)
 
 
-# ---------------------------------------------------------------- art and sounds (CC BY 3.0, Modbder; see CREDITS.md)
+# ---------------------------------------------------------------- art and sounds (CC BY-SA 4.0, Modbder; see CREDITS.md)
 os.makedirs(os.path.join(A, 'sounds/guitar'), exist_ok=True)
 if os.path.isdir(TB18):
     def copy(src, dst):

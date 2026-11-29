@@ -1,4 +1,4 @@
-"""One-off: copies the lines of Thaumic Bases' en_US.lang (CC BY 3.0, Modbder) this module uses into tools/original/en_US.lang (1.3.1710.4)
+"""One-off: copies the lines of Thaumic Bases' en_US.lang (CC BY-SA 4.0, Modbder) this module uses into tools/original/en_US.lang (1.3.1710.4)
 and tools/original/en_US_tb18.lang (the four Thauminite Compass lines of the 1.8.9 version 2.1.189.32).
 Run from the module root: python -I tools/original/extract.py"""
 import re
@@ -11,7 +11,20 @@ KEEP = re.compile(r'^(tc\.research_category\.THAUMICBASES|tile\.tobacco\.name|it
                   r'ttobacco|stobacco|satobacco|silverPipe)\.|'
                   # B3: thauminite
                   r'tile\.thauminiteBlock\.name|item\.resourcenuggetthauminite\.name|item\.resourcethauminite\.|item\.thauminite[A-Z]|'
-                  r'item\.Wand\.thauminite\.cap|tc\.research_(name|text)\.(TB\.Thauminite|CAP_thauminite)|tb\.rec\.(thauminite|capthauminite)\.)')
+                  r'item\.Wand\.thauminite\.cap|tc\.research_(name|text)\.(TB\.Thauminite|CAP_thauminite)|tb\.rec\.(thauminite|capthauminite)\.|'
+                  # B5a: alchemy entries, decor blocks, crystal blocks and slabs
+                  r'tile\.(quicksilverB|crystalBlock|salisMundusBlock|eldritchArk|ironGreatwood|TBold|tb\.slab\.|tb\.crystalslab\.)|'
+                  r'tc\.research_(name|text)\.TB\.(AdvancedEntropy|MasterEntropy|StrongEntropy|SimpleDublication|OreDestruction|Amber|DecoBlocks|'
+                  r'Quicksilver|SM|SMB|AlchemyRestoration|Backprocessing|CrystalBlocks)=|'
+                  r'tb\.rec\.(advEntr|mastEntr|strEntr|simDup|oreDestr|amber|decoBlocks|cinnabar|sm|smb|alcRest|backProc|cBlocks)\.|'
+                  # B5b: plants, fragments, syrup, pyrofluid
+                  r'tile\.(plax|aurelia|aureliaPetal|metalleat|lucrite|knose|sweed|lazullia|rainbowCactus|redlonStem|ashroom|flaxium|glieonia|'
+                  r'briar|voidPlant|pyrofluid)\.name|'
+                  r'item\.(plaxSeeds|metalleatSeeds|lucriteSeeds|knoseSeed|knoseFragment\.|sweedSeeds|lazulliaSeeds|redlonSeeds|glieoniaSeed|'
+                  r'rosehipSyrup|voidSeed|resourcebriar_seedbag|resourceaurelia_petal|pyrofluidBucket)|tb\.txt\.knoseFragment|'
+                  r'tc\.research_(name|text)\.TB\.(BasicPlants|Plax|Briar|Aurelia|Knose|Ashroom|Glieonia|Flaxium|Metalleat|Lazullia|RainbowCacti|Lucrite|'
+                  r'Redlon|VoidSeed|Pyrofluid)=|tb\.rec\.(basicPlants|plax|briar|aurelia|knose|ashroom|glieonia|flaxium|metalleat|lazullia|rainCacti|'
+                  r'lucrite|redlon|voidSeed|pyrofluid)\.)')
 KEEP18 = re.compile(r'^(item\.tb\.spawnerCompass\.name|tc\.research_(name|text)\.TB\.SpawnerCompass|tb\.rec\.sc\.page\.0|'
                     # B4: ukuleles, crystal clusters, brass bracelet
                     r'item\.tb\.ukulele\.\d\.name|tb\.ukulele\.type\.|item\.tb\.shardCluster\.|item\.tb\.bracelet\.brass|'

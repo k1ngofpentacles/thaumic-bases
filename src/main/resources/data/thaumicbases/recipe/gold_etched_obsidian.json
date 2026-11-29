@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "@#@",
+    "###",
+    "@#@"
+  ],
+  "key": {
+    "@": {
+      "tag": "c:nuggets/gold"
+    },
+    "#": {
+      "tag": "c:obsidians/normal"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:gold_etched_obsidian",
+    "count": 5
+  }
+}

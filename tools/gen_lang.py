@@ -1,4 +1,4 @@
-"""Builds assets/thaumicbases/lang/en_us.json. Original text (CC BY 3.0, Modbder) comes from tools/original/en_US.lang through o():
+"""Builds assets/thaumicbases/lang/en_us.json. Original text (CC BY-SA 4.0, Modbder) comes from tools/original/en_US.lang through o():
 verbatim except the one spelling slip "Eldrich" (design note 3.6); port-only strings are literals. Run from the module root
 (via gen_all.py, last)."""
 import json, os
@@ -88,7 +88,7 @@ for kind, cap in BRACELETS:
         L[f'research.{NS}.{name}.stage_1'] = recipe
 # ---------------------------------------------------------------- B3: thauminite and the compass
 old18 = {}
-for line in open('tools/original/en_US_tb18.lang', encoding='utf-8'):   # Thaumic Bases 1.8.9 (the compass), CC BY 3.0
+for line in open('tools/original/en_US_tb18.lang', encoding='utf-8'):   # Thaumic Bases 1.8.9 (the compass), CC BY-SA 4.0
     line = line.rstrip('\r\n')
     if '=' in line and not line.startswith('#'):
         k, v = line.split('=', 1); old18[k.strip()] = v
@@ -163,6 +163,108 @@ L[f'item.{NS}.casting_bracelet.volley'] = 'Casts instant spells ten at once, at 
 L[f'key.categories.{NS}'] = 'Thaumic Bases'
 L[f'key.{NS}.bracelet_cast'] = 'Cast from bracelet'
 L[f'message.{NS}.bracelet_no_focus'] = 'Your bracelet holds no focus'
+
+# ---------------------------------------------------------------- B5a: decor blocks, slabs, alchemy research (1.3 text; the recipe lines are the port's)
+DECOR_NAMES = {'quicksilver_block': 'quicksilverBlock', 'quicksilver_brick': 'quicksilverBrick', 'salis_mundus_block': 'salisMundusBlock',
+               'gold_etched_obsidian': 'eldritchArk', 'iron_framed_greatwood': 'ironGreatwood', 'ancient_cobblestone': 'TBoldCobblestone',
+               'ancient_mossy_cobblestone': 'TBoldCobblestoneMossy', 'ancient_gravel': 'TBoldGravel', 'ancient_bricks': 'TBoldBricks',
+               'ancient_lapis_block': 'TBoldLapis', 'ancient_iron_block': 'TBoldIron', 'ancient_gold_block': 'TBoldGold',
+               'ancient_diamond_block': 'TBoldDiamond'}
+for block, key in DECOR_NAMES.items():
+    L[f'block.{NS}.{block}'] = o(f'tile.{key}.name')
+SLAB_KEYS = {'gold_etched_obsidian_slab': 'eldritchArk', 'ancient_brick_slab': 'TBoldBricks', 'ancient_cobblestone_slab': 'TBoldCobblestone',
+             'ancient_mossy_cobblestone_slab': 'TBoldCobblestoneMossy', 'ancient_diamond_slab': 'TBoldDiamond', 'ancient_gold_slab': 'TBoldGold',
+             'ancient_iron_slab': 'TBoldIron', 'ancient_lapis_slab': 'TBoldLapis'}
+for block, key in SLAB_KEYS.items():
+    L[f'block.{NS}.{block}'] = o(f'tile.tb.slab.tile.{key}.name')
+for kind in ('air', 'fire', 'water', 'earth', 'order', 'entropy', 'mixed', 'tainted'):
+    L[f'block.{NS}.{kind}_crystal_block'] = o(f'tile.crystalBlock{kind}.name')
+    L[f'block.{NS}.{kind}_crystal_slab'] = o(f'tile.tb.crystalslab.{kind}.name')
+ALCH_RES = [
+    ('deco_blocks', 'DecoBlocks', 'decoBlocks',
+     'Everything here is made in the ordinary crafting grid, except the ancient blocks. Nine quicksilver make a block of it, four blocks make four '
+     'bricks. Gold nuggets around obsidian make Gold Etched Obsidian; iron nuggets around greatwood planks make Iron Framed Greatwood (five each). '
+     'In the arcane workbench, for one vis of entropy, six vanilla blocks in two columns make six ancient ones: cobblestone, gravel, mossy cobblestone, '
+     'iron, diamond, lapis or gold blocks, or bricks. Three of any of these, of the etched obsidian or of a crystal block in a row make six slabs.'),
+    ('advanced_entropy', 'AdvancedEntropy', 'advEntr',
+     'A crucible holding 1 perditio breaks wool into 3 string, sandstone into 3 sand and a blaze rod into 3 blaze powder.'),
+    ('alchemy_restoration', 'AlchemyRestoration', 'alcRest',
+     'A crucible holding 1 ordo turns any stone bricks into chiseled stone bricks and gravel into cobblestone; ice becomes packed ice with 1 terra.'),
+    ('backprocessing', 'Backprocessing', 'backProc',
+     'In a crucible: blaze powder becomes a blaze rod (6 ordo, 3 ignis, 2 praecantatio, 8 fabrico, 6 permutatio, 3 potentia), bone meal a bone '
+     '(2 ordo, 6 sensus, 2 fabrico, 1 permutatio, 4 mortuus), sugar sugar cane (1 ordo, 2 victus) and green dye a cactus (1 ordo, 2 victus, 1 terra).'),
+    ('master_entropy', 'MasterEntropy', 'mastEntr',
+     'A crucible holding 1 perditio and 1 fabrico now gives 4 string from wool, 4 sand from sandstone and 4 blaze powder from a blaze rod.'),
+    ('strong_entropy', 'StrongEntropy', 'strEntr',
+     'A crucible holding 1 perditio breaks glass or gravel into sand, and iron bars into 3 iron nuggets.'),
+    ('simple_duplication', 'SimpleDublication', 'simDup',
+     'A crucible holding 1 aversio doubles an arrow, 1 gelum a snowball, and 1 machina with 1 potentia a piece of redstone dust.'),
+    ('amber', 'Amber', 'amber', 'A crucible holding 2 vinculum turns a spruce sapling into amber.'),
+    ('quicksilver', 'Quicksilver', 'cinnabar',
+     'A crucible holding 1 ordo and 1 mortuus turns a silverwood log into 3 quicksilver.'),
+    ('salis_duplication', 'SM', 'sm',
+     'A crucible holding 2 of each primal and 3 praecantatio turns one Salis Mundus into two.'),
+    ('salis_block', 'SMB', 'smb',
+     'In the arcane workbench: nine Salis Mundus and 1 vis of each primal make a Salis Mundus Block (a stabiliser for the infusion altar). '
+     'A block alone makes nine Salis Mundus again, in the ordinary crafting grid.'),
+    ('ore_destruction', 'OreDestruction', 'oreDestr',
+     'A crucible holding 2 perditio, 1 praecantatio and 3 of the primal of a vis crystal cluster turns the cluster (kept whole, with Silk Touch) into '
+     '8 essentia crystals of that primal.'),
+    ('crystal_blocks', 'CrystalBlocks', 'cBlocks',
+     'A crucible holding 1 of each primal, 2 fabrico and 2 more of the cluster\'s own primal (a mixed cluster: 1 more of each primal) turns a crystal '
+     'cluster into a crystal block of its kind, light level 7. With 2 vitium added, any of the clusters becomes a Tainted Crystal Block. '
+     'Every crystal block, and every crystal slab (three blocks make six), stabilises the infusion altar.'),
+]
+for name, key, page, recipe in ALCH_RES:
+    title(name, f'TB.{key}')
+    L[f'research.{NS}.{name}.stage_0'] = join(sub(f'TB.{key}'), o(f'tb.rec.{page}.page.0'))
+    L[f'research.{NS}.{name}.stage_1'] = recipe
+# Deco Blocks has one stage: its recipe text follows the original's page on the same page
+L[f'research.{NS}.deco_blocks.stage_0'] = join(sub('TB.DecoBlocks'), o('tb.rec.decoBlocks.page.0'), ALCH_RES[0][3])
+del L[f'research.{NS}.deco_blocks.stage_1']
+
+# ---------------------------------------------------------------- B5b: plants, fragments, syrup, pyrofluid
+for block, key in {'plax': 'plax', 'metalleat': 'metalleat', 'lazullia': 'lazullia', 'lucrite': 'lucrite', 'void_crop': 'voidPlant', 'sweed': 'sweed',
+                   'glieonia': 'glieonia', 'primal_shroom': 'ashroom', 'knose': 'knose', 'aurelia': 'aurelia', 'aurelia_petal': 'aureliaPetal',
+                   'flaxium': 'flaxium', 'briar': 'briar', 'rainbow_cactus': 'rainbowCactus', 'redlon_stem': 'redlonStem', 'redlon_stem_attached': 'redlonStem', 'pyrofluid': 'pyrofluid'}.items():
+    L[f'block.{NS}.{block}'] = o(f'tile.{key}.name')
+for item, key in {'plax_seeds': 'plaxSeeds', 'metalleat_seeds': 'metalleatSeeds', 'lucrite_seeds': 'lucriteSeeds', 'knose_sprout': 'knoseSeed',
+                  'sweed_seeds': 'sweedSeeds', 'lazullia_seeds': 'lazulliaSeeds', 'redlon_seeds': 'redlonSeeds', 'glieonia_seeds': 'glieoniaSeed',
+                  'void_seeds': 'voidSeed', 'briar_seedbag': 'resourcebriar_seedbag', 'aurelia_petal': 'resourceaurelia_petal',
+                  'rosehip_syrup': 'rosehipSyrup', 'pyrofluid_bucket': 'pyrofluidBucket'}.items():
+    L[f'item.{NS}.{item}'] = o(f'item.{key}.name')
+for kind, key in {'air': 'air', 'fire': 'fire', 'water': 'aqua', 'earth': 'terra', 'order': 'order', 'entropy': 'entropy', 'mixed': 'mixed',
+                  'tainted': 'tainted'}.items():
+    L[f'item.{NS}.{kind}_fragment'] = o(f'item.knoseFragment.{key}.name')
+L[f'item.{NS}.fragment.tooltip'] = o('tb.txt.knoseFragment')
+PLANT_RES = [   # entry, key, page keys, the port's recipe line
+    ('basic_plants', 'BasicPlants', ['basicPlants.page.0'], 'A crucible holding 2 motus and 1 victus turns grass or a fern into Sweed Seeds. Sweed grows on grass or dirt, and spreads.'),
+    ('plax', 'Plax', ['plax.page.0'], 'A crucible holding 4 fabrico turns wheat seeds into Plax Seeds. Plax grows on farmland and gives 3 string.'),
+    ('briar', 'Briar', ['briar.page.0'],
+     'A crucible holding 8 victus and 4 herba turns a rose bush into a Briar. In the arcane workbench: a phial, '
+     'a Briar Seed Bag and sugar make Rosehip Syrup; it removes harmful effects and lowers six of the Thaumaturge ones by a level.'),
+    ('aurelia', 'Aurelia', ['aurelia.page.0', 'aurelia.page.1'],
+     'A crucible holding 8 herba, 2 alienis and 2 auram turns a pink tulip into an Aurelia. It opens under a full moon with a clear sky and drops petals nearby.'),
+    ('knose', 'Knose', ['knose.page.0', 'knose.page.1'],
+     'A crucible holding 16 cognitio, 8 victus and 2 potentia turns a rose bush into a Rosa Mysteria sprout; it grows only on a crystal block, and the kind of '
+     'block gives the kind of fragment. A crucible holding 1 ordo and 1 permutatio washes a fragment into an Illuminating Curiosity.'),
+    ('primal_shroom', 'Ashroom', ['ashroom.page.0'], 'A crucible holding 4 perditio and 2 herba turns a vishroom into a Primal Shroom.'),
+    ('glieonia', 'Glieonia', ['glieonia.page.0'], 'A crucible holding 8 lux, 6 praecantatio and 4 victus turns an azure bluet into Glieonia Seeds.'),
+    ('flaxium', 'Flaxium', ['flaxium.page.0'], 'A crucible holding 1 perditio and 2 praecantatio turns an allium into a Fluxium.'),
+    ('metalleat', 'Metalleat', ['metalleat.page.0'], 'A crucible holding 4 ordo, 12 metallum and 4 victus turns wheat seeds into Metalleat Seeds.'),
+    ('lazullia', 'Lazullia', ['lazullia.page.0'], 'A crucible holding 12 sensus and 3 desiderium turns wheat seeds into Lazullia Seeds.'),
+    ('rainbow_cacti', 'RainbowCacti', ['rainCacti.page.0'], 'A crucible holding 24 permutatio and 6 sensus turns a cactus into a Rainbow Cactus.'),
+    ('lucrite', 'Lucrite', ['lucrite.page.0'],
+     'A crucible holding 16 desiderium and 4 victus turns a carrot into Lucrite Seeds. It grows on farmland over a Salis Mundus Block.'),
+    ('redlon', 'Redlon', ['redlon.page.0'], 'A crucible holding 16 machina and 16 potentia turns melon seeds into Redlon Seeds.'),
+    ('void_seed', 'VoidSeed', ['voidSeed.page.0'],
+     'An infusion: a void seed in the centre; around it wheat, pumpkin and melon seeds, a poisonous potato, a carrot and a nether wart.'),
+    ('pyrofluid', 'Pyrofluid', ['pyrofluid.page.0'], 'A crucible holding 24 ignis and 8 praecantatio turns a bucket of lava into a Bucket of Pyrofluid.'),
+]
+for name, key, pages, recipe in PLANT_RES:
+    title(name, f'TB.{key}')
+    L[f'research.{NS}.{name}.stage_0'] = join(sub(f'TB.{key}'), *[o(f'tb.rec.{p}') for p in pages])
+    L[f'research.{NS}.{name}.stage_1'] = recipe
 
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)

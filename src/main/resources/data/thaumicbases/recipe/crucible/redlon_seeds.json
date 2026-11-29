@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:melon_seeds"
+  },
+  "research": {
+    "entry": "thaumicbases:redlon",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:redlon_seeds",
+    "count": 1
+  }
+}

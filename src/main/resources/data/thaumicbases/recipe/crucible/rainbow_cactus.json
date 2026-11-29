@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:cactus"
+  },
+  "research": {
+    "entry": "thaumicbases:rainbow_cacti",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:rainbow_cactus",
+    "count": 1
+  }
+}

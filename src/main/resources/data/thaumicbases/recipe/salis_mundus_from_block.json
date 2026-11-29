@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    }
+  ],
+  "result": {
+    "id": "thaumaturge:salis_mundus",
+    "count": 9
+  }
+}

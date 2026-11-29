@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:rose_bush"
+  },
+  "research": {
+    "entry": "thaumicbases:knose",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:knose_sprout",
+    "count": 1
+  }
+}

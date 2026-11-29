@@ -9,7 +9,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** The nine guitar tracks (1.8.9 {@code sounds/*.ogg}, CC BY 3.0, Modbder): {@code thaumicbases:guitar.<type>}. */
+/** The nine guitar tracks (1.8.9 {@code sounds/*.ogg}, CC BY-SA 4.0, Modbder): {@code thaumicbases:guitar.<type>}. */
 public final class TBSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ThaumicBases.MODID);
     public static final Map<UkuleleVariant, DeferredHolder<SoundEvent, SoundEvent>> GUITAR = new EnumMap<>(UkuleleVariant.class);

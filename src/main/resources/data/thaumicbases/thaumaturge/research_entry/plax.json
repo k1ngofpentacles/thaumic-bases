@@ -1,0 +1,41 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.plax.title",
+  "parents": [
+    "thaumicbases:basic_plants"
+  ],
+  "column": 0,
+  "row": -10,
+  "icons": [
+    "thaumicbases:plax_seeds"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.plax.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.plax.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/plax_seeds"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "thaumicbases:block/pyrofluid"
+    },
+    "stage=1": {
+      "model": "thaumicbases:block/pyrofluid"
+    },
+    "stage=2": {
+      "model": "thaumicbases:block/pyrofluid"
+    },
+    "stage=3": {
+      "model": "thaumicbases:block/pyrofluid"
+    },
+    "stage=4": {
+      "model": "thaumicbases:block/pyrofluid"
+    },
+    "stage=5": {
+      "model": "thaumicbases:block/pyrofluid"
+    },
+    "stage=6": {
+      "model": "thaumicbases:block/pyrofluid"
+    },
+    "stage=7": {
+      "model": "thaumicbases:block/pyrofluid"
+    },
+    "stage=8": {
+      "model": "thaumicbases:block/pyrofluid_hardened"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "thaumicbases:blocks/pyrofluid",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "thaumicbases:pyrofluid",
+          "properties": {
+            "stage": "8"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blaze_powder",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 5.0,
+                "max": 36.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

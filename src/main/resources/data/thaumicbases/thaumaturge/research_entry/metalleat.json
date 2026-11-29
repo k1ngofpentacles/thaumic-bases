@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.metalleat.title",
+  "parents": [
+    "thaumicbases:basic_plants"
+  ],
+  "column": -3,
+  "row": -9,
+  "icons": [
+    "thaumicbases:metalleat_seeds"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.metalleat.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.metalleat.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/metalleat_seeds"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

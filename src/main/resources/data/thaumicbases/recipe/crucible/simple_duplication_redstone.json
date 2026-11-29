@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 1
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:redstone"
+  },
+  "research": {
+    "entry": "thaumicbases:simple_duplication",
+    "stage": 1
+  },
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 2
+  }
+}

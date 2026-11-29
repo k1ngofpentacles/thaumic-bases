@@ -1,5 +1,5 @@
 """Generates B2 data: the 13 casting bracelets' recipes, research entries, Curios tag and slot, item models, item icons, item warp and
-the two copied block sprites (Thaumic Bases 1.7.10, CC BY 3.0, Modbder). Run from the module root via gen_all.py, after gen_b1.py.
+the two copied block sprites (Thaumic Bases 1.7.10, CC BY-SA 4.0, Modbder). Run from the module root via gen_all.py, after gen_b1.py.
 Design: docs/design/tb-b2-design.md (workspace). The kinds' numbers (capacity, caps, rods, bands) are in bracelet/TBBracelets.java.
 
 Original sources: TBThaumonomicon.java:1270-1432 (recipes), :2768-2992 (research copies and entries), :3014 (void warp),
@@ -19,7 +19,7 @@ R = lambda x: f'{NS}:{x}'
 def B(k): return f'{NS}:{k}_bracelet'
 def primals(n): return [(p, n) for p in PRIMALS]
 
-# ---------------------------------------------------------------- art (CC BY 3.0, Modbder; see CREDITS.md)
+# ---------------------------------------------------------------- art (CC BY-SA 4.0, Modbder; see CREDITS.md)
 copy_from_tb({'textures/blocks/sugarcaneblock.png': 'block/sugarcaneblock.png',
               'textures/blocks/blazeblock.png': 'block/blazeblock.png'})
 

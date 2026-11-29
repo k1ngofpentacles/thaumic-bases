@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "thaumicbases:quicksilver_block"
+    },
+    {
+      "item": "thaumicbases:quicksilver_block"
+    },
+    {
+      "item": "thaumicbases:quicksilver_block"
+    },
+    {
+      "item": "thaumicbases:quicksilver_block"
+    }
+  ],
+  "result": {
+    "id": "thaumicbases:quicksilver_brick",
+    "count": 4
+  }
+}

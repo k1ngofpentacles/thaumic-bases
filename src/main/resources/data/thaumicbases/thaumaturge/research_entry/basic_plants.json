@@ -1,0 +1,35 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.basic_plants.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": 0,
+  "row": -8,
+  "icons": [
+    "thaumicbases:sweed_seeds"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.basic_plants.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.basic_plants.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/sweed_seeds"
+      ]
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

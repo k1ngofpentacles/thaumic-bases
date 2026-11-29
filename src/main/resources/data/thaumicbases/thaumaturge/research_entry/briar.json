@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.briar.title",
+  "parents": [
+    "thaumicbases:plax"
+  ],
+  "column": -1,
+  "row": -13,
+  "icons": [
+    "thaumicbases:briar"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.briar.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.briar.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/briar",
+        "thaumicbases:arcane_workbench/rosehip_syrup"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

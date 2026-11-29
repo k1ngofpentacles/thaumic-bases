@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumicbases:block/primal_shroom_stage_3"
+  }
+}

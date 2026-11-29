@@ -1,0 +1,71 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.crystal_blocks.title",
+  "parents": [
+    "thaumicbases:crystal_clusters",
+    "thaumicbases:alchemy_restoration"
+  ],
+  "column": 3,
+  "row": -6,
+  "icons": [
+    "thaumicbases:air_crystal_block"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.crystal_blocks.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.crystal_blocks.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/air_crystal_block",
+        "thaumicbases:crucible/fire_crystal_block",
+        "thaumicbases:crucible/water_crystal_block",
+        "thaumicbases:crucible/earth_crystal_block",
+        "thaumicbases:crucible/order_crystal_block",
+        "thaumicbases:crucible/entropy_crystal_block",
+        "thaumicbases:crucible/mixed_crystal_block",
+        "thaumicbases:crucible/tainted_crystal_block_from_air",
+        "thaumicbases:crucible/tainted_crystal_block_from_fire",
+        "thaumicbases:crucible/tainted_crystal_block_from_water",
+        "thaumicbases:crucible/tainted_crystal_block_from_earth",
+        "thaumicbases:crucible/tainted_crystal_block_from_order",
+        "thaumicbases:crucible/tainted_crystal_block_from_entropy",
+        "thaumicbases:crucible/tainted_crystal_block_from_mixed"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

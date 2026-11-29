@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:allium"
+  },
+  "research": {
+    "entry": "thaumicbases:flaxium",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:flaxium",
+    "count": 1
+  }
+}

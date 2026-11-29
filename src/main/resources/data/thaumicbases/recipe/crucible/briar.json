@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:rose_bush"
+  },
+  "research": {
+    "entry": "thaumicbases:briar",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:briar",
+    "count": 1
+  }
+}

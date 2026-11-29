@@ -1,0 +1,22 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "# #",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:mossy_cobblestone"
+    }
+  },
+  "vis": 1,
+  "crystals": [],
+  "research": {
+    "entry": "thaumicbases:deco_blocks"
+  },
+  "result": {
+    "id": "thaumicbases:ancient_mossy_cobblestone",
+    "count": 6
+  }
+}

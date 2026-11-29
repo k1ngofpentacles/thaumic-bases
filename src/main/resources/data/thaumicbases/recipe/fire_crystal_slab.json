@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumicbases:fire_crystal_block"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:fire_crystal_slab",
+    "count": 6
+  }
+}

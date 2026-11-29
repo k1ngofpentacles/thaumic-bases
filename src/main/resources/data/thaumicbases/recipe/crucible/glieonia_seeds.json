@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:azure_bluet"
+  },
+  "research": {
+    "entry": "thaumicbases:glieonia",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:glieonia_seeds",
+    "count": 1
+  }
+}

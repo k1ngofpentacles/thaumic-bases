@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumicbases:gold_etched_obsidian"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:gold_etched_obsidian_slab",
+    "count": 6
+  }
+}

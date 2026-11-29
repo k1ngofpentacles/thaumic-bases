@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/carpet",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "wool": "thaumicbases:block/aurelia_petal",
+    "particle": "thaumicbases:block/aurelia_petal"
+  }
+}

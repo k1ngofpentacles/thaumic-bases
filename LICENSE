@@ -2,9 +2,16 @@ MIT License
 
 Copyright (c) 2026 k1ngofpentacles
 
-This licence covers the code written for this port. Material adapted from Thaumic Bases by Modbder (art, text and the
-behaviour of its classes) is used under Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/);
-see CREDITS.md for every adapted file and what was altered.
+This repository has two licences (SPDX: MIT AND CC-BY-SA-4.0).
+
+1. Everything adapted from Thaumic Bases by Modbder (its art, sounds, models, text, and the code and data ported from the
+   behaviour of its classes) is licensed under Creative Commons Attribution-ShareAlike 4.0 International,
+   https://creativecommons.org/licenses/by-sa/4.0/ (full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+   Changes were made; CREDITS.md lists every adapted file and what was altered. A file that mixes adapted and our own
+   material is CC BY-SA 4.0 as a whole. The boundary is the list in CREDITS.md ("Licence boundary").
+2. Everything else, the code and data written for this port, is licensed under the MIT licence below.
+
+Files taken from Thaumaturge keep their own terms (its author's permission, PERMISSIONS.md), not either licence above.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
 documentation files (the "Software"), to deal in the Software without restriction, including without limitation the

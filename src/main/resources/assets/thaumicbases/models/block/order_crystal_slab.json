@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "thaumicbases:block/order_crystal_block",
+    "top": "thaumicbases:block/order_crystal_block",
+    "side": "thaumicbases:block/order_crystal_block"
+  }
+}

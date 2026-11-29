@@ -1,0 +1,43 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.simple_duplication.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": 2,
+  "row": 0,
+  "icons": [
+    "minecraft:arrow"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.simple_duplication.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.simple_duplication.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/simple_duplication_arrow",
+        "thaumicbases:crucible/simple_duplication_snowball",
+        "thaumicbases:crucible/simple_duplication_redstone"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

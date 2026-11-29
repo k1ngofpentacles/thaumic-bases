@@ -1,6 +1,6 @@
 """Generates B3 data: thauminite (nugget, ingot, block, five tools, shears, four armour pieces, the wand cap), the Thauminite Compass
 (model, recipe), every recipe, the three research entries, tags, models, loot table, and copies the art (Thaumic Bases 1.7.10 and
-1.8.9, CC BY 3.0, Modbder; CREDITS.md). Run from the module root via gen_all.py, after gen_b2.py.
+1.8.9, CC BY-SA 4.0, Modbder; CREDITS.md). Run from the module root via gen_all.py, after gen_b2.py.
 Design: docs/design/tb-b3-design.md (workspace). Decisions: tb-b3-decisions.md (D1 A lodestone catalyst, D2 A mob + trial spawners;
 both answered by the user, 2026-11-28).
 
@@ -19,7 +19,7 @@ TB18 = os.environ.get('TB18_REFERENCE', '../../reference/src/ThaumicBases-2.1.18
 D1_CATALYST = 'minecraft:lodestone'                              # D1 A (user, 2026-11-28): switch the compass catalyst here
 D2_TARGETS = ['minecraft:spawner', 'minecraft:trial_spawner']    # D2 A (user, 2026-11-28): the compass_targets block tag
 
-# ---------------------------------------------------------------- art (CC BY 3.0, Modbder; see CREDITS.md)
+# ---------------------------------------------------------------- art (CC BY-SA 4.0, Modbder; see CREDITS.md)
 copy_from_tb({
     'textures/blocks/thauminiteblock.png': 'block/thauminite_block.png',
     'textures/items/thauminite/thauminiteshears.png': 'item/thauminite_shears.png',
@@ -74,7 +74,7 @@ if os.path.isdir(TB18):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(os.path.join(TB18, 'textures/blocks/spawnerCompassUV.png'), 'rb') as f, open(out, 'wb') as g:
         g.write(f.read())
-    # The OBJ (1.8.9, CC BY 3.0). Altered: one material named tex (texture key #tex, as the other modules' OBJ models), and every vertex
+    # The OBJ (1.8.9, CC BY-SA 4.0). Altered: one material named tex (texture key #tex, as the other modules' OBJ models), and every vertex
     # moved by +0.5 so the model's centre sits at the item model's pivot (the original's origin was its centre).
     objs = []
     for line in open(os.path.join(TB18, 'models/spawnerCompass/compass.obj'), encoding='utf-8'):

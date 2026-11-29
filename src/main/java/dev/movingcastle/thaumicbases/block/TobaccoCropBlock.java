@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
 
 /**
- * The tobacco crop (adapted from Thaumic Bases' {@code BlockTBPlant}, CC BY 3.0, Modbder): vanilla's crop with eight ages, a growth
+ * The tobacco crop (adapted from Thaumic Bases' {@code BlockTBPlant}, CC BY-SA 4.0, Modbder): vanilla's crop with eight ages, a growth
  * delay of 16 in place of 25, light 9 above, a flat 4-pixel box and bonemeal of +1 to +3. Drops are the loot table.
  */
 public class TobaccoCropBlock extends CropBlock {

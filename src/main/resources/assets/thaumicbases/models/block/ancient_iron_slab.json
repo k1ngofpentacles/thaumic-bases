@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "thaumicbases:block/ancient_iron_block",
+    "top": "thaumicbases:block/ancient_iron_block",
+    "side": "thaumicbases:block/ancient_iron_block_side"
+  }
+}

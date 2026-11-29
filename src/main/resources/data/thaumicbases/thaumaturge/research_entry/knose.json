@@ -1,0 +1,50 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.knose.title",
+  "parents": [
+    "thaumicbases:aurelia",
+    "thaumicbases:crystal_blocks"
+  ],
+  "column": 2,
+  "row": -11,
+  "icons": [
+    "thaumicbases:knose_sprout"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.knose.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.knose.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/knose_sprout",
+        "thaumicbases:crucible/knowledge_fragment_wash"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

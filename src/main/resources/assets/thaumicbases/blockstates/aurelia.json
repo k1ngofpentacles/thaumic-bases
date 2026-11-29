@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "thaumicbases:block/aurelia_closed"
+    },
+    "open=true": {
+      "model": "thaumicbases:block/aurelia_open"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.master_entropy.title",
+  "parents": [
+    "thaumicbases:advanced_entropy"
+  ],
+  "column": -2,
+  "row": -3,
+  "icons": [
+    "minecraft:string"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.master_entropy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.master_entropy.stage_1",
+      "recipes": [
+        "thaumicbases:crucible/master_entropy_wool",
+        "thaumicbases:crucible/master_entropy_sandstone",
+        "thaumicbases:crucible/master_entropy_blaze_rod"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 1
+    }
+  ],
+  "complexity": 3
+}

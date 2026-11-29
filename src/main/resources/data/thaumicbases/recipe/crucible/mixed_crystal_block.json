@@ -1,0 +1,44 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    }
+  ],
+  "catalyst": {
+    "item": "thaumicbases:mixed_crystal_cluster"
+  },
+  "research": {
+    "entry": "thaumicbases:crystal_blocks",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumicbases:mixed_crystal_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "catalyst": [
+    {
+      "item": "thaumicbases:air_fragment"
+    },
+    {
+      "item": "thaumicbases:fire_fragment"
+    },
+    {
+      "item": "thaumicbases:water_fragment"
+    },
+    {
+      "item": "thaumicbases:earth_fragment"
+    },
+    {
+      "item": "thaumicbases:order_fragment"
+    },
+    {
+      "item": "thaumicbases:entropy_fragment"
+    },
+    {
+      "item": "thaumicbases:mixed_fragment"
+    },
+    {
+      "item": "thaumicbases:tainted_fragment"
+    }
+  ],
+  "research": {
+    "entry": "thaumicbases:knose",
+    "stage": 1
+  },
+  "result": {
+    "id": "thaumaturge:curio_knowledge",
+    "count": 1
+  }
+}
