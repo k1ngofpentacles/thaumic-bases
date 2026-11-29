@@ -1,0 +1,29 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    " * ",
+    "*#*",
+    "#_#"
+  ],
+  "key": {
+    "*": {
+      "item": "thaumaturge:nugget_thaumium"
+    },
+    "#": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "_": {
+      "item": "thaumicbases:iron_spikes"
+    }
+  },
+  "vis": 24,
+  "crystals": [],
+  "research": {
+    "entry": "thaumicbases:thaumic_spikes",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:thaumic_spikes"
+  }
+}

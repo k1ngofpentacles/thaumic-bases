@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.crying_obelisk.title",
+  "parents": [
+    "~thaumaturge:infusion"
+  ],
+  "column": 6,
+  "row": -18,
+  "icons": [
+    "thaumicbases:crying_obelisk"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.crying_obelisk.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 1
+    },
+    {
+      "text": "research.thaumicbases.crying_obelisk.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/crying_obelisk"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "catalyst": {
+    "item": "thaumicbases:bloody_fabric"
+  },
+  "research": {
+    "entry": "thaumicbases:iron_spikes",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:fabric"
+  }
+}

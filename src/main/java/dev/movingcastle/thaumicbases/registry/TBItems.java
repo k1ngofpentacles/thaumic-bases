@@ -2,6 +2,14 @@ package dev.movingcastle.thaumicbases.registry;
 
 import dev.movingcastle.thaumicbases.ThaumicBases;
 import dev.movingcastle.thaumicbases.bracelet.TBBracelets;
+import dev.movingcastle.thaumicbases.block.SpikeBlock;
+import dev.movingcastle.thaumicbases.block.TBAnvilBlock;
+import dev.movingcastle.thaumicbases.item.HerobrinesScytheItem;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWandRod;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import dev.movingcastle.thaumicbases.item.BloodyArmorItem;
+import dev.movingcastle.thaumicbases.item.VoidFlintAndSteelItem;
+import dev.movingcastle.thaumicbases.item.VoidShearsItem;
 import dev.movingcastle.thaumicbases.item.MortarItem;
 import dev.movingcastle.thaumicbases.item.SmokingPipeItem;
 import dev.movingcastle.thaumicbases.item.ThauminiteArmorItem;
@@ -144,6 +152,52 @@ public final class TBItems {
         }
     }
 
+    // ---- B7: fire, spikes, bloody robes, void tools, the Crying Obelisk
+    public static final DeferredItem<BlockItem> CAMPFIRE = ITEMS.registerSimpleBlockItem(TBBlocks.CAMPFIRE);
+    public static final DeferredItem<BlockItem> BRAZIER = ITEMS.registerSimpleBlockItem(TBBlocks.BRAZIER);
+    public static final Map<SpikeBlock.Kind, DeferredItem<BlockItem>> SPIKES = new EnumMap<>(SpikeBlock.Kind.class);
+    static {
+        for (SpikeBlock.Kind kind : SpikeBlock.Kind.values()) {
+            SPIKES.put(kind, ITEMS.registerSimpleBlockItem(TBBlocks.SPIKES.get(kind)));
+        }
+    }
+    public static final DeferredItem<Item> BLOODY_FABRIC = ITEMS.registerSimpleItem("bloody_fabric", new Item.Properties());
+    public static final DeferredItem<Item> BLOODY_ROBE = bloody("bloody_robe", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<Item> BLOODY_LEGGINGS = bloody("bloody_leggings", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<Item> BLOODY_BOOTS = bloody("bloody_boots", ArmorItem.Type.BOOTS);
+    /** Uses of the void shears and the void flint and steel (1.3's {@code TBItems.java:124-135}). */
+    public static final int VOID_TOOL_DURABILITY = 184;
+    public static final DeferredItem<Item> VOID_SHEARS = ITEMS.registerItem("void_shears",
+            p -> new VoidShearsItem(p.durability(VOID_TOOL_DURABILITY).rarity(Rarity.UNCOMMON)
+                    .component(DataComponents.TOOL, ShearsItem.createToolProperties())));
+    public static final DeferredItem<Item> VOID_FLINT_AND_STEEL = ITEMS.registerItem("void_flint_and_steel",
+            p -> new VoidFlintAndSteelItem(p.durability(VOID_TOOL_DURABILITY).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<BlockItem> CRYING_OBELISK = ITEMS.registerSimpleBlockItem(TBBlocks.CRYING_OBELISK);
+
+    // ---- B7 part B: anvils (three blocks each), wand rods and staff cores, the scythe
+    public static final Map<TBAnvilBlock.Kind, List<DeferredItem<BlockItem>>> ANVILS = new EnumMap<>(TBAnvilBlock.Kind.class);
+    static {
+        for (TBAnvilBlock.Kind kind : TBAnvilBlock.Kind.values()) {
+            List<DeferredItem<BlockItem>> states = new ArrayList<>();
+            for (DeferredBlock<TBAnvilBlock> block : TBBlocks.ANVILS.get(kind)) {
+                states.add(ITEMS.registerSimpleBlockItem(block));
+            }
+            ANVILS.put(kind, states);
+        }
+    }
+    public static final DeferredItem<ItemWandRod> THAUMIUM_WAND_ROD = ITEMS.registerItem("thaumium_wand_rod", p -> new ItemWandRod(p, TBRods.THAUMIUM));
+    public static final DeferredItem<ItemWandRod> VOID_WAND_ROD = ITEMS.registerItem("void_wand_rod", p -> new ItemWandRod(p, TBRods.VOID));
+    public static final DeferredItem<ItemWandRod> THAUMIUM_STAFF_ROD = ITEMS.registerItem("thaumium_staff_rod", p -> new ItemWandRod(p, TBRods.THAUMIUM_STAFF));
+    public static final DeferredItem<ItemWandRod> VOID_STAFF_ROD = ITEMS.registerItem("void_staff_rod", p -> new ItemWandRod(p, TBRods.VOID_STAFF));
+    /** 1561 uses (diamond's) come from the tier. */
+    public static final DeferredItem<Item> HEROBRINES_SCYTHE = ITEMS.registerItem("herobrines_scythe",
+            p -> new HerobrinesScytheItem(p.rarity(Rarity.UNCOMMON)));
+
+    private static DeferredItem<Item> bloody(String id, ArmorItem.Type type) {
+        return ITEMS.registerItem(id, p -> new BloodyArmorItem(TBMaterials.BLOODY, type,
+                p.durability(type.getDurability(TBMaterials.BLOODY_DURABILITY_FACTOR))));
+    }
+
     /** The ukuleles' host charge profile (decision D4 A: one pool of 300 vis), set as a default component once the host's registered. */
     public static void defaultComponents(ModifyDefaultComponentsEvent event) {
         ChargeProfile profile = new ChargeProfile(UkuleleVariant.CAPACITY, ChargeDisplay.ALWAYS);
@@ -174,6 +228,11 @@ public final class TBItems {
         out.addAll(FRAGMENTS.values());
         out.addAll(List.of(BRIAR_SEEDBAG, AURELIA_PETAL, ROSEHIP_SYRUP, PYROFLUID_BUCKET));
         TREE_ITEMS.values().forEach(out::addAll);
+        out.addAll(List.of(CAMPFIRE, BRAZIER));
+        out.addAll(SPIKES.values());
+        out.addAll(List.of(BLOODY_FABRIC, BLOODY_ROBE, BLOODY_LEGGINGS, BLOODY_BOOTS, VOID_SHEARS, VOID_FLINT_AND_STEEL, CRYING_OBELISK));
+        ANVILS.values().forEach(out::addAll);
+        out.addAll(List.of(THAUMIUM_WAND_ROD, VOID_WAND_ROD, THAUMIUM_STAFF_ROD, VOID_STAFF_ROD, HEROBRINES_SCYTHE));
         return out;
     }
 

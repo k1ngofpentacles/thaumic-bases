@@ -298,6 +298,83 @@ for tree, (sap, lg, lv, pl, res, page) in TREE_KEYS.items():
     L[f'item.dynamictrees.tb_{tree}_branch'] = f'{name} Tree'
     L[f'item.dynamictrees.tb_{tree}_seed'] = f'{name} Seed'
 
+# ---------------------------------------------------------------- B7 part A: fire, spikes, bloody robes, void tools, the Crying Obelisk
+L[f'block.{NS}.campfire'] = o('tile.tb.campfire.name')
+L[f'block.{NS}.brazier'] = o('tile.tb.brazier.name')
+for k in ('iron', 'thaumic', 'void'):
+    L[f'block.{NS}.{k}_spikes'] = o(f'tile.spike{k}.name')
+L[f'block.{NS}.crying_obelisk'] = 'Crying Obelisk'   # D11 (user): the original's "Crying Obsidian" clashes with vanilla's block
+L[f'item.{NS}.bloody_fabric'] = o('item.resourcebloodycloth.name')
+L[f'item.{NS}.bloody_robe'] = o('item.bloodyChest.name')
+L[f'item.{NS}.bloody_leggings'] = o('item.bloodyLegs.name')
+L[f'item.{NS}.bloody_boots'] = o('item.bloodyBoots.name')
+L[f'item.{NS}.void_shears'] = o('item.tb.voidShears.name')
+L[f'item.{NS}.void_flint_and_steel'] = o('item.tb.voidFAS.name')
+L[f'message.{NS}.spawn_set'] = o('tb.txt.spawnSet')
+L[f'subtitles.{NS}.fire.loop'] = 'Fire crackles'
+B7 = [   # (entry, original research key, page key, the port's recipe line)
+    ('campfire', 'TB.Campfire', 'campfire',
+     'In the arcane workbench: sticks across the top, cobblestone either side of a piece of coal or charcoal, gravel across the bottom.'),
+    ('brazier', 'TB.Brazier', 'brazier',
+     'In the arcane workbench: coal between two arcane stone slabs, an arcane stone block under it, three arcane stone slabs along the bottom.'),
+    ('iron_spikes', 'TB.Spike.Iron', 'spikeIron',
+     'In the arcane workbench: iron nuggets and iron ingots around a heavy weighted pressure plate. A crucible holding 1 ordo turns Bloody Enchanted '
+     'Fabric back into Enchanted Fabric.'),
+    ('thaumic_spikes', 'TB.Spike.Thaumic', 'spikeThaumic', 'In the arcane workbench: thaumium nuggets and thaumium ingots around an iron spike.'),
+    ('void_spikes', 'TB.Spike.Void', 'spikeVoid', 'In the arcane workbench: void metal nuggets and void metal ingots around a thaumic spike.'),
+    ('bloody_robes', 'TB.BloodyRobes', 'bloodyRobes',
+     'In the arcane workbench, from Bloody Enchanted Fabric: the robe, the leggings and the boots, each in the usual shape.'),
+]
+for name, key, page, recipe in B7:
+    title(name, key)
+    L[f'research.{NS}.{name}.stage_0'] = join(sub(key), o(f'tb.rec.{page}.page.0'))
+    L[f'research.{NS}.{name}.stage_1'] = recipe
+# the obelisk: D11 renames it in the research title too; the original's subtitle "Never implemented" is left out (the page is the original's)
+L[f'research.{NS}.crying_obelisk.title'] = 'Crying Obelisk'
+L[f'research.{NS}.crying_obelisk.stage_0'] = o('tb.rec.cryingObs.page.0')
+L[f'research.{NS}.crying_obelisk.stage_1'] = 'An infusion: obsidian in the centre; around it a diamond, a bed and two ancient lapis blocks.'
+# F5: the void tools' own entry; the port's own text (the original's pages were glued onto the Void Metal entry and are not in its lang file)
+L[f'research.{NS}.void_tools.title'] = 'Void Tools'
+L[f'research.{NS}.void_tools.stage_0'] = ('Void metal does not wear as other metal does. Shears and a flint and steel made of it mend themselves while I '
+                                          'carry them, a little each second, though each carries a point of warp.')
+L[f'research.{NS}.void_tools.stage_1'] = ('At the crafting table: two void ingots set diagonally make the shears; a void ingot and a piece of flint, also '
+                                          'set diagonally, make the flint and steel.')
+
+# ---------------------------------------------------------------- B7 part B: the anvils, the thaumium and void wand rods and staffs, the scythe
+for k, orig in (('thaumium', 'thaumicAnvil'), ('void', 'voidAnvil')):
+    L[f'block.{NS}.{k}_anvil'] = o(f'tile.{orig}.intact.name')
+    L[f'block.{NS}.chipped_{k}_anvil'] = o(f'tile.{orig}.slightlyDamaged.name')
+    L[f'block.{NS}.damaged_{k}_anvil'] = o(f'tile.{orig}.veryDamaged.name')
+L[f'item.{NS}.thaumium_wand_rod'] = o('item.resourcethaumium_wand_core.name')
+L[f'item.{NS}.void_wand_rod'] = o('item.resourcevoid_wand_core.name')
+# F6 (user): the staffs are the port's own; named as the host names its staff cores ("Greatwood Staff Core")
+L[f'item.{NS}.thaumium_staff_rod'] = 'Thaumium Staff Core'
+L[f'item.{NS}.void_staff_rod'] = 'Void Staff Core'
+L['wand.thaumaturge.rod.thaumium'] = o('item.Wand.tbthaumium.rod')   # the host names a wand by the rod id's path (a staff drops its "_staff")
+L['wand.thaumaturge.rod.void'] = o('item.Wand.tbvoid.rod')
+L[f'item.{NS}.herobrines_scythe'] = o('item.herobrinesScythe.name')
+# the original's tooltip line is in its code, not its lang file (ItemHerobrinesScythe.func_77624_a); the typographic apostrophe is the original's
+L[f'tooltip.{NS}.herobrines_scythe'] = 'Well, they’re nothing...'
+title('rod_thaumium', 'ROD_tbthaumium')
+L[f'research.{NS}.rod_thaumium.stage_0'] = join(sub('ROD_tbthaumium'), o('tb.rec.thaumRod.page.0'))
+L[f'research.{NS}.rod_thaumium.stage_1'] = ('In the arcane workbench: thaumium ingots and quicksilver, woven across the grid, make the rod, which holds 80 vis of each primal. '
+                                            'A staff core, which holds 200 of each, is a primal charm and two of these rods set diagonally; staffs need the '
+                                            'study of staves as well.')
+title('rod_void', 'ROD_tbvoid')
+L[f'research.{NS}.rod_void.stage_0'] = join(sub('ROD_tbvoid'), o('tb.rec.voidRod.page.0'))
+L[f'research.{NS}.rod_void.stage_1'] = ('An infusion: a thaumium rod in the centre; around it four void metal ingots, two Salis Mundus blocks and two '
+                                        'tainted crystal blocks. The rod holds 160 vis of each primal. A staff core, which holds 400 of each, is a primal charm '
+                                        'and two of these rods set diagonally; staffs need the study of staves as well.')
+title('thaumium_anvil', 'TB.ThaumicAnvil')
+L[f'research.{NS}.thaumium_anvil.stage_0'] = join(sub('TB.ThaumicAnvil'), o('tb.rec.thaumicAnvil.page.0'))
+L[f'research.{NS}.thaumium_anvil.stage_1'] = 'In the arcane workbench: thaumium blocks across the top, a thaumium ingot beneath their centre and three along the bottom.'
+title('void_anvil', 'TB.VoidAnvil')
+L[f'research.{NS}.void_anvil.stage_0'] = join(sub('TB.VoidAnvil'), o('tb.rec.voidAnvil.page.0'), o('tb.rec.voidAnvil.page.1'))
+L[f'research.{NS}.void_anvil.stage_1'] = 'An infusion: a thaumium anvil, whole or worn, in the centre, and five void metal blocks around it.'
+title('herobrines_scythe', 'TB.HerobrinesScythe')
+L[f'research.{NS}.herobrines_scythe.stage_0'] = join(sub('TB.HerobrinesScythe'), o('tb.rec.hScythe.page.0'), o('tb.rec.hScythe.page.1'))
+L[f'research.{NS}.herobrines_scythe.stage_1'] = ('An infusion: a void hoe in the centre; around it a nether star, two buckets of liquid death and a primal staff core.')
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

@@ -5,6 +5,11 @@ import dev.movingcastle.thaumicbases.ThaumicBases;
 import dev.movingcastle.thaumicbases.block.AureliaBlock;
 import dev.movingcastle.thaumicbases.block.AureliaPetalBlock;
 import dev.movingcastle.thaumicbases.block.BriarBlock;
+import dev.movingcastle.thaumicbases.block.CryingObeliskBlock;
+import dev.movingcastle.thaumicbases.block.SpikeBlock;
+import dev.movingcastle.thaumicbases.block.TBAnvilBlock;
+import dev.movingcastle.thaumicbases.block.TBBrazierBlock;
+import dev.movingcastle.thaumicbases.block.TBCampfireBlock;
 import dev.movingcastle.thaumicbases.block.FlaxiumBlock;
 import dev.movingcastle.thaumicbases.block.GlassyBlock;
 import dev.movingcastle.thaumicbases.block.PyrofluidBlock;
@@ -219,6 +224,50 @@ public final class TBBlocks {
             // Wood slab: hardness 2, resistance 1.0 (0.6 here). The original sets no fire info on the slabs, so they stay inert.
             SLABS.put(t, BLOCKS.register(t.slab(), () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(treeColor(t))
                     .instrument(NoteBlockInstrument.BASS).strength(2.0F, 0.6F).sound(SoundType.WOOD))));
+        }
+    }
+
+    // ---- B7: fire, spikes, the Crying Obelisk (1.3's TBBlocks.java:121-127, 198-199). Resistances converted to 1.21's scale (x 0.6), as B5a.
+    /** Light 15 at every stage (the original lit it even unlit); hardness 1, resistance 1 (0.6). */
+    public static final DeferredBlock<TBCampfireBlock> CAMPFIRE = BLOCKS.register("campfire",
+            () -> new TBCampfireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F, 0.6F).sound(SoundType.WOOD)
+                    .lightLevel(s -> 15).noOcclusion()));
+    public static final DeferredBlock<TBBrazierBlock> BRAZIER = BLOCKS.register("brazier",
+            () -> new TBBrazierBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.0F, 0.6F).sound(SoundType.STONE)
+                    .lightLevel(s -> 15).noOcclusion()));
+    /** The three spike blocks by kind: hardness 3, resistance 3 (1.8), metal sound; no tool needed (the original set none). */
+    public static final Map<SpikeBlock.Kind, DeferredBlock<SpikeBlock>> SPIKES = new EnumMap<>(SpikeBlock.Kind.class);
+    static {
+        for (SpikeBlock.Kind kind : SpikeBlock.Kind.values()) {
+            SPIKES.put(kind, BLOCKS.register(kind.blockId(), () -> new SpikeBlock(kind, BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(3.0F, 1.8F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY))));
+        }
+    }
+    /** Hardness 10, resistance 10 (6.0), pickaxe of diamond level (the original's harvest level 3). */
+    public static final DeferredBlock<CryingObeliskBlock> CRYING_OBELISK = BLOCKS.register("crying_obelisk",
+            () -> new CryingObeliskBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(10.0F, 6.0F).sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops()));
+
+    // ---- B7 part B: the anvils (1.3's TBBlocks.java:184-189). Three blocks each (intact, chipped, damaged), vanilla's way; not in minecraft:anvil.
+    /** Thaumium: hardness 6, resistance 16 (9.6). Void: hardness 12, resistance 3,600,000 (Float.MAX_VALUE in the original), diamond pickaxe, random ticks. */
+    public static final Map<TBAnvilBlock.Kind, List<DeferredBlock<TBAnvilBlock>>> ANVILS = new EnumMap<>(TBAnvilBlock.Kind.class);
+    static {
+        for (TBAnvilBlock.Kind kind : TBAnvilBlock.Kind.values()) {
+            List<DeferredBlock<TBAnvilBlock>> states = new java.util.ArrayList<>();
+            for (int damage = 0; damage < 3; damage++) {
+                final int d = damage;
+                states.add(BLOCKS.register(kind.blockId(damage), () -> {
+                    BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(kind == TBAnvilBlock.Kind.VOID ? MapColor.COLOR_PURPLE : MapColor.METAL)
+                            .sound(SoundType.ANVIL).pushReaction(PushReaction.BLOCK);
+                    if (kind == TBAnvilBlock.Kind.VOID) {
+                        p = p.strength(12.0F, 3600000.0F).requiresCorrectToolForDrops().randomTicks();
+                    } else {
+                        p = p.strength(6.0F, 9.6F);
+                    }
+                    return new TBAnvilBlock(kind, d, p);
+                }));
+            }
+            ANVILS.put(kind, states);
         }
     }
 

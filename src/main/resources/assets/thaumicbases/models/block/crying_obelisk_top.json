@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "thaumicbases:block/crying_obelisk_caps",
+    "top": "thaumicbases:block/crying_obelisk_caps",
+    "side": "thaumicbases:block/crying_obelisk_top"
+  }
+}

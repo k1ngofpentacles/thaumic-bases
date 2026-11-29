@@ -1,0 +1,50 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "tag": "thaumicbases:thaumium_anvils"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:metal_void"
+    },
+    {
+      "item": "thaumaturge:metal_void"
+    },
+    {
+      "item": "thaumaturge:metal_void"
+    },
+    {
+      "item": "thaumaturge:metal_void"
+    },
+    {
+      "item": "thaumaturge:metal_void"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 48
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:void_anvil",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:void_anvil"
+  }
+}

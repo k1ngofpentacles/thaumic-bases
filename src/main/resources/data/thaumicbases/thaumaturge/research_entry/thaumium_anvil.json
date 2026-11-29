@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.thaumium_anvil.title",
+  "parents": [
+    "~thaumaturge:metallurgy"
+  ],
+  "column": 9,
+  "row": 4,
+  "icons": [
+    "thaumicbases:thaumium_anvil"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.thaumium_anvil.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.thaumium_anvil.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/thaumium_anvil"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

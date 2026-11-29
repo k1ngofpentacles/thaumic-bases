@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "thaumicbases:thauminite_chestplate"
+    "thaumicbases:thauminite_chestplate",
+    "thaumicbases:bloody_robe"
   ]
 }

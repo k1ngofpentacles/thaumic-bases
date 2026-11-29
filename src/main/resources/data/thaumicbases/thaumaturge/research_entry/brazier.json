@@ -1,0 +1,53 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.brazier.title",
+  "parents": [
+    "thaumicbases:campfire"
+  ],
+  "column": 3,
+  "row": 8,
+  "icons": [
+    "thaumicbases:brazier"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.brazier.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.brazier.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/brazier"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

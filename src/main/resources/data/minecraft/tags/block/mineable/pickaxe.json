@@ -35,6 +35,17 @@
     "thaumicbases:ancient_diamond_slab",
     "thaumicbases:ancient_gold_slab",
     "thaumicbases:ancient_iron_slab",
-    "thaumicbases:ancient_lapis_slab"
+    "thaumicbases:ancient_lapis_slab",
+    "thaumicbases:brazier",
+    "thaumicbases:crying_obelisk",
+    "thaumicbases:iron_spikes",
+    "thaumicbases:thaumic_spikes",
+    "thaumicbases:void_spikes",
+    "thaumicbases:thaumium_anvil",
+    "thaumicbases:chipped_thaumium_anvil",
+    "thaumicbases:damaged_thaumium_anvil",
+    "thaumicbases:void_anvil",
+    "thaumicbases:chipped_void_anvil",
+    "thaumicbases:damaged_void_anvil"
   ]
 }

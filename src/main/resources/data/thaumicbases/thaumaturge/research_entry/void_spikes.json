@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.void_spikes.title",
+  "parents": [
+    "~thaumaturge:base_eldritch",
+    "thaumicbases:thaumic_spikes"
+  ],
+  "column": 11,
+  "row": -6,
+  "icons": [
+    "thaumicbases:void_spikes"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.void_spikes.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.void_spikes.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/void_spikes"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

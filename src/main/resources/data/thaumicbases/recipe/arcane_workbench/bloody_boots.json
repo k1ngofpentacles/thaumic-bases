@@ -1,0 +1,22 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumicbases:bloody_fabric"
+    }
+  },
+  "vis": 3,
+  "crystals": [],
+  "research": {
+    "entry": "thaumicbases:bloody_robes",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:bloody_boots"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "thaumicbases:block/crying_obelisk"
+    },
+    "part=bottom": {
+      "model": "thaumicbases:block/crying_obelisk_bottom"
+    },
+    "part=top": {
+      "model": "thaumicbases:block/crying_obelisk_top"
+    }
+  }
+}

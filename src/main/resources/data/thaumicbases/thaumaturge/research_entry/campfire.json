@@ -1,0 +1,48 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.campfire.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": 3,
+  "row": 6,
+  "icons": [
+    "thaumicbases:campfire"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.campfire.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.campfire.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/campfire"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

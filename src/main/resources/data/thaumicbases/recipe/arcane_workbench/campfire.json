@@ -1,0 +1,32 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "SSS",
+    "COC",
+    "GGG"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "O": {
+      "tag": "minecraft:coals"
+    },
+    "G": {
+      "item": "minecraft:gravel"
+    }
+  },
+  "vis": 8,
+  "crystals": [],
+  "research": {
+    "entry": "thaumicbases:campfire",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:campfire"
+  }
+}

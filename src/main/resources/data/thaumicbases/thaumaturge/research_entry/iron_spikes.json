@@ -1,0 +1,46 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.iron_spikes.title",
+  "parents": [
+    "~thaumaturge:unlock_infusion"
+  ],
+  "column": 7,
+  "row": -6,
+  "icons": [
+    "thaumicbases:iron_spikes"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.iron_spikes.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.iron_spikes.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/iron_spikes",
+        "thaumicbases:crucible/bloody_fabric"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,51 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.bloody_robes.title",
+  "parents": [
+    "thaumicbases:iron_spikes"
+  ],
+  "column": 8,
+  "row": -8,
+  "icons": [
+    "thaumicbases:bloody_robe"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.bloody_robes.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 2
+    },
+    {
+      "text": "research.thaumicbases.bloody_robes.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/bloody_robe",
+        "thaumicbases:arcane_workbench/bloody_leggings",
+        "thaumicbases:arcane_workbench/bloody_boots"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

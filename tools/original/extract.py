@@ -28,7 +28,16 @@ KEEP = re.compile(r'^(tc\.research_category\.THAUMICBASES|tile\.tobacco\.name|it
                   # B6: the four trees
                   r'tile\.(goldenOak(Sapling|Leaves)|peacefullTree(Sapling|Log|Leaves)|netherTree(Sapling|Log|Leaves)|enderTree(Sapling|Log|Leaves)|'
                   r'enderPlanks)\.name|tc\.research_(name|text)\.TB\.(GoldenOak|EnderSapling|NetherSapling|PeacefulSapling)=|'
-                  r'tb\.rec\.(goldenOak|enderTree|netherTree|peacefulTree)\.)')
+                  r'tb\.rec\.(goldenOak|enderTree|netherTree|peacefulTree)\.|'
+                  # B7: campfire, brazier, spikes, bloody robes, void tools, the Crying Obelisk
+                  r'tile\.(spike(iron|thaumic|void)|cryingObsidian|tb\.campfire|tb\.brazier)\.name|'
+                  r'item\.(resourcebloodycloth|bloodyChest|bloodyLegs|bloodyBoots|tb\.voidShears|tb\.voidFAS)\.name|tb\.txt\.spawnSet=|'
+                  r'tc\.research_(name|text)\.TB\.(Spike\.Iron|Spike\.Thaumic|Spike\.Void|BloodyRobes|CryingObs|Campfire|Brazier)=|'
+                  r'tb\.rec\.(spikeIron|spikeThaumic|spikeVoid|bloodyRobes|cryingObs|campfire|brazier)\.|'
+                  # B7 part B: the anvils, the thaumium and void wand rods, Herobrine's Scythe
+                  r'tile\.(thaumicAnvil|voidAnvil)\.|item\.Wand\.tb(thaumium|void)\.rod=|item\.(resourcethaumium_wand_core|resourcevoid_wand_core|herobrinesScythe)\.name|'
+                  r'tc\.research_(name|text)\.(TB\.(ThaumicAnvil|VoidAnvil|HerobrinesScythe)|ROD_(tbthaumium|tbvoid))=|'
+                  r'tb\.rec\.(thaumicAnvil|voidAnvil|hScythe|thaumRod|voidRod)\.)')
 KEEP18 = re.compile(r'^(item\.tb\.spawnerCompass\.name|tc\.research_(name|text)\.TB\.SpawnerCompass|tb\.rec\.sc\.page\.0|'
                     # B4: ukuleles, crystal clusters, brass bracelet
                     r'item\.tb\.ukulele\.\d\.name|tb\.ukulele\.type\.|item\.tb\.shardCluster\.|item\.tb\.bracelet\.brass|'

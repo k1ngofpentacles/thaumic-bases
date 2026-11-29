@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.thaumic_spikes.title",
+  "parents": [
+    "~thaumaturge:metallurgy",
+    "thaumicbases:iron_spikes"
+  ],
+  "column": 9,
+  "row": -6,
+  "icons": [
+    "thaumicbases:thaumic_spikes"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.thaumic_spikes.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.thaumic_spikes.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/thaumic_spikes"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    " * ",
+    "*#*",
+    "#_#"
+  ],
+  "key": {
+    "*": {
+      "tag": "c:nuggets/iron"
+    },
+    "#": {
+      "tag": "c:ingots/iron"
+    },
+    "_": {
+      "item": "minecraft:heavy_weighted_pressure_plate"
+    }
+  },
+  "vis": 2,
+  "crystals": [],
+  "research": {
+    "entry": "thaumicbases:iron_spikes",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:iron_spikes"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thaumicbases:crying_obelisk",
+    "thaumicbases:void_anvil",
+    "thaumicbases:chipped_void_anvil",
+    "thaumicbases:damaged_void_anvil"
+  ]
+}

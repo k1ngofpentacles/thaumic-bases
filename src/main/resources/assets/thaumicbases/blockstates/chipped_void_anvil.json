@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "thaumicbases:block/chipped_void_anvil"
+    },
+    "facing=west": {
+      "model": "thaumicbases:block/chipped_void_anvil",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "thaumicbases:block/chipped_void_anvil",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "thaumicbases:block/chipped_void_anvil",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "# ",
+    " C"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumaturge:ingot_void"
+    },
+    "C": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "id": "thaumicbases:void_flint_and_steel",
+    "count": 1
+  }
+}

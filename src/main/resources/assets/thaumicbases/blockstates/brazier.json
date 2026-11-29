@@ -1,0 +1,17 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "thaumicbases:block/brazier"
+      }
+    },
+    {
+      "when": {
+        "lit": "true"
+      },
+      "apply": {
+        "model": "thaumicbases:block/brazier_fire"
+      }
+    }
+  ]
+}

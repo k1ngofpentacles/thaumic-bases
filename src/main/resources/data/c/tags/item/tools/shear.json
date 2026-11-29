@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "thaumicbases:thauminite_shears"
+    "thaumicbases:thauminite_shears",
+    "thaumicbases:void_shears"
   ]
 }

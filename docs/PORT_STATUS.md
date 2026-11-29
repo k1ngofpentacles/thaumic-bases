@@ -1,4 +1,50 @@
+## 0.7.1 (2026-11-29, deployed): B7 plus the scythe's look
+- Herobrine's Scythe: carry and reaping stroke (chief's Fable agent; approved by the user), own 18-tick stroke timer, attack speed 0.8/s (user). The blade travels tip first, edge toward the wielder. Design `../../docs/design/tb-b7-design.md` section 7.
+- Needs in-game testing: every B7 QA check (`tools/qa-quests/specs/thaumic_bases.json`, ids `tb_*` from `tb_campfire` to `tb_herobrines_scythe`); for the scythe also left hand, sneaking, multiplayer, mobs holding it.
+
 # Thaumic Bases port status
+
+## B7 part A (fire, spikes, bloody robes, void tools, the Crying Obelisk): built 2026-11-28, version not bumped (the lane bumps to 0.7.0); part B is the next section
+
+- Built: campfire and brazier (block entities whose ticker exists only while burning or lit; scare scan every 10 ticks; avoid goal priority 1, F1 speeds 4.0 within
+  7 blocks and 2.0 beyond; brazier Ignis drain through the host `EssentiaSources(pos, 6)`, F2 retry every 200 ticks by a scheduled block tick; `thaumicbases:fire.loop`);
+  iron, thaumic and void spikes (cactus damage, fake player `[TB]Spikes`, F3 void boots, blood, the fabric wash) and Bloody Enchanted Fabric (crucible back to the host
+  fabric); bloody robe, leggings and boots (F4); void shears and void flint and steel (F5, own entry `void_tools` at (14, 3)); the Crying Obelisk (parts, spawn point,
+  respawn through `IBlockExtension.getRespawnPosition`, which `ServerPlayer.findRespawnAndUseSpawnBlock` calls after its bed and anchor branches); nine research entries.
+  Generator `tools/gen_b7.py`; tests `BasesB7Tests`.
+- `PROVISIONAL(recipes)` substitutions (for the user to accept): TC4 arcane stone slab and arcane stone block are the host's `slab_arcane_stone` and `stone_arcane`
+  (brazier); TC4 enchanted fabric is the host `fabric` (wash and spike research parent `unlock_infusion`); TC4 `ingotVoid`/`nuggetVoid`/`ingotThaumium`/`nuggetThaumium`
+  are `thaumaturge:ingot_void` etc.; the old lapis block is our `ancient_lapis_block`; cobblestone and sticks are the common tags `c:cobblestones` and `c:rods/wooden`,
+  coal "any meta" is `minecraft:coals`; the bed is `minecraft:beds`. The spikes' and robes' vis costs are all under 10 per aspect and take no crystals (as B4 and B5a);
+  vis = the sum of the TC4 costs.
+- Lane calls and gaps for review: resistances converted to 1.21's scale (x 0.6, as B5a): campfire and brazier 0.6, spikes 1.8, obelisk 6.0 (the design wrote the 1.7.10 numbers);
+  the campfire and brazier keep the original's full-cube collision; the campfire's pebbles are eight fixed ones (the original scattered 6 to 10 by position); the obelisk's
+  respawn search skips its own column and returns nothing (world spawn) when no spot is free, where the original's contradictory condition fell through to the bed
+  routine; the robes use the host's Apprentice's Robes (the ordinary model and layers recoloured, F4), not the void robes' tailed model; the research text of the
+  obelisk omits the original's subtitle "Never implemented"; `void_tools` notes are TC4 VOIDMETAL's aspects.
+
+## B7 part B (anvils, rods and staffs, the scythe): built 2026-11-28, version not bumped (the lane bumps to 0.7.0)
+
+- Built: Thaumium Anvil and Void Anvil (six `AnvilBlock`s, three damage states each, none in `minecraft:anvil`, in `thaumaturge:infusion_stabilisers` and `AltarStabiliser`
+  counting as the intact block; void: random-tick repair (D3), void sparkle); `menu/TBAnvilMenu` (an `AnvilMenu` subclass: it overrides `getType()` to its own `MenuType` per kind,
+  and `createResult`/`onTake` with the 60 cap and no penalty growth (thaumium, break chance 0.04) or a flat 7 (void, 0.192), D6 D7 D3) with `client/TBAnvilScreen` (vanilla's
+  `AnvilScreen` with its cost line redrawn: vanilla hard-codes the 40 cutoff in `AnvilMenu.createResult` and in `AnvilScreen.renderLabels`, and fixes `MenuType.ANVIL` in the
+  `AnvilMenu` constructor); the thaumium and void wand rods and the two staffs (F6) as `WandRod`s in `registry/TBRods` with four items; Herobrine's Scythe
+  (`item/HerobrinesScytheItem`, F7); research `rod_thaumium` (9,2), `rod_void` (12,2), `thaumium_anvil` (9,4), `void_anvil` (12,4), `herobrines_scythe` (15,1). Tests in `BasesB7Tests`.
+- `PROVISIONAL(recipes)`: the void anvil's five Void Blocks are the host's `metal_void`; its catalyst is the item tag `thaumicbases:thaumium_anvils` (any damage state); the
+  thaumium rod's quicksilver is the host `quicksilver` (TC4 itemResource:14); salis mundus and tainted crystal blocks are B5's; telum (scythe and void anvil) is `aversio`
+  as everywhere in B7; the scythe's primal staff rod is the host's `staff_rod_primal`.
+- Lane calls and gaps for review: the thaumium rod's arcane cost is every primal 50 (crystals 5 each) and the thaumium anvil's every primal 25 (3 each), the original's amounts
+  through `arcane_costs`; the staff icons are the host's `staff_rod_obsidian` redrawn in the ramp of our rod icons (altered Thaumaturge); a stack of enchantable items cannot be
+  enchanted at once (vanilla prices it at its cutoff 40; here at the kind's cap, and the void anvil refuses it, because it has no cutoff); the scythe's chain counts the first mob
+  as struck (the original did not, so a pulse could return to it); the scythe's arc bolt colour `BOLT_COLOUR` and the void anvil sparkle colour `VOID_SPARKLE` are mine.
+
+- **Audit notes (B7 look pass, 2026-11-29):**
+  - Bloody robes and Bloody Enchanted Fabric red (#B21C1E on the host robe layers and fabric icon): approved by the user 2026-11-29 ("Approve the red").
+  - `bloody_fabric.png` descends from the host `thaumaturge:item/fabric.png` (permitted host asset). Its DERIVED match to Thaumaturge Tinker's `spellcloth.png` (corr 0.91) is the host file's own: the chief probed the unaltered host icon and it matches the same.
+  - The resistances x0.6 are the exact 1.7.10 conversion (`setResistance(r)` stores r*3, explosions divide by 5), not a deviation.
+  - Deviation (lane call): Crying Obelisk respawn spot. The original's `getBedSpawnPosition` check contradicts itself; implemented its stated intent (clear spot x/z +-2, y 0..-2, solid ground, two clear blocks above).
+  - Scythe held look: `display` block in `herobrines_scythe.json` (`SCYTHE_DISPLAY` in `tools/gen_b7.py`): the original's oversize factors (1.3 first person x3, 1.8.9 first person x3 and third person x2) applied on top of vanilla handheld's 0.68 and 0.85, giving 1.7 and 1.7 (first, third) with the thickness scale kept at the vanilla value; translations tuned by harness shots (`tb_b7_scythe_*`). GUI keeps the default (the 32x32 sprite fits the slot).
 
 ## B6 (the four trees and their wood): built 2026-11-28, pack-tested (batch `bases_`, 15 new tests in `BasesB6Tests`), version not bumped (the lane bumps to 0.6.0)
 

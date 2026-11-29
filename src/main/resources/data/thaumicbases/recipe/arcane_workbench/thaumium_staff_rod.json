@@ -1,0 +1,25 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "  S",
+    " G ",
+    "G  "
+  ],
+  "key": {
+    "S": {
+      "item": "thaumaturge:primal_charm"
+    },
+    "G": {
+      "item": "thaumicbases:thaumium_wand_rod"
+    }
+  },
+  "vis": 15,
+  "crystals": [],
+  "research": {
+    "entry": "thaumaturge:staves"
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:thaumium_staff_rod"
+  }
+}

@@ -38,6 +38,18 @@ public final class TBMaterials {
             17, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(INGOTS),
             List.of(new ArmorMaterial.Layer(ThaumicBases.id("thauminite"))), 1.0F, 0.0F));
 
+    /**
+     * B7: the bloody robes' material ({@code TBItems.java:50}, "TBBLOODY": durability factor 21, defence 2/6/5/2, enchantability 21), repaired with
+     * bloody fabric. F4: worn look is the host robe's texture recoloured red (first layer, ours) under the host's own trim layer (second, by reference).
+     */
+    public static final int BLOODY_DURABILITY_FACTOR = 21;
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> BLOODY = ARMOR_MATERIALS.register("bloody", () -> new ArmorMaterial(
+            Map.of(ArmorItem.Type.BOOTS, 2, ArmorItem.Type.LEGGINGS, 5, ArmorItem.Type.CHESTPLATE, 6, ArmorItem.Type.HELMET, 2),
+            21, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(TBItems.BLOODY_FABRIC.get()),
+            List.of(new ArmorMaterial.Layer(ThaumicBases.id("bloody"), "", false),
+                    new ArmorMaterial.Layer(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("thaumaturge", "robes"), "_over", false)),
+            0.0F, 0.0F));
+
     /** Vis discount per piece (percent): helmet 5, chestplate 2, leggings 3, boots 1 ({@code ItemThauminiteArmor}). */
     public static int visDiscount(ArmorItem.Type type) {
         return switch (type) {

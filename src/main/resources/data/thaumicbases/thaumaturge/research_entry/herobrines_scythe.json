@@ -1,0 +1,58 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.herobrines_scythe.title",
+  "parents": [
+    "~thaumaturge:base_eldritch"
+  ],
+  "column": 15,
+  "row": 1,
+  "icons": [
+    "thaumicbases:herobrines_scythe"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.herobrines_scythe.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 4
+    },
+    {
+      "text": "research.thaumicbases.herobrines_scythe.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/herobrines_scythe"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden",
+    "spiky"
+  ]
+}

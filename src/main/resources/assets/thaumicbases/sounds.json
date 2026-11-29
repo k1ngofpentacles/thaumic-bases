@@ -79,5 +79,13 @@
         "stream": true
       }
     ]
+  },
+  "fire.loop": {
+    "subtitle": "subtitles.thaumicbases.fire.loop",
+    "sounds": [
+      {
+        "name": "thaumicbases:fire_loop"
+      }
+    ]
   }
 }

@@ -1,0 +1,29 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "SCS",
+    " V ",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "thaumaturge:slab_arcane_stone"
+    },
+    "C": {
+      "tag": "minecraft:coals"
+    },
+    "V": {
+      "item": "thaumaturge:stone_arcane"
+    }
+  },
+  "vis": 8,
+  "crystals": [],
+  "research": {
+    "entry": "thaumicbases:brazier",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:brazier"
+  }
+}

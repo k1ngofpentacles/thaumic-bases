@@ -3,12 +3,15 @@ package dev.movingcastle.thaumicbases;
 import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
 import dev.movingcastle.thaumicbases.bracelet.TBBracelets;
 import dev.movingcastle.thaumicbases.network.TBNetwork;
+import dev.movingcastle.thaumicbases.registry.TBBlockEntities;
 import dev.movingcastle.thaumicbases.registry.TBBlocks;
 import dev.movingcastle.thaumicbases.registry.TBCreativeTabs;
 import dev.movingcastle.thaumicbases.registry.TBDataComponents;
 import dev.movingcastle.thaumicbases.registry.TBSounds;
 import dev.movingcastle.thaumicbases.registry.TBItems;
 import dev.movingcastle.thaumicbases.registry.TBMaterials;
+import dev.movingcastle.thaumicbases.registry.TBMenus;
+import dev.movingcastle.thaumicbases.registry.TBRods;
 import dev.movingcastle.thaumicbases.compat.dynamictrees.TBDynamicTrees;
 import dev.movingcastle.thaumicbases.registry.TBFeatures;
 import net.minecraft.resources.ResourceLocation;
@@ -35,10 +38,13 @@ public final class ThaumicBases {
         if (ModList.get().isLoaded("dynamictrees")) {
             TBDynamicTrees.init(modBus);   // the tree_aura gen feature; every DT type stays behind this check
         }
+        TBBlockEntities.TYPES.register(modBus);
         TBItems.ITEMS.register(modBus);
         TBMaterials.ARMOR_MATERIALS.register(modBus);
         TBMaterials.CAPS.register(modBus);
         TBBracelets.RODS.register(modBus);
+        TBRods.RODS.register(modBus);
+        TBMenus.MENUS.register(modBus);
         TBDataComponents.COMPONENTS.register(modBus);
         TBSounds.SOUNDS.register(modBus);
         modBus.addListener(AddonAspectPacks::onAddPackFinders);

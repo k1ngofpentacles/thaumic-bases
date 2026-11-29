@@ -1,0 +1,59 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.rod_void.title",
+  "parents": [
+    "thaumicbases:rod_thaumium",
+    "~thaumaturge:base_eldritch"
+  ],
+  "column": 12,
+  "row": 2,
+  "icons": [
+    "thaumicbases:void_wand_rod"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.rod_void.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.rod_void.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/void_wand_rod",
+        "thaumicbases:arcane_workbench/void_staff_rod"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden",
+    "spiky"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "thaumicbases:block/campfire"
+      }
+    },
+    {
+      "when": {
+        "stage": "1|2"
+      },
+      "apply": {
+        "model": "thaumicbases:block/campfire_logs"
+      }
+    },
+    {
+      "when": {
+        "stage": "2"
+      },
+      "apply": {
+        "model": "thaumicbases:block/campfire_fire"
+      }
+    }
+  ]
+}

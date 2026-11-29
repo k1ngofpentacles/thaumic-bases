@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumicbases:item/bloody_boots",
+    "layer1": "thaumaturge:item/cloth_boots_over"
+  }
+}

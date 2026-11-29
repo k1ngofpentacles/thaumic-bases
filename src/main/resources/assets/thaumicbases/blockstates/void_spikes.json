@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "bloody=false": {
+      "model": "thaumicbases:block/void_spikes"
+    },
+    "bloody=true": {
+      "model": "thaumicbases:block/void_spikes_bloody"
+    }
+  }
+}

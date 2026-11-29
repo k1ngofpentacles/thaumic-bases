@@ -24,6 +24,16 @@ public final class TBClient {
         event.register(BraceletInput.CAST);
     }
 
+    /** B7: the Thaumium and Void Anvils' screens (vanilla's texture, the kind's own "too expensive" level). */
+    @SubscribeEvent
+    public static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
+        for (net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>,
+                net.minecraft.world.inventory.MenuType<dev.movingcastle.thaumicbases.menu.TBAnvilMenu>> type
+                : dev.movingcastle.thaumicbases.registry.TBMenus.TYPES.values()) {
+            event.<net.minecraft.world.inventory.AnvilMenu, TBAnvilScreen>register(type.get(), TBAnvilScreen::new);
+        }
+    }
+
     @SubscribeEvent
     public static void guiLayers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(ThaumicBases.id("bracelet_hud"), new BraceletHud());
@@ -72,6 +82,7 @@ public final class TBClient {
             if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
                 renderer.addLayer(new BraceletArmLayer(renderer));
                 renderer.addLayer(new UkuleleBodyLayer(renderer));
+                renderer.addLayer(new ScytheBodyLayer(renderer));
             }
         }
     }
@@ -91,6 +102,22 @@ public final class TBClient {
                 return entity.isUsingItem() && entity.getUsedItemHand() == hand ? UkuleleArmPose.PLAY.getValue() : null;
             }
         }, ukuleles());
+        event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.model.HumanoidModel.ArmPose getArmPose(net.minecraft.world.entity.LivingEntity entity,
+                    net.minecraft.world.InteractionHand hand, net.minecraft.world.item.ItemStack stack) {
+                return ScytheArmPose.HOLD.getValue();
+            }
+
+            /** First person: the resting view, moved by the reaping stroke ({@link ScytheFirstPerson}) in place of the game's swing. */
+            @Override
+            public boolean applyForgeHandTransform(com.mojang.blaze3d.vertex.PoseStack poseStack, net.minecraft.client.player.LocalPlayer player,
+                    net.minecraft.world.entity.HumanoidArm arm, net.minecraft.world.item.ItemStack stack, float partialTick, float equipProcess,
+                    float swingProcess) {
+                ScytheFirstPerson.transform(poseStack, player, arm, equipProcess);
+                return true;
+            }
+        }, TBItems.HEROBRINES_SCYTHE.get());
     }
 
     /**
@@ -105,6 +132,10 @@ public final class TBClient {
                         (net.minecraft.client.renderer.item.ClampedItemPropertyFunction) (stack, level, entity, seed) ->
                                 entity != null && entity.isUsingItem() && entity.getItemInHand(entity.getUsedItemHand()) == stack ? 1.0F : 0.0F);
             }
+            // thaumicbases:carried: 1 for the scythe ScytheBodyLayer is about to draw on its holder (the copy in the hand is hidden)
+            net.minecraft.client.renderer.item.ItemProperties.register(TBItems.HEROBRINES_SCYTHE.get(), ThaumicBases.id("carried"),
+                    (net.minecraft.client.renderer.item.ClampedItemPropertyFunction) (stack, level, entity, seed) ->
+                            entity != null && entity == ScytheArmPose.carried ? 1.0F : 0.0F);
         });
     }
 }

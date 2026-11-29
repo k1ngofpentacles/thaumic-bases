@@ -1,0 +1,29 @@
+package dev.movingcastle.thaumicbases.registry;
+
+import dev.movingcastle.thaumicbases.ThaumicBases;
+import dev.movingcastle.thaumicbases.block.TBAnvilBlock;
+import dev.movingcastle.thaumicbases.menu.TBAnvilMenu;
+import java.util.EnumMap;
+import java.util.Map;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Menu types (B7): one anvil menu per anvil kind, so the client opens the screen that knows its kind's cutoff (the vanilla anvil screen has 40 built in). */
+public final class TBMenus {
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ThaumicBases.MODID);
+
+    public static final Map<TBAnvilBlock.Kind, DeferredHolder<MenuType<?>, MenuType<TBAnvilMenu>>> TYPES = new EnumMap<>(TBAnvilBlock.Kind.class);
+    static {
+        for (TBAnvilBlock.Kind kind : TBAnvilBlock.Kind.values()) {
+            TYPES.put(kind, MENUS.register(kind.id + "_anvil",
+                    () -> new MenuType<>((id, inv) -> new TBAnvilMenu(id, inv, ContainerLevelAccess.NULL, kind), FeatureFlags.DEFAULT_FLAGS)));
+        }
+    }
+
+    private TBMenus() {
+    }
+}

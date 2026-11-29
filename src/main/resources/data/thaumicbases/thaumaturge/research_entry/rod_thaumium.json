@@ -1,0 +1,57 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.rod_thaumium.title",
+  "parents": [
+    "~thaumaturge:metallurgy"
+  ],
+  "column": 9,
+  "row": 2,
+  "icons": [
+    "thaumicbases:thaumium_wand_rod"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.rod_thaumium.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.rod_thaumium.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/thaumium_wand_rod",
+        "thaumicbases:arcane_workbench/thaumium_staff_rod"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

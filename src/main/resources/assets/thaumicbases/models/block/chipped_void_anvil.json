@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "particle": "thaumicbases:block/void_anvil_base",
+    "body": "thaumicbases:block/void_anvil_base",
+    "top": "thaumicbases:block/void_anvil_top_1"
+  }
+}

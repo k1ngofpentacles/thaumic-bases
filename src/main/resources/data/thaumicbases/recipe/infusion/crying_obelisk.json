@@ -1,0 +1,43 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "minecraft:obsidian"
+  },
+  "components": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "tag": "minecraft:beds"
+    },
+    {
+      "item": "thaumicbases:ancient_lapis_block"
+    },
+    {
+      "item": "thaumicbases:ancient_lapis_block"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 16
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:crying_obelisk",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:crying_obelisk"
+  }
+}

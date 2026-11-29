@@ -1,0 +1,63 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumicbases:thaumium_wand_rod"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumicbases:tainted_crystal_block"
+    },
+    {
+      "item": "thaumicbases:tainted_crystal_block"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 24
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:rod_void",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:void_wand_rod"
+  }
+}

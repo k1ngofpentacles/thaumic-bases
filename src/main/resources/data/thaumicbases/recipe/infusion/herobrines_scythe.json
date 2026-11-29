@@ -1,0 +1,51 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:void_hoe"
+  },
+  "components": [
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:liquid_death_bucket"
+    },
+    {
+      "item": "thaumaturge:staff_rod_primal"
+    },
+    {
+      "item": "thaumaturge:liquid_death_bucket"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 128
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 64
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "thaumicbases:herobrines_scythe",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:herobrines_scythe"
+  }
+}
