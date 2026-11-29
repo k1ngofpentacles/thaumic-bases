@@ -4,6 +4,26 @@
 
 # Thaumic Bases port status
 
+## B8 (five enchantments, four wand foci): built 2026-11-29, version not bumped (the lane bumps to 0.8.0), pack-tested (batch `bases_`, `BasesB8Tests`), not tested in game
+
+- **Enchantments** (`enchantment/`): datapack enchantments `elder_knowledge`, `eldritch_bane`, `magic_touch`, `tainted`, `vaporising` (`data/thaumicbases/enchantment`, sword tag
+  `#minecraft:enchantable/sword`, which already holds the thauminite sword and Herobrine's Scythe). Eldritch Bane is the data effect `minecraft:damage` (+5 a level against endermen and
+  `#thaumaturge:eldritch`, tag `thaumicbases:eldritch_bane_targets`); Tainted runs on `LivingDamageEvent.Pre`; the three kill effects on `LivingDeathEvent` (direct player hit, main hand,
+  server only), each a pure static method with a `RandomSource`; G2 `HOST_SCALE = 2.5` on Magic Touched and Vaporising. `TBEnchantInfusion` (`thaumicbases:infusion_enchantment`, adapted from
+  our Forbidden Magic adapter) and five recipes; D3: Eldritch Bane is gated on its own entry. The tainted node route is `TaintedNodeRoute` (`ItemExpireEvent`, extra life 1000).
+- Costs: elder_knowledge and eldritch_bane min 6 / max 11 plus 5 a level; the other three min 11 / max 16 plus 10 a level (1.7.10 `getMinEnchantability`, coordinator 2026-11-29); anvil costs 1, 2, 1, 2, 2.
+- **Foci** (`spell/`, `registry/TBSpellBehaviors`): four EFFECT parts `drain`, `experience`, `flux_scrub`, `remote_use` (`data/thaumicbases/thaumaturge/spell_part`, settings `mode` and `aquatic`),
+  `TBFocusCosts` (extra vis draws through the caster's `FocusCaster.drawVis`, wand in a hand or a bracelet; `potency(power)` = G3), data component `thaumicbases:activation_target` (`GlobalPos`),
+  `client/ActivationTooltip`. Four ready-inscribed focus recipes `infusion/focus_*`; research `focus_drain` (-1,-20), `focus_experience` (-2,-20), `focus_flux` (-1,-19), `focus_activation` (-2,-19).
+- Lane numbers (design gave none): part complexity drain 4, experience 6, flux_scrub 4, remote_use 3; setting complexity 1.0; part aspects aqua, cognitio, ordo, motus; Experience orbs follow the
+  original (`xp * 2` also on the `potency + 1` fallback); Vaporising stacks capped at 64.
+- `PROVISIONAL(recipes)`: components that replace TC4's: the blank focus is every catalyst (the original's excavation focus, diamond and mirrored glass became components, the diamond and mirrored glass kept as items);
+  TC4's balanced shards (none in the host) = two `thaumaturge:crystal_ordo`; TC4's knowledge fragment = `thaumaturge:curio_knowledge` (B4's choice).
+- Open for the lane: extra draws (Netheric lava, block hardness, mob health, binding) do not get the host Efficient discount; the engine draws a part's own `vis` split by the spell's aspects
+  (`FocusItems.aspects`), not evenly; an instant cast starts at power 1.0 (potency 0), channelled pulses at `pulse / 20 x 1.2` (below 1, so also potency 0; drain and flux ignore it).
+- Needs testing in game: each focus cast from a wand and a bracelet (the sneak-bind writes the focus in place; a real cast has not been run), the Activation tooltip, the channel rhythm of Drain and Flux
+  Scrubber, the node route (a sword on a Tainted node), the research pages.
+
 ## B7 part A (fire, spikes, bloody robes, void tools, the Crying Obelisk): built 2026-11-28, version not bumped (the lane bumps to 0.7.0); part B is the next section
 
 - Built: campfire and brazier (block entities whose ticker exists only while burning or lit; scare scan every 10 ticks; avoid goal priority 1, F1 speeds 4.0 within

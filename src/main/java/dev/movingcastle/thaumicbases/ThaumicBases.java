@@ -2,6 +2,7 @@ package dev.movingcastle.thaumicbases;
 
 import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
 import dev.movingcastle.thaumicbases.bracelet.TBBracelets;
+import dev.movingcastle.thaumicbases.enchantment.TBEnchantInfusion;
 import dev.movingcastle.thaumicbases.network.TBNetwork;
 import dev.movingcastle.thaumicbases.registry.TBBlockEntities;
 import dev.movingcastle.thaumicbases.registry.TBBlocks;
@@ -47,6 +48,8 @@ public final class ThaumicBases {
         TBMenus.MENUS.register(modBus);
         TBDataComponents.COMPONENTS.register(modBus);
         TBSounds.SOUNDS.register(modBus);
+        TBEnchantInfusion.SERIALIZERS.register(modBus);
+        dev.movingcastle.thaumicbases.registry.TBSpellBehaviors.BEHAVIORS.register(modBus);
         modBus.addListener(AddonAspectPacks::onAddPackFinders);
         modBus.addListener(BraceletApi::defaultComponents);
         modBus.addListener(TBItems::defaultComponents);

@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.focus_experience.title",
+  "parents": [
+    "~thaumaturge:infusion",
+    "~thaumaturge:focus_break"
+  ],
+  "column": -2,
+  "row": -20,
+  "icons": [
+    "thaumicbases:textures/foci/experience.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.focus_experience.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.focus_experience.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/focus_experience"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 13
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "aspect": "thaumaturge:ordo",
+  "behavior": {
+    "type": "thaumicbases:flux_scrub"
+  },
+  "color": 6567837,
+  "complexity": 4,
+  "vis": 1.0,
+  "icon": "thaumicbases:textures/foci/flux_scrub.png",
+  "research": {
+    "entry": "thaumicbases:focus_flux"
+  },
+  "settings": [
+    {
+      "key": "mode",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.0,
+      "name": "spell.thaumicbases.setting.mode",
+      "labels": [
+        "spell.thaumicbases.value.flux_scrub.mode.scrub",
+        "spell.thaumicbases.value.flux_scrub.mode.warping",
+        "spell.thaumicbases.value.flux_scrub.mode.calming",
+        "spell.thaumicbases.value.flux_scrub.mode.crystallization_1",
+        "spell.thaumicbases.value.flux_scrub.mode.crystallization_2"
+      ]
+    }
+  ]
+}

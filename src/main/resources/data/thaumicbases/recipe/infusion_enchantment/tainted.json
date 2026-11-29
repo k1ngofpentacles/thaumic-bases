@@ -1,0 +1,29 @@
+{
+  "type": "thaumicbases:infusion_enchantment",
+  "enchantment": "thaumicbases:tainted",
+  "components": [
+    {
+      "item": "thaumaturge:tainted_goo"
+    },
+    {
+      "item": "thaumaturge:taint_tendril"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 16
+    }
+  ],
+  "display_catalyst": {
+    "item": "minecraft:iron_sword"
+  },
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:tainted",
+    "stage": 1
+  }
+}

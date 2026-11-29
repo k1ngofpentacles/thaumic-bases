@@ -37,7 +37,14 @@ KEEP = re.compile(r'^(tc\.research_category\.THAUMICBASES|tile\.tobacco\.name|it
                   # B7 part B: the anvils, the thaumium and void wand rods, Herobrine's Scythe
                   r'tile\.(thaumicAnvil|voidAnvil)\.|item\.Wand\.tb(thaumium|void)\.rod=|item\.(resourcethaumium_wand_core|resourcevoid_wand_core|herobrinesScythe)\.name|'
                   r'tc\.research_(name|text)\.(TB\.(ThaumicAnvil|VoidAnvil|HerobrinesScythe)|ROD_(tbthaumium|tbvoid))=|'
-                  r'tb\.rec\.(thaumicAnvil|voidAnvil|hScythe|thaumRod|voidRod)\.)')
+                  r'tb\.rec\.(thaumicAnvil|voidAnvil|hScythe|thaumRod|voidRod)\.|'
+                  # B8 part A: the five enchantments
+                  r'enchantment\.(elderKnowledge|eldritchBane|magicTouch|tainted|vaporising)=|'
+                  r'tc\.research_(name|text)\.TB\.(Enchantments|ElderKnowledge|EldritchBane|MagicTouch|Vaporising|Tainted)=|'
+                  r'tb\.rec\.enchantments\.|'
+                  # B8 part B: the four wand foci and their upgrades
+                  r'tc\.research_(name|text)\.TB\.Foci\.(Drain|Experience|Flux|Activation)=|tb\.rec\.(drainFoci|expFoci|fluxFoci|actFoci)\.|'
+                  r'tb\.foci\.(aquatic|netheric|decomposing|vaporizing|warping|crystalization|calming)\.)')
 KEEP18 = re.compile(r'^(item\.tb\.spawnerCompass\.name|tc\.research_(name|text)\.TB\.SpawnerCompass|tb\.rec\.sc\.page\.0|'
                     # B4: ukuleles, crystal clusters, brass bracelet
                     r'item\.tb\.ukulele\.\d\.name|tb\.ukulele\.type\.|item\.tb\.shardCluster\.|item\.tb\.bracelet\.brass|'

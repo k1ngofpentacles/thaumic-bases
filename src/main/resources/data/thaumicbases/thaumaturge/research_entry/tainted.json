@@ -1,0 +1,42 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.tainted.title",
+  "parents": [
+    "thaumicbases:enchantments",
+    "~thaumaturge:infusion_enchantment"
+  ],
+  "column": -5,
+  "row": 4,
+  "icons": [
+    "thaumicbases:textures/research/tainted.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.tainted.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 3
+    },
+    {
+      "text": "research.thaumicbases.tainted.stage_1",
+      "recipes": [
+        "thaumicbases:infusion_enchantment/tainted"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 6
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

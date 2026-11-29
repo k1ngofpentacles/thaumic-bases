@@ -1,0 +1,50 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.focus_flux.title",
+  "parents": [
+    "~thaumaturge:infusion",
+    "~thaumaturge:warded_jars",
+    "~thaumaturge:flux_scrubber"
+  ],
+  "column": -1,
+  "row": -19,
+  "icons": [
+    "thaumicbases:textures/foci/flux_scrub.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.focus_flux.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.focus_flux.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/focus_flux"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

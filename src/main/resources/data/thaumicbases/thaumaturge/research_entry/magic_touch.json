@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.magic_touch.title",
+  "parents": [
+    "thaumicbases:enchantments",
+    "~thaumaturge:infusion_enchantment"
+  ],
+  "column": -4,
+  "row": 2,
+  "icons": [
+    "thaumicbases:textures/research/magic_touch.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.magic_touch.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.magic_touch.stage_1",
+      "recipes": [
+        "thaumicbases:infusion_enchantment/magic_touch"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

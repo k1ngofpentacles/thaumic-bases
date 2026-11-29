@@ -1,0 +1,13 @@
+{
+  "aspect": "thaumaturge:terra",
+  "behavior": {
+    "type": "thaumicbases:remote_use"
+  },
+  "color": 11184810,
+  "complexity": 3,
+  "vis": 0.15,
+  "icon": "thaumicbases:textures/foci/remote_use.png",
+  "research": {
+    "entry": "thaumicbases:focus_activation"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "thaumicbases:infusion_enchantment",
+  "enchantment": "thaumicbases:magic_touch",
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "minecraft:iron_sword"
+  },
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:magic_touch",
+    "stage": 1
+  }
+}

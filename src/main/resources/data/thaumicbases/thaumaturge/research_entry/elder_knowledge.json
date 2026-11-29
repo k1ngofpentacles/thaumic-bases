@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.elder_knowledge.title",
+  "parents": [
+    "thaumicbases:enchantments",
+    "~thaumaturge:infusion_enchantment"
+  ],
+  "column": -5,
+  "row": 3,
+  "icons": [
+    "thaumicbases:textures/research/elder_knowledge.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.elder_knowledge.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.elder_knowledge.stage_1",
+      "recipes": [
+        "thaumicbases:infusion_enchantment/elder_knowledge"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

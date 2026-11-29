@@ -16,6 +16,10 @@ public final class TBDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> FROZEN_HEALTH = COMPONENTS.registerComponentType(
             "frozen_health", b -> b.persistent(Codec.FLOAT).networkSynchronized(ByteBufCodecs.FLOAT));
 
+    /** The block the Activation focus is bound to (B8): written on the focus by a sneak cast, read by a plain cast. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.core.GlobalPos>> ACTIVATION_TARGET = COMPONENTS.registerComponentType(
+            "activation_target", b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
+
     private TBDataComponents() {
     }
 }

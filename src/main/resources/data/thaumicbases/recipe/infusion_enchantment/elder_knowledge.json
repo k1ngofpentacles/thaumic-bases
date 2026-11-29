@@ -1,0 +1,43 @@
+{
+  "type": "thaumicbases:infusion_enchantment",
+  "enchantment": "thaumicbases:elder_knowledge",
+  "components": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "thaumaturge:brain"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "minecraft:iron_sword"
+  },
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:elder_knowledge",
+    "stage": 1
+  }
+}

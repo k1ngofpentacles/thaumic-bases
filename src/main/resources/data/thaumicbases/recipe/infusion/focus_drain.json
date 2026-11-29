@@ -1,0 +1,61 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:focus_1"
+  },
+  "components": [
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "item": "thaumaturge:jar_void"
+    },
+    {
+      "item": "thaumaturge:jar_void"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 6
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:focus_drain",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:focus_1",
+    "components": {
+      "thaumaturge:spell": {
+        "style": "channeled",
+        "root": {
+          "part": "thaumaturge:origin",
+          "children": [
+            {
+              "part": "thaumaturge:beam",
+              "settings": {
+                "range": 8
+              },
+              "children": [
+                {
+                  "part": "thaumicbases:drain"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "minecraft:custom_name": "{\"translate\": \"thaumicbases.focus.preset\", \"with\": [{\"translate\": \"research.thaumicbases.focus_drain.title\"}]}"
+    }
+  }
+}

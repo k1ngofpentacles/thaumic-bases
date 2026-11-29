@@ -1,0 +1,39 @@
+{
+  "aspect": "thaumaturge:aqua",
+  "behavior": {
+    "type": "thaumicbases:drain"
+  },
+  "color": 1644400,
+  "complexity": 4,
+  "vis": 1.0,
+  "icon": "thaumicbases:textures/foci/drain.png",
+  "research": {
+    "entry": "thaumicbases:focus_drain"
+  },
+  "settings": [
+    {
+      "key": "mode",
+      "min": 1,
+      "max": 2,
+      "default": 1,
+      "complexity": 1.0,
+      "name": "spell.thaumicbases.setting.mode",
+      "labels": [
+        "spell.thaumicbases.value.drain.mode.water",
+        "spell.thaumicbases.value.drain.mode.water_lava"
+      ]
+    },
+    {
+      "key": "aquatic",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "complexity": 1.0,
+      "name": "spell.thaumicbases.setting.aquatic",
+      "labels": [
+        "spell.thaumicbases.value.drain.aquatic.off",
+        "spell.thaumicbases.value.drain.aquatic.on"
+      ]
+    }
+  ]
+}

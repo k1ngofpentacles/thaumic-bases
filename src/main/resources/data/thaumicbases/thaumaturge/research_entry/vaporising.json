@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.vaporising.title",
+  "parents": [
+    "thaumicbases:enchantments",
+    "~thaumaturge:infusion_enchantment"
+  ],
+  "column": -3,
+  "row": 3,
+  "icons": [
+    "thaumicbases:textures/research/vaporising.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.vaporising.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.vaporising.stage_1",
+      "recipes": [
+        "thaumicbases:infusion_enchantment/vaporising"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

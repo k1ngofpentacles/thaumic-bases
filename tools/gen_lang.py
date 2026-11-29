@@ -375,6 +375,94 @@ title('herobrines_scythe', 'TB.HerobrinesScythe')
 L[f'research.{NS}.herobrines_scythe.stage_0'] = join(sub('TB.HerobrinesScythe'), o('tb.rec.hScythe.page.0'), o('tb.rec.hScythe.page.1'))
 L[f'research.{NS}.herobrines_scythe.stage_1'] = ('An infusion: a void hoe in the centre; around it a nether star, two buckets of liquid death and a primal staff core.')
 
+# ---------------------------------------------------------------- B8 part A: the five enchantments
+for ench, orig in (('elder_knowledge', 'elderKnowledge'), ('eldritch_bane', 'eldritchBane'), ('magic_touch', 'magicTouch'),
+                   ('tainted', 'tainted'), ('vaporising', 'vaporising')):
+    L[f'enchantment.{NS}.{ench}'] = o(f'enchantment.{orig}')
+title('enchantments', 'TB.Enchantments')
+L[f'research.{NS}.enchantments.stage_0'] = join(sub('TB.Enchantments'), *[o(f'tb.rec.enchantments.page.{i}') for i in range(6)])
+B8A = [   # (entry, original research key, the port's recipe line)
+    ('elder_knowledge', 'TB.ElderKnowledge',
+     'An infusion enchanting a sword: three paper, a brain and a Salis Mundus around it. Each infusion raises Elder Wisdom by one level, up to five.'),
+    ('eldritch_bane', 'TB.EldritchBane',
+     'An infusion enchanting a sword: an ender pearl, an eye of ender and two Salis Mundus around it. Each infusion raises Eldritch Bane by one level, up to '
+     'five. It does not go with Sharpness, Smite or Bane of Arthropods.'),
+    ('magic_touch', 'TB.MagicTouch',
+     'An infusion enchanting a sword: three Salis Mundus and a paper around it. Each infusion raises Magic Touched by one level, up to three.'),
+    ('vaporising', 'TB.Vaporising',
+     'An infusion enchanting a sword: two Salis Mundus and a diamond around it. Each infusion raises Vaporising by one level, up to three.'),
+    ('tainted', 'TB.Tainted',
+     'An infusion enchanting a sword: taint goo, a taint tendril and a Salis Mundus around it. Each infusion raises Tainted by one level, up to three. '
+     'Dropped into the centre of a Tainted node and left to despawn, a sword gains Tainted of a random level instead.'),
+]
+for name, key, recipe in B8A:
+    title(name, key)
+    L[f'research.{NS}.{name}.stage_0'] = sub(key)
+    L[f'research.{NS}.{name}.stage_1'] = recipe
+
+# ---------------------------------------------------------------- B8 part B: the four wand foci (parts, settings, research, messages)
+L[f'{NS}.focus.preset'] = '%s'
+PARTS_B8 = [   # (part, research entry, original research key, original page key, part name, part description)
+    ('drain', 'focus_drain', 'TB.Foci.Drain', 'drainFoci', 'Liquid Drain',
+     'Removes the liquid you look at without letting the water around it flow in. Channelled, under a beam: one block each pulse.'),
+    ('experience', 'focus_experience', 'TB.Foci.Experience', 'expFoci', 'Experience',
+     'Breaks the block it touches without drops, for twice the experience the block would drop. Cast with a touch.'),
+    ('flux_scrub', 'focus_flux', 'TB.Foci.Flux', 'fluxFoci', 'Flux Scrubber',
+     'Removes the first flux goo or gas along your line of sight. Channelled, under a beam: one block each pulse.'),
+    ('remote_use', 'focus_activation', 'TB.Foci.Activation', 'actFoci', 'Activation',
+     'Sneak-cast at a block to bind it; cast to use it as if you right-clicked it from here, up to 32 blocks away and 10 more for each level of Amplify.'),
+]
+for part, ent, okey, page, pname, pdesc in PARTS_B8:
+    L[f'spell.{NS}.{part}.name'] = pname
+    L[f'spell.{NS}.{part}.desc'] = pdesc
+    title(ent, okey)
+L[f'spell.{NS}.setting.mode'] = 'Mode'
+L[f'spell.{NS}.setting.aquatic'] = 'Aquatic'
+for k, v in {'drain.mode.water': 'Water', 'drain.mode.water_lava': 'Water and lava (Netheric)', 'drain.aquatic.off': 'Off', 'drain.aquatic.on': 'On (Aquatic)',
+             'experience.mode.blocks': 'Blocks', 'experience.mode.decomposing_1': 'Decomposing I', 'experience.mode.decomposing_2': 'Decomposing II',
+             'experience.mode.vaporizing_1': 'Vaporizing I', 'experience.mode.vaporizing_2': 'Vaporizing II',
+             'flux_scrub.mode.scrub': 'Scrub', 'flux_scrub.mode.warping': 'Warping', 'flux_scrub.mode.calming': 'Calming',
+             'flux_scrub.mode.crystallization_1': 'Crystallization I', 'flux_scrub.mode.crystallization_2': 'Crystallization II'}.items():
+    L[f'spell.{NS}.value.{k}'] = v
+L[f'message.{NS}.activation.too_far'] = 'The bound block is too far away.'
+L[f'message.{NS}.activation.wrong_dimension'] = 'The bound block is in another dimension.'
+L[f'message.{NS}.activation.not_bound'] = 'No block is bound: sneak and cast at a block to bind it.'
+L[f'tooltip.{NS}.activation.x'] = 'X: %s'
+L[f'tooltip.{NS}.activation.y'] = 'Y: %s'
+L[f'tooltip.{NS}.activation.z'] = 'Z: %s'
+L[f'tooltip.{NS}.activation.dim'] = 'Dim: %s'
+# stage 0: the original's subtitle and first page. Stage 1: the recipe line, then the original's upgrade pages reworded for settings of the part (the
+# user sees these lines in the build report; "Available at level 3" becomes "a setting of the part", Venenum becomes vitium, Frugal and Potency are the host's)
+L[f'research.{NS}.focus_drain.stage_0'] = join(sub('TB.Foci.Drain'), o('tb.rec.drainFoci.page.0'))
+L[f'research.{NS}.focus_drain.stage_1'] = join(
+    'An infusion on a blank wand focus: two buckets and two void jars around it. It is cast channelled, under a beam, and removes one block each pulse.',
+    'Aquatic (a setting of the part): destroyed water drops an essentia crystal of Aqua in 40% of cases. With a 10% chance the essence gets poisoned '
+    'by magic pollution, otherwise known as flux, and is vitium instead.',
+    'Netheric (the mode setting): the focus destroys lava as well as water. Destroyed lava stops flowing near it just as water does, and flows again '
+    'after some time. Water is still destroyed. Destroying lava costs 0.03 vis more for each block.')
+L[f'research.{NS}.focus_experience.stage_0'] = join(sub('TB.Foci.Experience'), o('tb.rec.expFoci.page.0'))
+L[f'research.{NS}.focus_experience.stage_1'] = join(
+    'An infusion on a blank wand focus: two gold ingots, two emeralds, an iron axe, an iron pickaxe, an iron shovel and shears around it. It is cast '
+    'with a touch. Blocks that drop no experience give some for each level of the Amplify modifier in the spell.',
+    'Decomposing (the mode setting, two levels): instantly decomposes any living creature that is neither a player nor a boss into experience, based on '
+    'its current health; the vis cost is also based on its health. The creature still drops its regular drops. Level II halves the cost. It excludes '
+    'Vaporizing: the mode holds one of them.',
+    'Vaporizing (the mode setting, two levels): consumed blocks also drop some crystallized essentia based on the block\'s aspects, in 50% of cases. '
+    'Level II makes it 100%. It excludes Decomposing.')
+L[f'research.{NS}.focus_flux.stage_0'] = join(sub('TB.Foci.Flux'), o('tb.rec.fluxFoci.page.0'))
+L[f'research.{NS}.focus_flux.stage_1'] = join(
+    'An infusion on a blank wand focus: a diamond, a flux scrubber, a void jar and two ordo crystal clusters around it. It is cast channelled, under a '
+    'beam, and removes one flux block each pulse.',
+    'Warping (the mode setting): warps the mind of the user, adding some temporary warp every time a flux block is removed. It excludes Crystallization.',
+    'Calming (the mode setting): the opposite of Warping. It calms the mind of the user, removing some temporary warp, and some regular warp on '
+    'occasion, every time a flux block is removed. It excludes Crystallization.',
+    'Crystallization (the mode setting, two levels): consumed flux blocks also drop some potentia crystallized essentia. Level II drops a random '
+    'crystallized essentia instead. It excludes Warping and Calming.')
+L[f'research.{NS}.focus_activation.stage_0'] = join(sub('TB.Foci.Activation'), o('tb.rec.actFoci.page.0'))
+L[f'research.{NS}.focus_activation.stage_1'] = join(
+    'An infusion on a blank wand focus: mirrored glass, two Illuminating Curiosities and two Salis Mundus around it. It is cast alone, under the origin.',
+    'Amplify (the modifier, any level): each level increases the range of interaction by 10 blocks. Will not work in unloaded chunks!')
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

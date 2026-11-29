@@ -1,0 +1,23 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.enchantments.title",
+  "parents": [
+    "~thaumaturge:infusion_enchantment"
+  ],
+  "column": -3,
+  "row": 2,
+  "icons": [
+    "thaumicbases:textures/research/enchantments.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.enchantments.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "round",
+    "autounlock"
+  ]
+}

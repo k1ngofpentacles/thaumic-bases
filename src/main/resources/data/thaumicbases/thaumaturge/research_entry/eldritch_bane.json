@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.eldritch_bane.title",
+  "parents": [
+    "thaumicbases:enchantments",
+    "~thaumaturge:infusion_enchantment"
+  ],
+  "column": -4,
+  "row": 4,
+  "icons": [
+    "thaumicbases:textures/research/eldritch_bane.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.eldritch_bane.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.eldritch_bane.stage_1",
+      "recipes": [
+        "thaumicbases:infusion_enchantment/eldritch_bane"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

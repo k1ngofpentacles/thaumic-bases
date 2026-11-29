@@ -1,0 +1,46 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.focus_drain.title",
+  "parents": [
+    "~thaumaturge:infusion",
+    "~thaumaturge:focus_break",
+    "~thaumaturge:warded_jars"
+  ],
+  "column": -1,
+  "row": -20,
+  "icons": [
+    "thaumicbases:textures/foci/drain.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.focus_drain.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.focus_drain.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/focus_drain"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "thaumicbases:infusion_enchantment",
+  "enchantment": "thaumicbases:vaporising",
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "minecraft:iron_sword"
+  },
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:vaporising",
+    "stage": 1
+  }
+}

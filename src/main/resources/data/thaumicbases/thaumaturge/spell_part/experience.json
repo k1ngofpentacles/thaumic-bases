@@ -1,0 +1,30 @@
+{
+  "aspect": "thaumaturge:perditio",
+  "behavior": {
+    "type": "thaumicbases:experience"
+  },
+  "color": 16318428,
+  "complexity": 6,
+  "vis": 10.0,
+  "icon": "thaumicbases:textures/foci/experience.png",
+  "research": {
+    "entry": "thaumicbases:focus_experience"
+  },
+  "settings": [
+    {
+      "key": "mode",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.0,
+      "name": "spell.thaumicbases.setting.mode",
+      "labels": [
+        "spell.thaumicbases.value.experience.mode.blocks",
+        "spell.thaumicbases.value.experience.mode.decomposing_1",
+        "spell.thaumicbases.value.experience.mode.decomposing_2",
+        "spell.thaumicbases.value.experience.mode.vaporizing_1",
+        "spell.thaumicbases.value.experience.mode.vaporizing_2"
+      ]
+    }
+  ]
+}

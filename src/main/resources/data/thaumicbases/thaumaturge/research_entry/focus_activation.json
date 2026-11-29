@@ -1,0 +1,45 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.focus_activation.title",
+  "parents": [
+    "~thaumaturge:infusion",
+    "~thaumaturge:mirror_hand"
+  ],
+  "column": -2,
+  "row": -19,
+  "icons": [
+    "thaumicbases:textures/foci/remote_use.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.focus_activation.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.focus_activation.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/focus_activation"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}
