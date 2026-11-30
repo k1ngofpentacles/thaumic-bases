@@ -290,7 +290,7 @@ entry('lucrite', -2, -11, R('lucrite_seeds'), [R('metalleat'), R('salis_block')]
       [C('lucrite_seeds')], complexity=1, meta=['hidden'])
 entry('redlon', -3, -12, R('redlon_seeds'), [R('metalleat')],
       al(('life', 6), ('mechanism', 6), ('energy', 6), ('crop', 6), ('order', 6), ('greed', 8)), [C('redlon_seeds')], complexity=3, meta=['hidden'])
-entry('void_seed', 13, -3, R('void_seeds'), [f'~{T}:metallurgy'], al(('life', 6), ('eldritch', 6), ('darkness', 6)), [R('infusion/void_seeds')],
+entry('void_seed', 13, -3, R('void_seeds'), [f'~{T}:base_eldritch'], al(('life', 6), ('eldritch', 6), ('darkness', 6)), [R('infusion/void_seeds')],
       complexity=1, meta=['hidden'])
 entry('pyrofluid', 3, -2, R('pyrofluid_bucket'), [CRUCIBLE_ENTRY], al(('fire', 16), ('magic', 6), ('eldritch', 8), ('greed', 6)), [C('pyrofluid_bucket')],
       complexity=3)

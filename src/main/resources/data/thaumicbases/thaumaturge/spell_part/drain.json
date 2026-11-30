@@ -14,25 +14,14 @@
     {
       "key": "mode",
       "min": 1,
-      "max": 2,
+      "max": 3,
       "default": 1,
       "complexity": 1.0,
       "name": "spell.thaumicbases.setting.mode",
       "labels": [
         "spell.thaumicbases.value.drain.mode.water",
-        "spell.thaumicbases.value.drain.mode.water_lava"
-      ]
-    },
-    {
-      "key": "aquatic",
-      "min": 0,
-      "max": 1,
-      "default": 0,
-      "complexity": 1.0,
-      "name": "spell.thaumicbases.setting.aquatic",
-      "labels": [
-        "spell.thaumicbases.value.drain.aquatic.off",
-        "spell.thaumicbases.value.drain.aquatic.on"
+        "spell.thaumicbases.value.drain.mode.aquatic",
+        "spell.thaumicbases.value.drain.mode.netheric"
       ]
     }
   ]

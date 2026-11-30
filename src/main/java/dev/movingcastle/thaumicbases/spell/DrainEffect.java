@@ -33,8 +33,9 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Wand Focus: Liquid Drain (Thaumic Bases 1.3.1710.4 {@code FociDrain}). Channelled under a beam: each pulse the fluid the caster looks at (own ray-cast
  * that stops on fluids; the host beam does not) is set to air with {@link Block#UPDATE_CLIENTS} only, so the neighbouring fluid does not flow in until
- * something updates it. Settings: {@code mode} 1 = water, 2 = water and lava (Netheric, 0.03 vis a block drawn from the wand); {@code aquatic} 1 = 40%
- * of drained water leaves an aqua essentia crystal, one in ten of them vitium instead (the original's Venenum, which the host lacks).
+ * something updates it. Settings: {@code mode} 1 = water, 2 = Aquatic (water; 40% of drained water leaves an aqua essentia crystal, one in ten of
+ * them vitium instead, the original's Venenum, which the host lacks), 3 = Netheric (water and lava, 0.03 vis a block drawn from the wand).
+ * The original's two upgrades are exclusive choices of the one setting.
  */
 public final class DrainEffect extends AbstractEffectBehavior {
     public static final MapCodec<DrainEffect> CODEC = MapCodec.unit(DrainEffect::new);
@@ -62,7 +63,7 @@ public final class DrainEffect extends AbstractEffectBehavior {
         double range = Math.min(24.0, eye.distanceTo(target.position()) + 1.0);
         BlockPos pos = target(ctx.level(), player, eye, player.getLookAngle(), range);
         if (pos != null) {
-            drainAt(ctx.level(), player, pos, ctx.setting("mode") >= 2, ctx.setting("aquatic") >= 1, ctx.random());
+            drainAt(ctx.level(), player, pos, ctx.setting("mode") == 3, ctx.setting("mode") == 2, ctx.random());
         }
     }
 

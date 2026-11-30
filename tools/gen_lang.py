@@ -421,8 +421,7 @@ for part, ent, okey, page, pname, pdesc in PARTS_B8:
     L[f'spell.{NS}.{part}.desc'] = pdesc
     title(ent, okey)
 L[f'spell.{NS}.setting.mode'] = 'Mode'
-L[f'spell.{NS}.setting.aquatic'] = 'Aquatic'
-for k, v in {'drain.mode.water': 'Water', 'drain.mode.water_lava': 'Water and lava (Netheric)', 'drain.aquatic.off': 'Off', 'drain.aquatic.on': 'On (Aquatic)',
+for k, v in {'drain.mode.water': 'Water', 'drain.mode.aquatic': 'Aquatic', 'drain.mode.netheric': 'Netheric',
              'experience.mode.blocks': 'Blocks', 'experience.mode.decomposing_1': 'Decomposing I', 'experience.mode.decomposing_2': 'Decomposing II',
              'experience.mode.vaporizing_1': 'Vaporizing I', 'experience.mode.vaporizing_2': 'Vaporizing II',
              'flux_scrub.mode.scrub': 'Scrub', 'flux_scrub.mode.warping': 'Warping', 'flux_scrub.mode.calming': 'Calming',
@@ -440,9 +439,9 @@ L[f'tooltip.{NS}.activation.dim'] = 'Dim: %s'
 L[f'research.{NS}.focus_drain.stage_0'] = join(sub('TB.Foci.Drain'), o('tb.rec.drainFoci.page.0'))
 L[f'research.{NS}.focus_drain.stage_1'] = join(
     'An infusion on a blank wand focus: two buckets and two void jars around it. It is cast channelled, under a beam, and removes one block each pulse.',
-    'Aquatic (a setting of the part): destroyed water drops an essentia crystal of Aqua in 40% of cases. With a 10% chance the essence gets poisoned '
+    'Aquatic (a choice of the part\'s mode): destroyed water drops an essentia crystal of Aqua in 40% of cases. With a 10% chance the essence gets poisoned '
     'by magic pollution, otherwise known as flux, and is vitium instead.',
-    'Netheric (the mode setting): the focus destroys lava as well as water. Destroyed lava stops flowing near it just as water does, and flows again '
+    'Netheric (a choice of the part\'s mode): the focus destroys lava as well as water. Destroyed lava stops flowing near it just as water does, and flows again '
     'after some time. Water is still destroyed. Destroying lava costs 0.03 vis more for each block.')
 L[f'research.{NS}.focus_experience.stage_0'] = join(sub('TB.Foci.Experience'), o('tb.rec.expFoci.page.0'))
 L[f'research.{NS}.focus_experience.stage_1'] = join(

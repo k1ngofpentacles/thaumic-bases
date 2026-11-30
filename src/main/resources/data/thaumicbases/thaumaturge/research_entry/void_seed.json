@@ -2,7 +2,7 @@
   "category": "thaumicbases:thaumicbases",
   "name": "research.thaumicbases.void_seed.title",
   "parents": [
-    "~thaumaturge:metallurgy"
+    "~thaumaturge:base_eldritch"
   ],
   "column": 13,
   "row": -3,

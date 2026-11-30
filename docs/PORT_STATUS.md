@@ -1,3 +1,8 @@
+## B12a (0.11.2)
+
+- Drain focus (decision Q1 A): one `mode` setting 1..3 (Water, Aquatic, Netheric); the separate `aquatic` setting is gone. Aquatic = crystals, Netheric = water and lava.
+- `void_seed` research parent is `base_eldritch` (was `metallurgy`), as every other void entry (the original's `TB.VOIDMETAL` copy).
+
 ## B11 (0.11.1, nodes): 0.11.0 deployed 2026-11-30, 0.11.1 beam fix (beam age 8 so the host beam stays opaque; harness nodes need aspects), not tested in game
 
 Design `../../docs/design/tb-b11-design.md` (answers K1 the node linker drains stock first, then capacity, then the transmitter fades; K2 the Speed

@@ -152,7 +152,7 @@ FOCI_ICON = lambda n: f'{NS}:textures/foci/{n}.png'
 # part id: (focus entry, aspect, colour, complexity, vis, behaviour settings [(key, min, max, default, label keys)])
 # complexity and the part aspects are the lane's numbers (the design gives none): the host's parts run 2 to 6.
 MODE_LABELS = {
-    'drain': ['water', 'water_lava'], 'experience': ['blocks', 'decomposing_1', 'decomposing_2', 'vaporizing_1', 'vaporizing_2'],
+    'drain': ['water', 'aquatic', 'netheric'], 'experience': ['blocks', 'decomposing_1', 'decomposing_2', 'vaporizing_1', 'vaporizing_2'],
     'flux_scrub': ['scrub', 'warping', 'calming', 'crystallization_1', 'crystallization_2']}
 PARTS = {
     'drain': ('focus_drain', 'aqua', 0x191770, 4, 1.0),
@@ -163,7 +163,7 @@ PARTS = {
 for part, (entry_name, aspect, colour, cx, vis) in PARTS.items():
     settings = []
     if part == 'drain':
-        settings = [('mode', 1, 2, 1), ('aquatic', 0, 1, 0)]
+        settings = [('mode', 1, 3, 1)]
     elif part in ('experience', 'flux_scrub'):
         settings = [('mode', 1, 5, 1)]
     specs = []
