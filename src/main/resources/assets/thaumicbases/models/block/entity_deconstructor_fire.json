@@ -1,0 +1,27 @@
+{
+  "loader": "neoforge:obj",
+  "model": "thaumicbases:models/block/entity_deconstructor.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "Cube_Cube.001": false,
+    "Plane": false,
+    "Sphere": false,
+    "Sphere.001": true,
+    "Sphere.002": false,
+    "Sphere.003": false,
+    "Sphere.004": false,
+    "Sphere.005": false
+  },
+  "textures": {
+    "frame": "minecraft:block/gold_block",
+    "glass": "thaumicbases:block/entity_deconstructor_glass",
+    "particle": "minecraft:block/gold_block",
+    "s_air": "thaumicbases:block/air_crystal_block",
+    "s_fire": "thaumicbases:block/fire_crystal_block",
+    "s_water": "thaumicbases:block/water_crystal_block",
+    "s_earth": "thaumicbases:block/earth_crystal_block",
+    "s_order": "thaumicbases:block/order_crystal_block",
+    "s_entropy": "thaumicbases:block/entropy_crystal_block"
+  }
+}

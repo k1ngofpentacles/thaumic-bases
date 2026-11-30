@@ -44,7 +44,9 @@ KEEP = re.compile(r'^(tc\.research_category\.THAUMICBASES|tile\.tobacco\.name|it
                   r'tb\.rec\.enchantments\.|'
                   # B8 part B: the four wand foci and their upgrades
                   r'tc\.research_(name|text)\.TB\.Foci\.(Drain|Experience|Flux|Activation)=|tb\.rec\.(drainFoci|expFoci|fluxFoci|actFoci)\.|'
-                  r'tb\.foci\.(aquatic|netheric|decomposing|vaporizing|warping|crystalization|calming)\.)')
+                  r'tb\.foci\.(aquatic|netheric|decomposing|vaporizing|warping|crystalization|calming)\.|'
+                  # B10: the Thaumic Relocator
+                  r'tile\.thaumicRelocator\.name|tc\.research_(name|text)\.TB\.Relocator=|tb\.rec\.relocator\.)')
 KEEP18 = re.compile(r'^(item\.tb\.spawnerCompass\.name|tc\.research_(name|text)\.TB\.SpawnerCompass|tb\.rec\.sc\.page\.0|'
                     # B4: ukuleles, crystal clusters, brass bracelet
                     r'item\.tb\.ukulele\.\d\.name|tb\.ukulele\.type\.|item\.tb\.shardCluster\.|item\.tb\.bracelet\.brass|'

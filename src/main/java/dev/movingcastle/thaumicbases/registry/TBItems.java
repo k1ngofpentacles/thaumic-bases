@@ -195,6 +195,11 @@ public final class TBItems {
 
     /** B9: Thaumaturge's Revolver (1561 uses and rare come from the item; the upgrades, shots, jar and barrel are data components). */
     public static final DeferredItem<Item> REVOLVER = ITEMS.registerItem("revolver", dev.movingcastle.thaumicbases.item.RevolverItem::new);
+    // ---- B10: the Thaumic Relocator
+    public static final DeferredItem<BlockItem> RELOCATOR_PUSH = ITEMS.registerSimpleBlockItem(TBBlocks.RELOCATOR_PUSH);
+    public static final DeferredItem<BlockItem> RELOCATOR_PULL = ITEMS.registerSimpleBlockItem(TBBlocks.RELOCATOR_PULL);
+    public static final DeferredItem<BlockItem> OVERCHANTER = ITEMS.registerSimpleBlockItem(TBBlocks.OVERCHANTER);
+    public static final DeferredItem<BlockItem> ENTITY_DECONSTRUCTOR = ITEMS.registerSimpleBlockItem(TBBlocks.ENTITY_DECONSTRUCTOR);
 
     private static DeferredItem<Item> bloody(String id, ArmorItem.Type type) {
         return ITEMS.registerItem(id, p -> new BloodyArmorItem(TBMaterials.BLOODY, type,
@@ -235,7 +240,7 @@ public final class TBItems {
         out.addAll(SPIKES.values());
         out.addAll(List.of(BLOODY_FABRIC, BLOODY_ROBE, BLOODY_LEGGINGS, BLOODY_BOOTS, VOID_SHEARS, VOID_FLINT_AND_STEEL, CRYING_OBELISK));
         ANVILS.values().forEach(out::addAll);
-        out.addAll(List.of(THAUMIUM_WAND_ROD, VOID_WAND_ROD, THAUMIUM_STAFF_ROD, VOID_STAFF_ROD, HEROBRINES_SCYTHE, REVOLVER));
+        out.addAll(List.of(THAUMIUM_WAND_ROD, VOID_WAND_ROD, THAUMIUM_STAFF_ROD, VOID_STAFF_ROD, HEROBRINES_SCYTHE, REVOLVER, RELOCATOR_PUSH, RELOCATOR_PULL, OVERCHANTER, ENTITY_DECONSTRUCTOR));
         return out;
     }
 

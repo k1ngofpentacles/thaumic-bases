@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "thaumicbases:block/relocator_up"
+    },
+    "facing=down": {
+      "model": "thaumicbases:block/relocator_up",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "thaumicbases:block/relocator_north"
+    },
+    "facing=south": {
+      "model": "thaumicbases:block/relocator_north",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "thaumicbases:block/relocator_east"
+    },
+    "facing=west": {
+      "model": "thaumicbases:block/relocator_east",
+      "y": 180
+    }
+  }
+}

@@ -29,6 +29,10 @@ public final class TBMenus {
             () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create((id, inv, buf) ->
                     new dev.movingcastle.thaumicbases.menu.RevolverMenu(id, inv, buf.readVarInt())));
 
+    /** B10: the Overchanting Table's menu; the extra data is the block position. */
+    public static final DeferredHolder<MenuType<?>, MenuType<dev.movingcastle.thaumicbases.menu.OverchanterMenu>> OVERCHANTER = MENUS.register("overchanter",
+            () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(dev.movingcastle.thaumicbases.menu.OverchanterMenu::new));
+
     private TBMenus() {
     }
 }

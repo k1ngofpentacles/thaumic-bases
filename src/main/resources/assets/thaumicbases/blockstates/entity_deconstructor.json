@@ -1,0 +1,62 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "thaumicbases:block/entity_deconstructor_frame"
+      }
+    },
+    {
+      "apply": {
+        "model": "thaumicbases:block/entity_deconstructor_glass"
+      }
+    },
+    {
+      "when": {
+        "air": "true"
+      },
+      "apply": {
+        "model": "thaumicbases:block/entity_deconstructor_air"
+      }
+    },
+    {
+      "when": {
+        "fire": "true"
+      },
+      "apply": {
+        "model": "thaumicbases:block/entity_deconstructor_fire"
+      }
+    },
+    {
+      "when": {
+        "water": "true"
+      },
+      "apply": {
+        "model": "thaumicbases:block/entity_deconstructor_water"
+      }
+    },
+    {
+      "when": {
+        "earth": "true"
+      },
+      "apply": {
+        "model": "thaumicbases:block/entity_deconstructor_earth"
+      }
+    },
+    {
+      "when": {
+        "order": "true"
+      },
+      "apply": {
+        "model": "thaumicbases:block/entity_deconstructor_order"
+      }
+    },
+    {
+      "when": {
+        "entropy": "true"
+      },
+      "apply": {
+        "model": "thaumicbases:block/entity_deconstructor_entropy"
+      }
+    }
+  ]
+}

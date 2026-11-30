@@ -39,6 +39,12 @@ public final class TBDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> REVOLVER_BARREL = COMPONENTS.registerComponentType(
             "revolver_barrel", b -> b.persistent(Codec.intRange(0, 3_600_000)).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** B10, the Overchanting Table: the enchantments this item has already had raised (the original's {@code overchants} id array); each can be raised once. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.List<net.minecraft.resources.ResourceLocation>>> OVERCHANTED =
+            COMPONENTS.registerComponentType("overchanted", b -> b
+                    .persistent(net.minecraft.resources.ResourceLocation.CODEC.listOf())
+                    .networkSynchronized(net.minecraft.resources.ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list())));
+
     private TBDataComponents() {
     }
 }

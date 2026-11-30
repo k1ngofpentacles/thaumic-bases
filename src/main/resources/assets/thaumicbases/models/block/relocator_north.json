@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "thaumaturge:block/levitator_top_off",
+    "top": "thaumaturge:block/levitator_top_on",
+    "bottom": "thaumaturge:block/levitator_bottom",
+    "side": "thaumaturge:block/levitator_side_on",
+    "rot": "thaumicbases:block/relocator_rotatedside"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#top",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#bottom"
+        },
+        "up": {
+          "texture": "#side",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#side",
+          "cullface": "down"
+        },
+        "west": {
+          "texture": "#rot",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#rot",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        14
+      ],
+      "to": [
+        10,
+        10,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#bottom"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#rot"
+        },
+        "east": {
+          "texture": "#rot"
+        }
+      }
+    }
+  ]
+}

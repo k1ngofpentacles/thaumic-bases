@@ -1,3 +1,17 @@
+## B10 (0.10.1, machines): deployed 2026-11-30, pack-tested (full run: every Bases test passes; two other-lane fails, FM `empty_cage_sleeps_attuned_cage_spawns` FLAKY alone and `ritual_damages_the_effigy_and_can_kill_it` FLAKY), not tested in game
+
+Design `../../docs/design/tb-b10-design.md` (answers J1 the overchanter starts with one wand click, J2 the deconstructor as coded: the aspect
+always reaches an online owner, distance only raises the owner's temporary-warp chance, J3 the installed crystals drop on break, J4 the pull
+relocator is named "Thaumic Relocator (Pull)" with a violet glow). Thaumic Relocator push and pull (range 10 per chained relocator, host levitator
+vis cost and 0.35 speed cap per the text, sneaking reverses), Overchanting Table (32 Praecantatio within 8 blocks, 30 levels, +1 past max on the
+first enchantment in tooltip order, each once), Entity Deconstructor and its six crystals (fixes: fires at 4-5 crystals, the owner takes the warp,
+only living entities or dropped items count). Text: overchanter page 1 "twice" -> "once" (J1); deconstructor pages verbatim. Art: the overchanter
+bottom and the deconstructor frame were Thaumcraft 4 copies in the original: host `metal_thaumium` and vanilla `gold_block` by reference.
+Recipe substitutions (`PROVISIONAL(recipes)` in `tools/gen_b10b.py`): weighted pressure plates; the knowledge fragment is `curio_knowledge`;
+two mixed crystal blocks and two salis blocks in the overchanter ring; thaumium block `metal_thaumium`. Overchanter screen: vanilla chest art,
+one slot. In-game checks: QA `tb_overchanter`, `tb_entity_deconstructor`, `tb_relocator`. Unshot: the overchanter bolt (3 ticks), the
+deconstructor's GUI icon. 0.10.0 (deployed briefly, archived) carried a half-built B11 manipulator by mistake: 0.10.1 is B10 alone. 0.9.1 (before B10, deployed by a bug-fix session): bracelet wand-rod texture path `textures/models/`.
+
 ## B9 (0.9.0, Thaumaturge's Revolver): deployed 2026-11-29, pack-tested (full run 943/943, `bases_` 151), not tested in game
 
 Design `../../docs/design/tb-b9-design.md` (the user's answers H1 Efficiency as coded with the install order fixed, H1b cost doubles per

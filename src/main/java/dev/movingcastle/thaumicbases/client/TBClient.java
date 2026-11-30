@@ -33,6 +33,7 @@ public final class TBClient {
             event.<net.minecraft.world.inventory.AnvilMenu, TBAnvilScreen>register(type.get(), TBAnvilScreen::new);
         }
         event.register(dev.movingcastle.thaumicbases.registry.TBMenus.REVOLVER.get(), RevolverScreen::new);
+        event.register(dev.movingcastle.thaumicbases.registry.TBMenus.OVERCHANTER.get(), OverchanterScreen::new);
     }
 
     /** B9 part B: the revolver's item renderer (the OBJ, its barrel and pulse). */
@@ -46,6 +47,7 @@ public final class TBClient {
     public static void entityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(dev.movingcastle.thaumicbases.registry.TBEntities.REVOLVER_BULLET.get(),
                 net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerBlockEntityRenderer(dev.movingcastle.thaumicbases.registry.TBBlockEntities.OVERCHANTER.get(), OverchanterRenderer::new);
     }
 
     @SubscribeEvent

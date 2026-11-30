@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "working=false": {
+      "model": "thaumicbases:block/overchanter"
+    },
+    "working=true": {
+      "model": "thaumicbases:block/overchanter"
+    }
+  }
+}

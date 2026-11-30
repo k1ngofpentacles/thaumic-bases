@@ -17,6 +17,18 @@ public final class TBBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrazierBlockEntity>> BRAZIER = TYPES.register("brazier",
             () -> BlockEntityType.Builder.of(BrazierBlockEntity::new, TBBlocks.BRAZIER.get()).build(null));
 
+    /** B10: both relocator variants share one type. */
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumicbases.block.entity.RelocatorBlockEntity>> RELOCATOR =
+            TYPES.register("relocator", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumicbases.block.entity.RelocatorBlockEntity::new,
+                    TBBlocks.RELOCATOR_PUSH.get(), TBBlocks.RELOCATOR_PULL.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumicbases.block.entity.OverchanterBlockEntity>> OVERCHANTER =
+            TYPES.register("overchanter", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumicbases.block.entity.OverchanterBlockEntity::new,
+                    TBBlocks.OVERCHANTER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumicbases.block.entity.DeconstructorBlockEntity>> DECONSTRUCTOR =
+            TYPES.register("entity_deconstructor", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumicbases.block.entity.DeconstructorBlockEntity::new,
+                    TBBlocks.ENTITY_DECONSTRUCTOR.get()).build(null));
+
     private TBBlockEntities() {
     }
 }

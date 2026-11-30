@@ -73,6 +73,9 @@ RECIPE_TEXT = {
 ELEMENT_OF = {'reed': 'aer', 'bone': 'perditio', 'obsidian': 'terra', 'blaze': 'ignis', 'ice': 'aqua', 'quartz': 'ordo'}
 for kind, cap in BRACELETS:
     L[f'item.{NS}.{kind}_bracelet'] = o(f'item.tb.bracelet.{kind}')
+    # The host names a wand from its rod id's path; a bracelet rod is virtual (no item), but the rod registry
+    # is public, so give it a name instead of printing the raw key.
+    L[f'wand.thaumaturge.rod.bracelet_{kind}'] = 'Bracelet'
     name = f'{kind}_bracelet'
     key = f'TB.Bracelet.{cap}'
     title(name, key)
@@ -120,6 +123,7 @@ def sub18(key): return old18[f'tc.research_text.{key}']
 L[f'item.{NS}.brass_bracelet'] = old18['item.tb.bracelet.brass']
 L[f'item.{NS}.wand_cap_brass'] = 'Brass Cap'                  # port-only: the original's cap was Thaumcraft 5's
 L['wand.thaumaturge.cap.brass'] = 'Brass Banded'             # port-only, in the host's style
+L['wand.thaumaturge.rod.bracelet_brass'] = 'Bracelet'        # the host names a wand from its rod id's path
 title18('brass_bracelet', 'TB.Bracelet.Brass')
 L[f'research.{NS}.brass_bracelet.stage_0'] = join(sub18('TB.Bracelet.Brass'), old18['tb.rec.bracelet.brass.page.0'])
 L[f'research.{NS}.brass_bracelet.stage_1'] = ('The brass cap is made in the arcane workbench from brass nuggets, in the shape of the gold cap. Then, in the arcane '
@@ -520,6 +524,32 @@ for up, okey, rkey, page, recipe in REVOLVER_UPGRADES:
                 + text.split('<BR>', 1)[1])
     L[f'research.{NS}.revolver_{up}.stage_0'] = rev(join(sub(f'TB.Revolver.{rkey}'), text))
     L[f'research.{NS}.revolver_{up}.stage_1'] = recipe + LEVELS
+
+# ---------------------------------------------------------------- B10: the Thaumic Relocator
+L[f'block.{NS}.relocator_push'] = o('tile.thaumicRelocator.name')
+# the original named both variants alike (one block, metadata 0 and 6); two blocks need two names (presentation, reported to the lane)
+L[f'block.{NS}.relocator_pull'] = o('tile.thaumicRelocator.name') + ' (Pull)'
+title('relocator', 'TB.Relocator')
+L[f'research.{NS}.relocator.stage_0'] = join(sub('TB.Relocator'), o('tb.rec.relocator.page.0'))
+L[f'research.{NS}.relocator.stage_1'] = ('In the arcane workbench: greatwood planks, an air, an earth and a water crystal, and Nitor make the pushing relocator; '
+                                         'Alumentum in place of Nitor makes the pulling one. A wand turns either to face the side you click (sneaking: the opposite side).')
+
+# ---- B10 part B: the Overchanting Table and the Entity Deconstructor. Where the user's answers or D3 (the text wins) change what the original text says, the
+# sentence is reworded (only the overchanter page 1, J1: one wand click, not two; the deconstructor pages are verbatim).
+L[f'block.{NS}.overchanter'] = o('tile.overchanter.name')
+L[f'block.{NS}.entity_deconstructor'] = o('tile.entityDeconstructor.name')
+title('overchanter', 'TB.Overchanter')
+L[f'research.{NS}.overchanter.stage_0'] = join(sub('TB.Overchanter'), o('tb.rec.overchanter.page.0'),
+    o('tb.rec.overchanter.page.1').replace('start the overchanting process by using your wand on the table twice', 'start the overchanting process by using your wand on the table'),
+    o('tb.rec.overchanter.page.2'))
+L[f'research.{NS}.overchanter.stage_1'] = ('An infusion: an enchanting table in the centre; around it the six primal crystal blocks, two mixed crystal blocks, two Salis Mundus '
+                                           'blocks and two thaumium blocks.')
+title('entity_deconstructor', 'TB.EntityDec')
+L[f'research.{NS}.entity_deconstructor.stage_0'] = join(sub('TB.EntityDec'), o('tb.rec.eDec.page.0'))
+L[f'research.{NS}.entity_deconstructor.stage_1'] = ('An infusion: a thaumometer in the centre; around it two light and two heavy weighted pressure plates, two knowledge '
+                                                    'fragments and two primal charms.')
+title('entity_deconstructor_adv', 'TB.EntityDecAdv')
+L[f'research.{NS}.entity_deconstructor_adv.stage_0'] = join(sub('TB.EntityDecAdv'), o('tb.rec.eDeca.page.0'), o('tb.rec.eDeca.page.1'))   # verbatim (user: the text matches the code)
 
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)

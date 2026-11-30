@@ -1,0 +1,148 @@
+{
+  "loader": "neoforge:obj",
+  "model": "thaumicbases:models/block/entity_deconstructor.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "Cube_Cube.001": true,
+    "Plane": true,
+    "Sphere": false,
+    "Sphere.001": false,
+    "Sphere.002": false,
+    "Sphere.003": false,
+    "Sphere.004": false,
+    "Sphere.005": false
+  },
+  "textures": {
+    "frame": "minecraft:block/gold_block",
+    "glass": "thaumicbases:block/entity_deconstructor_glass",
+    "particle": "minecraft:block/gold_block",
+    "s_air": "thaumicbases:block/air_crystal_block",
+    "s_fire": "thaumicbases:block/fire_crystal_block",
+    "s_water": "thaumicbases:block/water_crystal_block",
+    "s_earth": "thaumicbases:block/earth_crystal_block",
+    "s_order": "thaumicbases:block/order_crystal_block",
+    "s_entropy": "thaumicbases:block/entropy_crystal_block"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

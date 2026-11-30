@@ -1,0 +1,91 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "minecraft:enchanting_table"
+  },
+  "components": [
+    {
+      "item": "thaumicbases:air_crystal_block"
+    },
+    {
+      "item": "thaumicbases:fire_crystal_block"
+    },
+    {
+      "item": "thaumicbases:water_crystal_block"
+    },
+    {
+      "item": "thaumicbases:earth_crystal_block"
+    },
+    {
+      "item": "thaumicbases:order_crystal_block"
+    },
+    {
+      "item": "thaumicbases:entropy_crystal_block"
+    },
+    {
+      "item": "thaumicbases:mixed_crystal_block"
+    },
+    {
+      "item": "thaumicbases:mixed_crystal_block"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:metal_thaumium"
+    },
+    {
+      "item": "thaumaturge:metal_thaumium"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 16
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:overchanter",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:overchanter"
+  }
+}

@@ -271,6 +271,24 @@ public final class TBBlocks {
         }
     }
 
+    // ---- B10: the Thaumic Relocator (1.3's BlockRelocator: wood material, hardness 2.5, resistance 15 = 9.0 on 1.21's scale, wood sound)
+    public static final DeferredBlock<dev.movingcastle.thaumicbases.block.TBRelocatorBlock> RELOCATOR_PUSH = BLOCKS.register("relocator_push",
+            () -> new dev.movingcastle.thaumicbases.block.TBRelocatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.5F, 9.0F).sound(SoundType.WOOD).noOcclusion(), false));
+    public static final DeferredBlock<dev.movingcastle.thaumicbases.block.TBRelocatorBlock> RELOCATOR_PULL = BLOCKS.register("relocator_pull",
+            () -> new dev.movingcastle.thaumicbases.block.TBRelocatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.5F, 9.0F).sound(SoundType.WOOD).noOcclusion(), true));
+
+    // ---- B10 part B. Overchanter: hardness 5, resistance 5 (3.0), pickaxe of harvest level 3 (diamond), as BlockOverchanter. Deconstructor: stone material,
+    // the original set no hardness (0, instant) and no tool.
+    public static final DeferredBlock<dev.movingcastle.thaumicbases.block.TBOverchanterBlock> OVERCHANTER = BLOCKS.register("overchanter",
+            () -> new dev.movingcastle.thaumicbases.block.TBOverchanterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                    .strength(5.0F, 3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()));
+    public static final DeferredBlock<dev.movingcastle.thaumicbases.block.TBEntityDeconstructorBlock> ENTITY_DECONSTRUCTOR = BLOCKS.register(
+            "entity_deconstructor", () -> new dev.movingcastle.thaumicbases.block.TBEntityDeconstructorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE).strength(0.0F).sound(SoundType.STONE).noOcclusion()));
+
+
     private TBBlocks() {
     }
 }

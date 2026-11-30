@@ -1,0 +1,16 @@
+newmtl frame
+map_Kd #frame
+newmtl glass
+map_Kd #glass
+newmtl s_air
+map_Kd #s_air
+newmtl s_fire
+map_Kd #s_fire
+newmtl s_water
+map_Kd #s_water
+newmtl s_earth
+map_Kd #s_earth
+newmtl s_order
+map_Kd #s_order
+newmtl s_entropy
+map_Kd #s_entropy

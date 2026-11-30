@@ -1,0 +1,50 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.entity_deconstructor.title",
+  "parents": [
+    "~thaumaturge:infusion"
+  ],
+  "column": 7,
+  "row": -19,
+  "icons": [
+    "thaumicbases:entity_deconstructor"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.entity_deconstructor.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 2
+    },
+    {
+      "text": "research.thaumicbases.entity_deconstructor.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/entity_deconstructor"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

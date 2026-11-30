@@ -1,0 +1,39 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.entity_deconstructor_adv.title",
+  "parents": [
+    "thaumicbases:entity_deconstructor"
+  ],
+  "column": 9,
+  "row": -19,
+  "icons": [
+    "thaumicbases:air_crystal_block"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.entity_deconstructor_adv.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

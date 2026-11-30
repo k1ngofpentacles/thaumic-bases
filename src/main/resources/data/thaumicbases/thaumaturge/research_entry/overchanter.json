@@ -1,0 +1,68 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.overchanter.title",
+  "parents": [
+    "~thaumaturge:infusion"
+  ],
+  "column": 6,
+  "row": -20,
+  "icons": [
+    "thaumicbases:overchanter"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.overchanter.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.overchanter.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/overchanter"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}
