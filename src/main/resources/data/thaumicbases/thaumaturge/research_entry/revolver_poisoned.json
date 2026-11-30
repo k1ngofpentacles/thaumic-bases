@@ -1,0 +1,44 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.revolver_poisoned.title",
+  "parents": [
+    "thaumicbases:revolver"
+  ],
+  "column": -4,
+  "row": -25,
+  "icons": [
+    "minecraft:spider_eye"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.revolver_poisoned.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.revolver_poisoned.stage_1",
+      "recipes": [
+        "thaumicbases:revolver_upgrade/poisoned"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

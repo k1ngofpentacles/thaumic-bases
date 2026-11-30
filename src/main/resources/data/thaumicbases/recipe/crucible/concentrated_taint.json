@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:glass_bottle"
+  },
+  "research": {
+    "entry": "thaumicbases:taint_minor",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:concentrated_taint"
+  }
+}

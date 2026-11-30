@@ -1,0 +1,51 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.advanced_alchemical_furnace.title",
+  "parents": [
+    "~thaumaturge:metallurgy",
+    "~thaumaturge:essentia_smelter",
+    "~thaumaturge:bellows"
+  ],
+  "column": 7,
+  "row": 3,
+  "icons": [
+    "thaumicbases:alumentum_alchemical_furnace"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.advanced_alchemical_furnace.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.advanced_alchemical_furnace.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/alumentum_alchemical_furnace"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

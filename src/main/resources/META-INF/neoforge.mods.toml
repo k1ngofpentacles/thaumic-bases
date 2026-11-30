@@ -54,3 +54,7 @@ type = "required"
 versionRange = "[9.5.1,)"
 ordering = "AFTER"
 side = "BOTH"
+
+# B12b: the Alumentum Alchemical Furnace runs twice as fast on alumentum (a required mixin on the host smelter's private hand-off interval).
+[[mixins]]
+config = "thaumicbases.mixins.json"

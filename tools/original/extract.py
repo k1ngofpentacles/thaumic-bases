@@ -48,7 +48,9 @@ KEEP = re.compile(r'^(tc\.research_category\.THAUMICBASES|tile\.tobacco\.name|it
                   # B10: the Thaumic Relocator
                   r'tile\.thaumicRelocator\.name|tc\.research_(name|text)\.TB\.Relocator=|tb\.rec\.relocator\.|'
                   # B11 part B: the linking devices (1.3 text; the 1.8.9 file is below)
-                  r'tile\.nodeLinker\.name|tc\.research_(name|text)\.TB\.NodeLinker=|tb\.rec\.nodeLink\.|tb\.txt\.link)')
+                  r'tile\.nodeLinker\.name|tc\.research_(name|text)\.TB\.NodeLinker=|tb\.rec\.nodeLink\.|tb\.txt\.link|'
+                  # B12b: the Advanced Alchemical Furnace page (part 1); Concentrated Taint's name and three messages (part 3)
+                  r'tc\.research_(name|text)\.TB\.AdvAlc=|tb\.rec\.advAlc\.|item\.concentratedTaint\.name|tb\.txt\.(howlBelow|howlDeeper|taintDevelop)=)')
 KEEP18 = re.compile(r'^(item\.tb\.spawnerCompass\.name|tc\.research_(name|text)\.TB\.SpawnerCompass|tb\.rec\.sc\.page\.0|'
                     # B4: ukuleles, crystal clusters, brass bracelet
                     r'item\.tb\.ukulele\.\d\.name|tb\.ukulele\.type\.|item\.tb\.shardCluster\.|item\.tb\.bracelet\.brass|'

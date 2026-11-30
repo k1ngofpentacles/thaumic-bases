@@ -71,6 +71,7 @@ public final class TBItems {
     public static final DeferredItem<Item> THAUMINITE_NUGGET = ITEMS.registerSimpleItem("thauminite_nugget", new Item.Properties());
     public static final DeferredItem<Item> THAUMINITE_INGOT = ITEMS.registerSimpleItem("thauminite_ingot", new Item.Properties());
     public static final DeferredItem<BlockItem> THAUMINITE_BLOCK = ITEMS.registerSimpleBlockItem(TBBlocks.THAUMINITE_BLOCK);
+    public static final DeferredItem<BlockItem> VOID_BLOCK = ITEMS.registerSimpleBlockItem(TBBlocks.VOID_BLOCK);
     // Attribute shape as the host's thaumium tools (TTItems.java:244-260).
     public static final DeferredItem<Item> THAUMINITE_SWORD = ITEMS.registerItem("thauminite_sword",
             p -> new SwordItem(TBMaterials.TOOL, p.attributes(SwordItem.createAttributes(TBMaterials.TOOL, 3.0F, -2.4F))));
@@ -200,6 +201,10 @@ public final class TBItems {
     public static final DeferredItem<BlockItem> RELOCATOR_PULL = ITEMS.registerSimpleBlockItem(TBBlocks.RELOCATOR_PULL);
     public static final DeferredItem<BlockItem> OVERCHANTER = ITEMS.registerSimpleBlockItem(TBBlocks.OVERCHANTER);
     public static final DeferredItem<BlockItem> ENTITY_DECONSTRUCTOR = ITEMS.registerSimpleBlockItem(TBBlocks.ENTITY_DECONSTRUCTOR);
+    // ---- B12b: the Alumentum Alchemical Furnace
+    public static final DeferredItem<BlockItem> ALUMENTUM_FURNACE = ITEMS.registerSimpleBlockItem(TBBlocks.ALUMENTUM_FURNACE);
+    /** B12b part 3: the flask. Stack size 1 (TBItems.java:117 of the original). */
+    public static final DeferredItem<Item> CONCENTRATED_TAINT = ITEMS.registerItem("concentrated_taint", p -> new dev.movingcastle.thaumicbases.item.ConcentratedTaintItem(p.stacksTo(1)));
     // ---- B11: the Node Focus Manipulator and its ten foci
     public static final DeferredItem<BlockItem> NODE_MANIPULATOR = ITEMS.registerSimpleBlockItem(TBBlocks.NODE_MANIPULATOR);
     public static final DeferredItem<BlockItem> NODE_LINKER = ITEMS.registerSimpleBlockItem(TBBlocks.NODE_LINKER);
@@ -237,7 +242,7 @@ public final class TBItems {
         out.add(GREATWOOD_PIPE);
         out.add(SILVERWOOD_PIPE);
         out.addAll(TBBracelets.items());
-        out.addAll(List.of(THAUMINITE_NUGGET, THAUMINITE_INGOT, THAUMINITE_BLOCK, THAUMINITE_SWORD, THAUMINITE_PICKAXE, THAUMINITE_AXE,
+        out.addAll(List.of(THAUMINITE_NUGGET, THAUMINITE_INGOT, THAUMINITE_BLOCK, VOID_BLOCK, THAUMINITE_SWORD, THAUMINITE_PICKAXE, THAUMINITE_AXE,
                 THAUMINITE_SHOVEL, THAUMINITE_HOE, THAUMINITE_SHEARS, THAUMINITE_HELMET, THAUMINITE_CHESTPLATE, THAUMINITE_LEGGINGS,
                 THAUMINITE_BOOTS, WAND_CAP_THAUMINITE, THAUMINITE_COMPASS, WAND_CAP_BRASS));
         out.addAll(CLUSTERS.values());
@@ -251,7 +256,7 @@ public final class TBItems {
         out.addAll(SPIKES.values());
         out.addAll(List.of(BLOODY_FABRIC, BLOODY_ROBE, BLOODY_LEGGINGS, BLOODY_BOOTS, VOID_SHEARS, VOID_FLINT_AND_STEEL, CRYING_OBELISK));
         ANVILS.values().forEach(out::addAll);
-        out.addAll(List.of(THAUMIUM_WAND_ROD, VOID_WAND_ROD, THAUMIUM_STAFF_ROD, VOID_STAFF_ROD, HEROBRINES_SCYTHE, REVOLVER, RELOCATOR_PUSH, RELOCATOR_PULL, OVERCHANTER, ENTITY_DECONSTRUCTOR, NODE_MANIPULATOR, NODE_LINKER, AURA_LINKER));
+        out.addAll(List.of(THAUMIUM_WAND_ROD, VOID_WAND_ROD, THAUMIUM_STAFF_ROD, VOID_STAFF_ROD, HEROBRINES_SCYTHE, REVOLVER, RELOCATOR_PUSH, RELOCATOR_PULL, OVERCHANTER, ENTITY_DECONSTRUCTOR, NODE_MANIPULATOR, NODE_LINKER, AURA_LINKER, ALUMENTUM_FURNACE, CONCENTRATED_TAINT));
         out.addAll(NODE_FOCI.values());
         return out;
     }

@@ -24,7 +24,9 @@
       "text": "research.thaumicbases.void_tools.stage_1",
       "recipes": [
         "thaumicbases:void_shears",
-        "thaumicbases:void_flint_and_steel"
+        "thaumicbases:void_flint_and_steel",
+        "thaumicbases:void_block",
+        "thaumicbases:metal_void_from_void_block"
       ]
     }
   ],

@@ -55,6 +55,11 @@ public final class TBBlocks {
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(5.0F, 6.0F)
                     .sound(SoundType.METAL).requiresCorrectToolForDrops()));
 
+    /** B12b: the Void Block (BlockVoid: hardness 5, resistance Float.MAX_VALUE = bedrock's 3,600,000, metal, diamond pickaxe; stabiliser, sparkle). */
+    public static final DeferredBlock<dev.movingcastle.thaumicbases.block.VoidBlock> VOID_BLOCK = BLOCKS.register("void_block",
+            () -> new dev.movingcastle.thaumicbases.block.VoidBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+                    .strength(5.0F, 3600000.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
+
     // ---- B5a: decor (1.3's TBBlocks.java:56-180). Every block here has a block item (TBItems.DECOR) and is listed by id in DECOR.
     // Hardness and resistance are the original's, resistance converted to 1.21's scale (1.7.10 setResistance(r) is stored as 3r and divided
     // by 5 when it counts: r * 0.6; with no setResistance it is the hardness).
@@ -287,6 +292,12 @@ public final class TBBlocks {
     public static final DeferredBlock<dev.movingcastle.thaumicbases.block.TBEntityDeconstructorBlock> ENTITY_DECONSTRUCTOR = BLOCKS.register(
             "entity_deconstructor", () -> new dev.movingcastle.thaumicbases.block.TBEntityDeconstructorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE).strength(0.0F).sound(SoundType.STONE).noOcclusion()));
+
+    // ---- B12b: the Alumentum Alchemical Furnace, properties as the host's smelter_basic (TTBlocks.java:218-227; lit light 13)
+    public static final DeferredBlock<dev.movingcastle.thaumicbases.block.AlumentumFurnaceBlock> ALUMENTUM_FURNACE = BLOCKS.register("alumentum_alchemical_furnace",
+            () -> new dev.movingcastle.thaumicbases.block.AlumentumFurnaceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F, 20.0F)
+                    .sound(SoundType.METAL).instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
+                    .lightLevel(bs -> bs.getValue(com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockSmelter.LIT) ? 13 : 0)));
 
     // ---- B11: the Node Focus Manipulator (BlockNodeManipulator: stone material, hardness 1)
     public static final DeferredBlock<dev.movingcastle.thaumicbases.block.TBNodeManipulatorBlock> NODE_MANIPULATOR = BLOCKS.register("node_manipulator",

@@ -5,7 +5,8 @@ import java.util.Locale;
 import net.minecraft.util.StringRepresentable;
 
 /**
- * The fifteen upgrades of Thaumaturge's Revolver (Thaumic Bases 1.3.1710.4 {@code RevolverUpgrade}; Poisoned, id 3, is dropped: decision D4).
+ * The sixteen upgrades of Thaumaturge's Revolver (Thaumic Bases 1.3.1710.4 {@code RevolverUpgrade}; Poisoned, id 3, is back since B12b: Q6 A). Saved
+ * data keys on the string id, never the ordinal.
  * Max level and instability per level are the original's numbers (design section 3). The conflict table is the original's
  * {@code initConflictingMappings}, symmetric.
  */
@@ -13,6 +14,7 @@ public enum RevolverUpgrade implements StringRepresentable {
     POWER("power", 5, 2),
     ACCURACY("accuracy", 3, 1),
     SILVER("silver", 5, 3),
+    POISONED("poisoned", 3, 1),
     BANE_OF_ARTHROPODS("bane_of_arthropods", 5, 3),
     BANE_OF_ELDRITCH("bane_of_eldritch", 5, 3),
     PIERCING("piercing", 1, 12),
@@ -32,8 +34,8 @@ public enum RevolverUpgrade implements StringRepresentable {
     private static final RevolverUpgrade[] DAMAGE_GROUP = {POWER, SILVER, BANE_OF_ARTHROPODS, BANE_OF_ELDRITCH, DUELING, ELDRITCH};
     /** Accuracy, speed and efficiency refuse each other. */
     private static final RevolverUpgrade[] AIM_GROUP = {ACCURACY, SPEED, EFFICIENCY};
-    /** Primal, tainted and knowledge refuse each other (the original's group had Poisoned too). */
-    private static final RevolverUpgrade[] ODD_GROUP = {PRIMAL, TAINTED, KNOWLEDGE};
+    /** Primal, tainted, knowledge and poisoned refuse each other (the original's {@code poisoned.addConflict(primal, tainted, knowledge)}, symmetric). */
+    private static final RevolverUpgrade[] ODD_GROUP = {PRIMAL, TAINTED, KNOWLEDGE, POISONED};
     private static final RevolverUpgrade[][] GROUPS = {DAMAGE_GROUP, AIM_GROUP, ODD_GROUP};
 
     public final String id;

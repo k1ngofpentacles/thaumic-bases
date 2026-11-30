@@ -1,0 +1,6 @@
+{
+  "parent": "thaumicbases:block/alumentum_furnace_off",
+  "textures": {
+    "north": "thaumicbases:block/alumentum_furnace_front_on"
+  }
+}

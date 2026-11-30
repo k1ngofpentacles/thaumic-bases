@@ -1,0 +1,39 @@
+{
+  "type": "thaumicbases:revolver_upgrade",
+  "upgrade": "poisoned",
+  "components": [
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "minecraft:poisonous_potato"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "thaumicbases:revolver"
+  },
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:revolver_poisoned",
+    "stage": 1
+  }
+}

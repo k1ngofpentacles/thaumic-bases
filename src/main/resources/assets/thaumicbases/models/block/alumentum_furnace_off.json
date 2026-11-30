@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/furnace_top",
+    "east": "thaumicbases:block/alumentum_furnace_side",
+    "north": "thaumicbases:block/alumentum_furnace_front_off",
+    "particle": "thaumicbases:block/alumentum_furnace_side",
+    "south": "thaumicbases:block/alumentum_furnace_side",
+    "up": "thaumaturge:block/smelter_top",
+    "west": "thaumicbases:block/alumentum_furnace_side"
+  }
+}

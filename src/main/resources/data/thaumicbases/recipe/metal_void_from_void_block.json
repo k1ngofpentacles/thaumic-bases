@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "thaumicbases:void_block"
+    }
+  ],
+  "result": {
+    "id": "thaumaturge:metal_void",
+    "count": 1
+  }
+}

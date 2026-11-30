@@ -110,6 +110,12 @@ UPGRADES = {
                  (-9, -19), al(('order', 8), ('mechanism', 8), ('senses', 4)), 0),
     'silver': ('Silver', 'SILVER', 0, al(('death', 8), ('beast', 8), ('undead', 8)),
                [SM, it('quicksilver'), SILVER_OR_CHARM, it('quicksilver'), SM], (-6, -24), al(('death', 8), ('undead', 8)), 0),
+    # B12b Q6 A: Poisoned has no recipe, research, text or icon in the original; this is ours. The recipe (user kept it, 2026-11-30): revolver + 2 spider eyes, 2 fermented
+    # spider eyes, a poisonous potato; mortuus 16, vitium 8; instability 1 (the upgrade's own per-level number); research cell and note aspects are ours; no original icon
+    # (icon key None: the research icon is the spider eye item).
+    'poisoned': ('Poisoned', None, 1, al(('death', 16), ('taint', 8)),
+                 [it('minecraft:spider_eye')] * 2 + [it('minecraft:fermented_spider_eye')] * 2 + [it('minecraft:poisonous_potato')], (-4, -25),
+                 al(('death', 8), ('taint', 4)), 0),
     'bane_of_arthropods': ('Atropods', 'BANE_OF_ATROPODS', 1, al(('death', 8), ('beast', 8), ('cloth', 8)),
                            [it('minecraft:spider_eye')] * 2 + [it('minecraft:fermented_spider_eye'), SM], (-9, -20),
                            al(('death', 8), ('beast', 8), ('cloth', 4)), 0),
@@ -174,6 +180,8 @@ def box_down(src, dst, size=32):
 
 
 for up, spec in UPGRADES.items():
+    if spec[1] is None:
+        continue
     box_down(os.path.join(GAD, 'textures/thaumonomicon/revolver', spec[1] + '.png'), f'research/revolver/{up}.png')
 
 # ---------------------------------------------------------------- research (the original's cells; concealed -> hidden, special -> spiky)
@@ -181,7 +189,7 @@ entry('revolver', -6, -21, R('revolver'), [f'~{T}:infusion'], al(('weapon', 5), 
       [R('infusion/revolver')], complexity=3, meta=['hidden'])
 for up, (_k, _icon, _tc4, _pairs, _comps, cell, notes, warp) in UPGRADES.items():
     recipes = [R(f'revolver_upgrade/{up}')]
-    entry(f'revolver_{up}', cell[0], cell[1], ICON(up), [R('revolver')], notes, recipes, warp=warp, complexity=1,
+    entry(f'revolver_{up}', cell[0], cell[1], ICON(up) if _icon else 'minecraft:spider_eye', [R('revolver')], notes, recipes, warp=warp, complexity=1,
           meta=['hidden', 'spiky'] if up == 'primal' else ['hidden'])
 # Piercing's recipe needs Concilium's arrows, so the entry carries the same condition (B4's pattern for Create)
 _p = r(f'data/{NS}/thaumaturge/research_entry/revolver_piercing.json')

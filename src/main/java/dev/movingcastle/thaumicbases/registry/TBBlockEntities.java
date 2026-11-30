@@ -40,6 +40,11 @@ public final class TBBlockEntities {
             TYPES.register("aura_linker", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumicbases.block.entity.AuraLinkerBlockEntity::new,
                     TBBlocks.AURA_LINKER.get()).build(null));
 
+    /** B12b: the Alumentum Alchemical Furnace (a host smelter block entity under our own type). */
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumicbases.block.entity.AlumentumFurnaceBlockEntity>> ALUMENTUM_FURNACE =
+            TYPES.register("alumentum_alchemical_furnace", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumicbases.block.entity.AlumentumFurnaceBlockEntity::new,
+                    TBBlocks.ALUMENTUM_FURNACE.get()).build(null));
+
     private TBBlockEntities() {
     }
 }

@@ -51,6 +51,8 @@
     "thaumicbases:entity_deconstructor",
     "thaumicbases:node_manipulator",
     "thaumicbases:node_linker",
-    "thaumicbases:aura_linker"
+    "thaumicbases:aura_linker",
+    "thaumicbases:alumentum_alchemical_furnace",
+    "thaumicbases:void_block"
   ]
 }

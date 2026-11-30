@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": {
+    "thaumicbases:alumentum_alchemical_furnace": {
+      "smelt_interval": 15,
+      "efficiency": 0.8
+    }
+  }
+}

@@ -288,7 +288,7 @@ entry('bloody_robes', 8, -8, R('bloody_robe'), [R('iron_spikes')], al(('hunger',
 # F5 (user): the void shears and flint and steel have their own entry (the original glued their pages onto TC4's Void Metal entry). The aspects
 # are TC4 VOIDMETAL's own (ConfigResearch.java:2980), the cell is the user's (14, 3).
 entry('void_tools', 14, 3, R('void_shears'), [f'~{T}:base_eldritch'], al(('metal', 3), ('eldritch', 3), ('darkness', 3), ('void', 5)),
-      [R('void_shears'), R('void_flint_and_steel')], complexity=2, meta=['hidden'])
+      [R('void_shears'), R('void_flint_and_steel'), R('void_block'), R('metal_void_from_void_block')], complexity=2, meta=['hidden'])
 entry('crying_obelisk', 6, -18, R('crying_obelisk'), [f'~{INFUSION_ENTRY}'], al(('travel', 8), ('life', 8), ('soul', 8)), [R('infusion/crying_obelisk')],
       warp=1, complexity=2, meta=['hidden'])
 
@@ -411,8 +411,8 @@ for staff, rod, cost in (('thaumium_staff_rod', 'thaumium_wand_rod', 15), ('void
 # the anvils
 arcane_shaped('thaumium_anvil', 'thaumium_anvil', ['###', ' $ ', '$$$'], {'#': METAL_THAUMIUM, '$': it('ingot_thaumium')}, [(p, 25) for p in PRIMALS],
               'thaumium_anvil')
-# PROVISIONAL(recipes): the original's five Void Blocks are the host's void metal block (D4 leaves our own out); the catalyst is any thaumium anvil
-infusion('void_anvil', 'void_anvil', al(('craft', 32), ('tool', 24), ('weapon', 24), ('order', 48)), {'tag': f'{NS}:thaumium_anvils'}, [METAL_VOID] * 5, 3,
+# B12b Q5 A: the original's five Void Blocks are our own void_block again; the catalyst is any thaumium anvil
+infusion('void_anvil', 'void_anvil', al(('craft', 32), ('tool', 24), ('weapon', 24), ('order', 48)), {'tag': f'{NS}:thaumium_anvils'}, [it(R('void_block'))] * 5, 3,
          'void_anvil')
 # the scythe: a void hoe with a nether star, two buckets of liquid death and the host's primal staff core (TC4's itemWandRod:100)
 infusion('herobrines_scythe', 'herobrines_scythe', al(('weapon', 128), ('energy', 64), ('aura', 12), ('eldritch', 32), ('death', 64)), it('void_hoe'),

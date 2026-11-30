@@ -47,6 +47,7 @@ public final class ThaumicBases {
         TBRods.RODS.register(modBus);
         TBMenus.MENUS.register(modBus);
         TBDataComponents.COMPONENTS.register(modBus);
+        dev.movingcastle.thaumicbases.registry.TBAttachments.ATTACHMENTS.register(modBus);
         TBSounds.SOUNDS.register(modBus);
         TBEnchantInfusion.SERIALIZERS.register(modBus);
         dev.movingcastle.thaumicbases.revolver.RevolverUpgradeRecipe.SERIALIZERS.register(modBus);

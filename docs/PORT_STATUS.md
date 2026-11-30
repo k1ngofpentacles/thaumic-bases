@@ -1,3 +1,9 @@
+## B12b (0.12.0)
+
+- Part 1, Alumentum Alchemical Furnace (Q2 A, Q3 A): a host-smelter block and block entity of our own (`block/AlumentumFurnaceBlock`, `block/entity/AlumentumFurnaceBlockEntity`), basic stats from the data map, hand-off interval 6 on alumentum (module's first mixin, `mixin/SmelterHandOverMixin`), 15 without; arcane recipe and research `advanced_alchemical_furnace` at (7, 3); generator `tools/gen_b12b.py`; tests `BasesB12bTests` (batch `bases_b12b_`); not tested in game.
+- Part 2, Void Block and Poisoned (Q5 A, Q6 A): `block/VoidBlock` (`thaumicbases:void_block`, "Stabilised Void Block": hardness 5, bedrock resistance, diamond pickaxe, `AltarStabiliser`, sparkle), 1:1 shapeless swaps with the host `metal_void` (listed on `void_tools`), the void anvil takes five of them again; upgrade `POISONED` (max 3, instability 1, conflicts primal/tainted/knowledge; Poison II for 200 ticks on a hit, `BulletTrace.afterHit`) with a `PROVISIONAL(Q6)` upgrade infusion and research `revolver_poisoned`; the revolver has 16 upgrades; generators `gen_b12b.py` (block), `gen_b9.py` (upgrade); tests `BasesB12bTests`; not tested in game.
+- Part 3, Concentrated Taint (Q4 A): `item/ConcentratedTaintItem` (`thaumicbases:concentrated_taint`, stack 1: block use taints a node or 100 tries in the 16x16 at +0..15 with host biome `tainted_lands` and `taint_fibre`; mob use Flux Taint 200 ticks amp 1, a player drops its armour; drunk with research `taint_minor` it kills below full health, else HP 1, five effects and warp by depth), `registry/TBAttachments.TAINT_PROGRESS` (boolean player attachment, nothing reads it, as the original), crucible recipe (`PROVISIONAL(Q4)` in `gen_b12b.py`) and research `taint_minor` at (14, 4) under host `bottle_taint` (page text ours); tests `BasesB12bTests` (`bases_b12b_taint_*`); not tested in game.
+
 ## B12a (0.11.2)
 
 - Drain focus (decision Q1 A): one `mode` setting 1..3 (Water, Aquatic, Netheric); the separate `aquatic` setting is gone. Aquatic = crystals, Netheric = water and lava.
@@ -39,7 +45,7 @@ deconstructor's GUI icon. 0.10.0 (deployed briefly, archived) carried a half-bui
 Design `../../docs/design/tb-b9-design.md` (the user's answers H1 Efficiency as coded with the install order fixed, H1b cost doubles per
 level, H2 Silver hits undead, Witchery demons, vampires, werewolf mobs and werewolf players (level > 0, by reflection), H3 Primal reach 900
 blocks). The revolver, jar ammo of aversio, the bullet (shatters glass and plants, 14 damage), 15 upgrades by the `thaumicbases:revolver_upgrade`
-infusion (no Poisoned: D4), 16 research entries. Look: the original OBJ and textures; hold, aim (sneak) and the recoil kick by the chief's Fable
+infusion (Poisoned came back in B12b: Q6 A), 16 research entries. Look: the original OBJ and textures; hold, aim (sneak) and the recoil kick by the chief's Fable
 agent on the Sonnet builder's code, approved by the user. Recipe substitutions (`PROVISIONAL(recipes)` in `tools/gen_b9.py`): the bone bow -> a
 bow; the fire focus -> a blank `focus_1`; Silver's middle slot takes a silver ingot or a primal charm (`SILVER_OR_CHARM`); Piercing loads only
 with Thaumic Concilium (its primal arrows). Text: "Telum" -> "Aversio", "Atropods" -> "Arthropods", the Efficiency and cost lines reworded.

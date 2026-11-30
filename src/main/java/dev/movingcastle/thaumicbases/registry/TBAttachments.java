@@ -1,0 +1,23 @@
+package dev.movingcastle.thaumicbases.registry;
+
+import com.mojang.serialization.Codec;
+import dev.movingcastle.thaumicbases.ThaumicBases;
+import java.util.function.Supplier;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/** Player data attachments (B12b). */
+public final class TBAttachments {
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ThaumicBases.MODID);
+
+    /**
+     * The original's {@code TB.TaintProgress} marker (ItemConcentratedTaint.java:146-147): set once when Concentrated Taint is drunk at full health in the
+     * Nether, at or below the depth line. <b>Nothing reads it</b>, as in the original (which registers no research of that name either).
+     */
+    public static final Supplier<AttachmentType<Boolean>> TAINT_PROGRESS = ATTACHMENTS.register("taint_progress",
+            () -> AttachmentType.builder(() -> Boolean.FALSE).serialize(Codec.BOOL).copyOnDeath().build());
+
+    private TBAttachments() {
+    }
+}

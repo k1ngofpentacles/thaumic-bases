@@ -5,19 +5,19 @@
   },
   "components": [
     {
-      "item": "thaumaturge:metal_void"
+      "item": "thaumicbases:void_block"
     },
     {
-      "item": "thaumaturge:metal_void"
+      "item": "thaumicbases:void_block"
     },
     {
-      "item": "thaumaturge:metal_void"
+      "item": "thaumicbases:void_block"
     },
     {
-      "item": "thaumaturge:metal_void"
+      "item": "thaumicbases:void_block"
     },
     {
-      "item": "thaumaturge:metal_void"
+      "item": "thaumicbases:void_block"
     }
   ],
   "aspects": [

@@ -1,0 +1,42 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "# #",
+    "#@#",
+    "$$$"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "@": {
+      "item": "thaumaturge:smelter_basic"
+    },
+    "$": {
+      "item": "thaumaturge:bellows"
+    }
+  },
+  "vis": 50,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumicbases:advanced_alchemical_furnace",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:alumentum_alchemical_furnace"
+  }
+}

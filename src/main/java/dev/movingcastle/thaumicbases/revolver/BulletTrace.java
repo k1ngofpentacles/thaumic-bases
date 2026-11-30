@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -140,13 +141,20 @@ public final class BulletTrace {
         afterHit(level, shooter, upgrades, target);
     }
 
+    /** Poisoned: Poison II for 10 seconds on every hit (the original, RevolverUpgrade.afterhit:192-194). */
+    public static final int POISONED_TICKS = 200;
+
     /**
-     * After-hits: Tainted 10% Taint Poison II for 200 ticks (the host's Flux Taint); Knowledge on a kill, chance {@code 1/max(1, 7 - level)}: one pool
+     * After-hits: Tainted 10% Taint Poison II for 200 ticks (the host's Flux Taint); Poisoned always Poison II for 200 ticks (not scaled by level);
+     * Knowledge on a kill, chance {@code 1/max(1, 7 - level)}: one pool
      * point for each of the mob's aspects, stopping with 50% after each (Elder Wisdom's core, {@link TBEnchantmentEffects#elderKnowledge}).
      */
     public static void afterHit(ServerLevel level, LivingEntity shooter, Map<RevolverUpgrade, Integer> upgrades, LivingEntity target) {
         if (upgrades.containsKey(RevolverUpgrade.TAINTED) && level.random.nextDouble() <= 0.1D) {
             target.addEffect(new MobEffectInstance(TTMobEffects.FLUX_TAINT, TBEnchantmentEffects.TAINT_POISON_TICKS, 1, true, true));
+        }
+        if (upgrades.containsKey(RevolverUpgrade.POISONED)) {
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, POISONED_TICKS, 1, true, true));   // the original: 200 ticks, amplifier 1, not scaled by level
         }
         int knowledge = upgrades.getOrDefault(RevolverUpgrade.KNOWLEDGE, 0);
         if (knowledge > 0 && target.isDeadOrDying() && shooter instanceof ServerPlayer player) {

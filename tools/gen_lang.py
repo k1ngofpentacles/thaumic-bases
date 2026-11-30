@@ -342,7 +342,8 @@ L[f'research.{NS}.void_tools.title'] = 'Void Tools'
 L[f'research.{NS}.void_tools.stage_0'] = ('Void metal does not wear as other metal does. Shears and a flint and steel made of it mend themselves while I '
                                           'carry them, a little each second, though each carries a point of warp.')
 L[f'research.{NS}.void_tools.stage_1'] = ('At the crafting table: two void ingots set diagonally make the shears; a void ingot and a piece of flint, also '
-                                          'set diagonally, make the flint and steel.')
+                                          'set diagonally, make the flint and steel. A block of void metal and a Stabilised Void Block change into one another at '
+                                          'the crafting table; the Stabilised one holds an infusion altar steady.')
 
 # ---------------------------------------------------------------- B7 part B: the anvils, the thaumium and void wand rods and staffs, the scythe
 for k, orig in (('thaumium', 'thaumicAnvil'), ('void', 'voidAnvil')):
@@ -523,6 +524,16 @@ for up, okey, rkey, page, recipe in REVOLVER_UPGRADES:
                 + text.split('<BR>', 1)[1])
     L[f'research.{NS}.revolver_{up}.stage_0'] = rev(join(sub(f'TB.Revolver.{rkey}'), text))
     L[f'research.{NS}.revolver_{up}.stage_1'] = recipe + LEVELS
+# B12b Q6 A: Poisoned. The name is the original's (revolverUpgrade.POISONED.name); the original has no research text, so the page is the port's own.
+L[f'item.{NS}.revolver.upgrade.poisoned'] = rev(o('revolverUpgrade.POISONED.name'))
+L[f'research.{NS}.revolver_poisoned.title'] = 'Poisoned'
+L[f'research.{NS}.revolver_poisoned.stage_0'] = ('Venom is a kind of death that works slowly. Rubbed into the lead and the powder, it should leave a mark on whatever the revolver '
+                                                 'hits, and the creature will go on suffering after the shot. It is no friend of the stranger and wilder upgrades, and '
+                                                 'will not stay beside them.')
+L[f'research.{NS}.revolver_poisoned.stage_1'] = ('An infusion on the revolver: two spider eyes, two fermented spider eyes and a poisonous potato around it. Every hit '
+                                                 'poisons the target for ten seconds, whatever the level.' + LEVELS)
+# B12b: the Void Block (the host names its own block "Void Metal Block", so ours is told apart) and its two crafting swaps
+L[f'block.{NS}.void_block'] = 'Stabilised Void Block'
 
 # ---------------------------------------------------------------- B10: the Thaumic Relocator
 L[f'block.{NS}.relocator_push'] = o('tile.thaumicRelocator.name')
@@ -587,6 +598,30 @@ L[f'research.{NS}.aura_linker.title'] = old18['tc.research_name.TB.NodeLinker']
 L[f'research.{NS}.aura_linker.stage_0'] = join(old18['tc.research_text.TB.NodeLinker'], *[old18[f'tb.rec.nodeLink.page.{i}'] for i in range(3)])
 L[f'research.{NS}.aura_linker.stage_1'] = ('An arcane workbench recipe: an arcane workbench charger in each upper corner around a primal charm; below it two obsidian '
                                            'totems and an alumentum; at the bottom two more obsidian totems and obsidian.')
+
+# ---- B12b: the Alumentum Alchemical Furnace (Q3 A: the name differs from the original's "Advanced Alchemical Furnace", which the host's multiblock owns;
+# the research text is the original's TB.AdvAlc page, unchanged; the subtitle is the original's)
+L[f'block.{NS}.alumentum_alchemical_furnace'] = 'Alumentum Alchemical Furnace'
+L[f'research.{NS}.advanced_alchemical_furnace.title'] = 'Alumentum Alchemical Furnace'
+L[f'research.{NS}.advanced_alchemical_furnace.stage_0'] = join(sub('TB.AdvAlc'), o('tb.rec.advAlc.page.0'))
+L[f'research.{NS}.advanced_alchemical_furnace.stage_1'] = ('In the arcane workbench: four thaumium ingots, an essentia smelter and three arcane bellows. '
+                                                          'It smelts at the basic smelter\'s efficiency; burning alumentum doubles its pace.')
+
+# ---- B12b part 3: Concentrated Taint. Item name and the three messages are the original's (tb.txt.*, namespaced message.thaumicbases.*).
+# The original has NO text for TB.TaintMinor (tb.rec.minorTaint.page.0 is missing from its lang), so the page below is written for the port (ours, not
+# the original's; CREDITS.md); the subtitle is the user's wording too. Stage 1 is the recipe line (numbers in gen_b12b.py).
+L[f'item.{NS}.concentrated_taint'] = o('item.concentratedTaint.name')
+L[f'message.{NS}.howl_below'] = o('tb.txt.howlBelow')
+L[f'message.{NS}.howl_deeper'] = o('tb.txt.howlDeeper')
+L[f'message.{NS}.taint_develop'] = o('tb.txt.taintDevelop')
+L[f'research.{NS}.taint_minor.title'] = 'Concentrated Taint'
+L[f'research.{NS}.taint_minor.stage_0'] = join('A flask of the plague',
+    'Boil enough Vitium down in the crucible and a single flask holds more taint than a whole blighted grove. Poured out on the ground, '
+    'it sends taint fibres through the land around you and turns it into tainted lands; poured into an aura node, it taints the node. '
+    'Pressed on a creature, it poisons it with taint, and a person so treated tears off their armour in panic. Drinking it is another '
+    'matter. Only one in perfect health survives the draught, and barely; what it does to the mind seems to depend on how deep in the '
+    'world it is drunk.')
+L[f'research.{NS}.taint_minor.stage_1'] = 'In the crucible: a glass bottle in a cauldron holding 32 vitium and 16 alienis.'
 
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
