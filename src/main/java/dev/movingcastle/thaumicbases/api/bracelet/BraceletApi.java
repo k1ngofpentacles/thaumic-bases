@@ -29,7 +29,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class BraceletApi {
     private static final ResourceLocation ROD_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/model/wand_rod_greatwood.png");
+            ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/models/wand_rod_greatwood.png");
     private static final Map<BraceletKind, Entry> KINDS = Collections.synchronizedMap(new LinkedHashMap<>());
     private static final List<BraceletStance> STANCES = new CopyOnWriteArrayList<>();
     private static final List<BraceletCastGate> GATES = new CopyOnWriteArrayList<>();
