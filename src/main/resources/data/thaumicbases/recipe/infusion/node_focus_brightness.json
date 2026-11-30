@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:primordial_pearl"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:lamp_growth"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:cinderpearl"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:lamp_growth"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:cinderpearl"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 256
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 256
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:node_focus_brightness",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:node_focus_brightness"
+  }
+}

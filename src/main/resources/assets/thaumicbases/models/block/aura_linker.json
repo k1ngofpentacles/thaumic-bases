@@ -1,0 +1,10 @@
+{
+  "loader": "neoforge:obj",
+  "model": "thaumicbases:models/block/node_linker.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "textures": {
+    "main": "thaumicbases:block/aura_linker",
+    "particle": "thaumicbases:block/aura_linker"
+  }
+}

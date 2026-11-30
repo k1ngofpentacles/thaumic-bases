@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.node_focus_purity.title",
+  "parents": [
+    "thaumicbases:node_manipulator"
+  ],
+  "column": 3,
+  "row": -27,
+  "icons": [
+    "thaumicbases:node_focus_purity"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.node_focus_purity.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.node_focus_purity.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/node_focus_purity"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

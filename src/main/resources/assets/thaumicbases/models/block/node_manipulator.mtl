@@ -1,0 +1,4 @@
+newmtl foci
+map_Kd #foci
+newmtl main
+map_Kd #main

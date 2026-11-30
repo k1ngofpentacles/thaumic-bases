@@ -48,6 +48,9 @@
     "thaumicbases:chipped_void_anvil",
     "thaumicbases:damaged_void_anvil",
     "thaumicbases:overchanter",
-    "thaumicbases:entity_deconstructor"
+    "thaumicbases:entity_deconstructor",
+    "thaumicbases:node_manipulator",
+    "thaumicbases:node_linker",
+    "thaumicbases:aura_linker"
   ]
 }

@@ -26,7 +26,7 @@ w(f'data/{NS}/thaumaturge/research_category/thaumicbases.json', {
 })
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAMES = ['gen_b1.py', 'gen_b2.py', 'gen_b3.py', 'gen_b4.py', 'gen_b5.py', 'gen_b5b.py', 'gen_b6.py', 'gen_b7.py', 'gen_b8.py', 'gen_b9.py', 'gen_b10.py', 'gen_b10b.py', 'gen_lang.py']
+NAMES = ['gen_b1.py', 'gen_b2.py', 'gen_b3.py', 'gen_b4.py', 'gen_b5.py', 'gen_b5b.py', 'gen_b6.py', 'gen_b7.py', 'gen_b8.py', 'gen_b9.py', 'gen_b10.py', 'gen_b10b.py', 'gen_b11.py', 'gen_b11b.py', 'gen_lang.py']
 for name in NAMES:
     print('==', name, flush=True)
     rc = subprocess.run([sys.executable, '-I', os.path.join(HERE, name)]).returncode

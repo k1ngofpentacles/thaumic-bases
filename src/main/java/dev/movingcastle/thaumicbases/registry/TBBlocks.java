@@ -288,6 +288,18 @@ public final class TBBlocks {
             "entity_deconstructor", () -> new dev.movingcastle.thaumicbases.block.TBEntityDeconstructorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE).strength(0.0F).sound(SoundType.STONE).noOcclusion()));
 
+    // ---- B11: the Node Focus Manipulator (BlockNodeManipulator: stone material, hardness 1)
+    public static final DeferredBlock<dev.movingcastle.thaumicbases.block.TBNodeManipulatorBlock> NODE_MANIPULATOR = BLOCKS.register("node_manipulator",
+            () -> new dev.movingcastle.thaumicbases.block.TBNodeManipulatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                    .strength(1.0F).sound(SoundType.STONE).noOcclusion()));
+
+    // ---- B11 part B: the Node Linking Device (1.3) and the Aura Linking Device (1.8.9); BlockNodeLinker: stone, hardness 1, not opaque
+    public static final DeferredBlock<dev.movingcastle.thaumicbases.block.TBNodeLinkerBlock> NODE_LINKER = BLOCKS.register("node_linker",
+            () -> new dev.movingcastle.thaumicbases.block.TBNodeLinkerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                    .strength(1.0F).sound(SoundType.STONE).noOcclusion()));
+    public static final DeferredBlock<dev.movingcastle.thaumicbases.block.TBAuraLinkerBlock> AURA_LINKER = BLOCKS.register("aura_linker",
+            () -> new dev.movingcastle.thaumicbases.block.TBAuraLinkerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                    .strength(1.0F).sound(SoundType.STONE).noOcclusion()));
 
     private TBBlocks() {
     }

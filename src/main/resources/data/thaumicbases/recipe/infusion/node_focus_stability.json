@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
+  "components": [
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:mirrored_glass"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumicbases:mixed_crystal_block"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:mirrored_glass"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumicbases:mixed_crystal_block"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 16
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:node_focus_stability",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:node_focus_stability"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_base"
+      }
+    },
+    {
+      "when": {
+        "focus": "1"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_brightness"
+      }
+    },
+    {
+      "when": {
+        "focus": "2"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_destruction"
+      }
+    },
+    {
+      "when": {
+        "focus": "3"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_efficiency"
+      }
+    },
+    {
+      "when": {
+        "focus": "4"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_hunger"
+      }
+    },
+    {
+      "when": {
+        "focus": "5"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_instability"
+      }
+    },
+    {
+      "when": {
+        "focus": "6"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_purity"
+      }
+    },
+    {
+      "when": {
+        "focus": "7"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_sinister"
+      }
+    },
+    {
+      "when": {
+        "focus": "8"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_speed"
+      }
+    },
+    {
+      "when": {
+        "focus": "9"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_stability"
+      }
+    },
+    {
+      "when": {
+        "focus": "10"
+      },
+      "apply": {
+        "model": "thaumicbases:block/node_manipulator_focus_taint"
+      }
+    }
+  ]
+}

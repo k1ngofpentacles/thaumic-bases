@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.node_focus_taint.title",
+  "parents": [
+    "thaumicbases:node_manipulator"
+  ],
+  "column": 0,
+  "row": -31,
+  "icons": [
+    "thaumicbases:node_focus_taint"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.node_focus_taint.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.node_focus_taint.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/node_focus_taint"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.node_manipulator.title",
+  "parents": [
+    "~thaumaturge:infusion",
+    "~thaumaturge:node_stabilizer_advanced",
+    "~thaumaturge:vis_relay"
+  ],
+  "column": 0,
+  "row": -25,
+  "icons": [
+    "thaumicbases:node_manipulator"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.node_manipulator.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ],
+      "warp": 1
+    },
+    {
+      "text": "research.thaumicbases.node_manipulator.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/node_manipulator"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

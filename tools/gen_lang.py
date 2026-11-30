@@ -551,6 +551,44 @@ L[f'research.{NS}.entity_deconstructor.stage_1'] = ('An infusion: a thaumometer 
 title('entity_deconstructor_adv', 'TB.EntityDecAdv')
 L[f'research.{NS}.entity_deconstructor_adv.stage_0'] = join(sub('TB.EntityDecAdv'), o('tb.rec.eDeca.page.0'), o('tb.rec.eDeca.page.1'))   # verbatim (user: the text matches the code)
 
+# ---- B11 part A: the Node Focus Manipulator (D11: "Node Focus Manipulator") and its ten foci
+L[f'block.{NS}.node_manipulator'] = 'Node Focus Manipulator'
+title('node_manipulator', 'TB.NodeMan')
+L[f'research.{NS}.node_manipulator.stage_0'] = join(sub('TB.NodeMan'), *[o(f'tb.rec.nodeMan.page.{i}') for i in range(4)])
+L[f'research.{NS}.node_manipulator.stage_1'] = ('An infusion: a node transducer in the centre; around it two advanced node stabilizers, two magic mirrors, two essentia mirrors, '
+                                                'two flux scrubbers and two Salis Mundus blocks.')
+B11_FOCI = [   # (id, original name key, research key, page key, the port's recipe line)
+    ('brightness', 'brightness', 'Bright', 'bright', 'An infusion: a primordial pearl in the centre; around it two lamps of growth, four Salis Mundus and two cinderpearls.'),
+    ('destruction', 'destruction', 'Destr', 'destr', 'An infusion: a primal charm in the centre; around it two amber, two tainted crystal blocks, two essentia crystalizers and two wand foci.'),
+    ('efficiency', 'efficiency', 'Efficiency', 'efficiency', 'An infusion: a primal charm in the centre; around it four balanced shards and four Salis Mundus blocks.'),
+    ('hunger', 'hunger', 'Hunger', 'hunger', 'An infusion: a primal charm in the centre; around it four Salis Mundus, two thaumometers and two node transducers.'),
+    ('instability', 'instability', 'Unstable', 'unstable', 'An infusion: a primal charm in the centre; around it four ender pearls and four entropy crystal blocks.'),
+    ('purity', 'purity', 'Purity', 'pure', 'An infusion: a primal charm in the centre; around it a silverwood sapling, two ethereal blooms, two silverwood logs, two shimmerleaf and a silverwood leaves.'),
+    ('sinister', 'sinister', 'Sinister', 'sinister', 'An infusion: a primal charm in the centre; around it two essentia crystals, two tainted crystal blocks, two pech wands and two mixed crystal blocks.'),
+    ('speed', 'speed', 'Speed', 'speed', 'An infusion: a primal charm in the centre; around it four mixed crystal blocks and four Salis Mundus blocks.'),
+    ('stability', 'stability', 'Stability', 'stability', 'An infusion: a primal charm in the centre; around it four Salis Mundus blocks, two mirrored glass and two mixed crystal blocks.'),
+    ('taint', 'taint', 'Taint', 'taint', 'An infusion: a primal charm in the centre; around it two tainted goo, two taint tendrils, two tainted crystal blocks and two tainted knowledge fragments.'),
+]
+for fid, okey, rkey, page, recipe in B11_FOCI:
+    L[f'item.{NS}.node_focus_{fid}'] = o(f'item.nodeFoci.{okey}.name').replace('§e', '')   # the yellow name is the item's rarity
+    title(f'node_focus_{fid}', f'TB.NodeFoci.{rkey}')
+    L[f'research.{NS}.node_focus_{fid}.stage_0'] = join(sub(f'TB.NodeFoci.{rkey}'), o(f'tb.rec.foci.{page}.page.0'))
+    L[f'research.{NS}.node_focus_{fid}.stage_1'] = recipe
+
+# ---- B11 part B: the Node Linking Device (1.3 text) and the Aura Linking Device (1.8.9 text); "Estabilished" is fixed as the design says
+L[f'block.{NS}.node_linker'] = o('tile.nodeLinker.name')
+L[f'block.{NS}.aura_linker'] = old18['tile.nodeLinker.name']
+L[f'message.{NS}.link_started'] = o('tb.txt.linkStarted')
+L[f'message.{NS}.link_established'] = o('tb.txt.linkEstabilished').replace('Estabilished', 'Established')
+title('node_linker', 'TB.NodeLinker')
+L[f'research.{NS}.node_linker.stage_0'] = join(sub('TB.NodeLinker'), *[o(f'tb.rec.nodeLink.page.{i}') for i in range(3)])
+L[f'research.{NS}.node_linker.stage_1'] = ('An arcane workbench recipe: a vis relay on each upper corner around a primal charm; below it two arcane stone and an '
+                                           'alumentum; at the bottom two arcane bricks and obsidian.')
+L[f'research.{NS}.aura_linker.title'] = old18['tc.research_name.TB.NodeLinker']
+L[f'research.{NS}.aura_linker.stage_0'] = join(old18['tc.research_text.TB.NodeLinker'], *[old18[f'tb.rec.nodeLink.page.{i}'] for i in range(3)])
+L[f'research.{NS}.aura_linker.stage_1'] = ('An arcane workbench recipe: an arcane workbench charger in each upper corner around a primal charm; below it two obsidian '
+                                           'totems and an alumentum; at the bottom two more obsidian totems and obsidian.')
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

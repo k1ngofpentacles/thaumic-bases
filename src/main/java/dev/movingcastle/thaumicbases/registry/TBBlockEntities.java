@@ -29,6 +29,17 @@ public final class TBBlockEntities {
             TYPES.register("entity_deconstructor", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumicbases.block.entity.DeconstructorBlockEntity::new,
                     TBBlocks.ENTITY_DECONSTRUCTOR.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumicbases.block.entity.NodeManipulatorBlockEntity>> NODE_MANIPULATOR =
+            TYPES.register("node_manipulator", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumicbases.block.entity.NodeManipulatorBlockEntity::new,
+                    TBBlocks.NODE_MANIPULATOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumicbases.block.entity.NodeLinkerBlockEntity>> NODE_LINKER =
+            TYPES.register("node_linker", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumicbases.block.entity.NodeLinkerBlockEntity::new,
+                    TBBlocks.NODE_LINKER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumicbases.block.entity.AuraLinkerBlockEntity>> AURA_LINKER =
+            TYPES.register("aura_linker", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumicbases.block.entity.AuraLinkerBlockEntity::new,
+                    TBBlocks.AURA_LINKER.get()).build(null));
+
     private TBBlockEntities() {
     }
 }

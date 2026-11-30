@@ -200,6 +200,17 @@ public final class TBItems {
     public static final DeferredItem<BlockItem> RELOCATOR_PULL = ITEMS.registerSimpleBlockItem(TBBlocks.RELOCATOR_PULL);
     public static final DeferredItem<BlockItem> OVERCHANTER = ITEMS.registerSimpleBlockItem(TBBlocks.OVERCHANTER);
     public static final DeferredItem<BlockItem> ENTITY_DECONSTRUCTOR = ITEMS.registerSimpleBlockItem(TBBlocks.ENTITY_DECONSTRUCTOR);
+    // ---- B11: the Node Focus Manipulator and its ten foci
+    public static final DeferredItem<BlockItem> NODE_MANIPULATOR = ITEMS.registerSimpleBlockItem(TBBlocks.NODE_MANIPULATOR);
+    public static final DeferredItem<BlockItem> NODE_LINKER = ITEMS.registerSimpleBlockItem(TBBlocks.NODE_LINKER);
+    public static final DeferredItem<BlockItem> AURA_LINKER = ITEMS.registerSimpleBlockItem(TBBlocks.AURA_LINKER);
+    public static final Map<dev.movingcastle.thaumicbases.node.NodeFocus, DeferredItem<dev.movingcastle.thaumicbases.item.NodeFocusItem>> NODE_FOCI =
+            new EnumMap<>(dev.movingcastle.thaumicbases.node.NodeFocus.class);
+    static {
+        for (dev.movingcastle.thaumicbases.node.NodeFocus focus : dev.movingcastle.thaumicbases.node.NodeFocus.values()) {
+            NODE_FOCI.put(focus, ITEMS.registerItem("node_focus_" + focus.id(), p -> new dev.movingcastle.thaumicbases.item.NodeFocusItem(focus, p)));
+        }
+    }
 
     private static DeferredItem<Item> bloody(String id, ArmorItem.Type type) {
         return ITEMS.registerItem(id, p -> new BloodyArmorItem(TBMaterials.BLOODY, type,
@@ -240,7 +251,8 @@ public final class TBItems {
         out.addAll(SPIKES.values());
         out.addAll(List.of(BLOODY_FABRIC, BLOODY_ROBE, BLOODY_LEGGINGS, BLOODY_BOOTS, VOID_SHEARS, VOID_FLINT_AND_STEEL, CRYING_OBELISK));
         ANVILS.values().forEach(out::addAll);
-        out.addAll(List.of(THAUMIUM_WAND_ROD, VOID_WAND_ROD, THAUMIUM_STAFF_ROD, VOID_STAFF_ROD, HEROBRINES_SCYTHE, REVOLVER, RELOCATOR_PUSH, RELOCATOR_PULL, OVERCHANTER, ENTITY_DECONSTRUCTOR));
+        out.addAll(List.of(THAUMIUM_WAND_ROD, VOID_WAND_ROD, THAUMIUM_STAFF_ROD, VOID_STAFF_ROD, HEROBRINES_SCYTHE, REVOLVER, RELOCATOR_PUSH, RELOCATOR_PULL, OVERCHANTER, ENTITY_DECONSTRUCTOR, NODE_MANIPULATOR, NODE_LINKER, AURA_LINKER));
+        out.addAll(NODE_FOCI.values());
         return out;
     }
 

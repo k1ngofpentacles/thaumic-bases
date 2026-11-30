@@ -45,6 +45,10 @@ public final class TBDataComponents {
                     .persistent(net.minecraft.resources.ResourceLocation.CODEC.listOf())
                     .networkSynchronized(net.minecraft.resources.ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list())));
 
+    /** B11, the two linking devices: the receiver a wand has clicked, waiting for the transmitter click (the original's {@code linkCoordX/Y/Z} wand tags). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.core.GlobalPos>> LINK_PENDING = COMPONENTS.registerComponentType(
+            "link_pending", b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
+
     private TBDataComponents() {
     }
 }

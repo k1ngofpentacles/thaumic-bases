@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:tainted_goo"
+    },
+    {
+      "item": "thaumicbases:tainted_crystal_block"
+    },
+    {
+      "item": "thaumaturge:taint_tendril"
+    },
+    {
+      "item": "thaumicbases:tainted_fragment"
+    },
+    {
+      "item": "thaumaturge:tainted_goo"
+    },
+    {
+      "item": "thaumicbases:tainted_crystal_block"
+    },
+    {
+      "item": "thaumaturge:taint_tendril"
+    },
+    {
+      "item": "thaumicbases:tainted_fragment"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 16
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:node_focus_taint",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:node_focus_taint"
+  }
+}

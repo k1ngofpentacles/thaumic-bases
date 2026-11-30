@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:sapling_silverwood"
+    },
+    {
+      "item": "thaumaturge:ethereal_bloom"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    },
+    {
+      "item": "thaumaturge:leaves_silverwood"
+    },
+    {
+      "item": "thaumaturge:ethereal_bloom"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 64
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:node_focus_purity",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:node_focus_purity"
+  }
+}

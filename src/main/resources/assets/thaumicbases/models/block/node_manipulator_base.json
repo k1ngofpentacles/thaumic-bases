@@ -1,0 +1,19 @@
+{
+  "loader": "neoforge:obj",
+  "model": "thaumicbases:models/block/node_manipulator.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "base_Cube.001": true,
+    "handle_0_Cube.002": true,
+    "handle_1_Cube.002": true,
+    "handle_2_Cube.002": true,
+    "handle_3_Cube.002": true,
+    "foci_Cube.003": false
+  },
+  "textures": {
+    "main": "thaumicbases:block/node_manipulator_base",
+    "foci": "thaumicbases:block/node_focus_brightness",
+    "particle": "thaumicbases:block/node_manipulator_base"
+  }
+}

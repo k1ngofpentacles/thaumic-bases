@@ -48,6 +48,9 @@ public final class TBClient {
         event.registerEntityRenderer(dev.movingcastle.thaumicbases.registry.TBEntities.REVOLVER_BULLET.get(),
                 net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerBlockEntityRenderer(dev.movingcastle.thaumicbases.registry.TBBlockEntities.OVERCHANTER.get(), OverchanterRenderer::new);
+        event.registerBlockEntityRenderer(dev.movingcastle.thaumicbases.registry.TBBlockEntities.NODE_MANIPULATOR.get(), NodeManipulatorRenderer::new);
+        event.registerBlockEntityRenderer(dev.movingcastle.thaumicbases.registry.TBBlockEntities.NODE_LINKER.get(), LinkerRenderer::new);
+        event.registerBlockEntityRenderer(dev.movingcastle.thaumicbases.registry.TBBlockEntities.AURA_LINKER.get(), LinkerRenderer::new);
     }
 
     @SubscribeEvent

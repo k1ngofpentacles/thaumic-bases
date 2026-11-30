@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.node_focus_instability.title",
+  "parents": [
+    "thaumicbases:node_manipulator"
+  ],
+  "column": -2,
+  "row": -28,
+  "icons": [
+    "thaumicbases:node_focus_instability"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.node_focus_instability.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.node_focus_instability.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/node_focus_instability"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

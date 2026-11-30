@@ -1,0 +1,69 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:node_transducer"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:node_stabilizer_advanced"
+    },
+    {
+      "item": "thaumaturge:mirror"
+    },
+    {
+      "item": "thaumaturge:mirror_essentia"
+    },
+    {
+      "item": "thaumaturge:flux_scrubber"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:node_stabilizer_advanced"
+    },
+    {
+      "item": "thaumaturge:mirror"
+    },
+    {
+      "item": "thaumaturge:mirror_essentia"
+    },
+    {
+      "item": "thaumaturge:flux_scrubber"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 16
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:node_manipulator",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:node_manipulator"
+  }
+}

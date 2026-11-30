@@ -1,0 +1,52 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.node_linker.title",
+  "parents": [
+    "~thaumaturge:vis_relay"
+  ],
+  "column": 4,
+  "row": -23,
+  "icons": [
+    "thaumicbases:node_linker"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.node_linker.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.node_linker.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/node_linker"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

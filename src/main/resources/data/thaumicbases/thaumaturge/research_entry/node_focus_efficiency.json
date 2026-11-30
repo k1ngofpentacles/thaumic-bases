@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.node_focus_efficiency.title",
+  "parents": [
+    "thaumicbases:node_manipulator"
+  ],
+  "column": -1,
+  "row": -28,
+  "icons": [
+    "thaumicbases:node_focus_efficiency"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.node_focus_efficiency.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.node_focus_efficiency.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/node_focus_efficiency"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

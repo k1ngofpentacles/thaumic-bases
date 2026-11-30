@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
+  "components": [
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    },
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "thaumicbases:salis_mundus_block"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 32
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumicbases:node_focus_efficiency",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:node_focus_efficiency"
+  }
+}

@@ -46,12 +46,15 @@ KEEP = re.compile(r'^(tc\.research_category\.THAUMICBASES|tile\.tobacco\.name|it
                   r'tc\.research_(name|text)\.TB\.Foci\.(Drain|Experience|Flux|Activation)=|tb\.rec\.(drainFoci|expFoci|fluxFoci|actFoci)\.|'
                   r'tb\.foci\.(aquatic|netheric|decomposing|vaporizing|warping|crystalization|calming)\.|'
                   # B10: the Thaumic Relocator
-                  r'tile\.thaumicRelocator\.name|tc\.research_(name|text)\.TB\.Relocator=|tb\.rec\.relocator\.)')
+                  r'tile\.thaumicRelocator\.name|tc\.research_(name|text)\.TB\.Relocator=|tb\.rec\.relocator\.|'
+                  # B11 part B: the linking devices (1.3 text; the 1.8.9 file is below)
+                  r'tile\.nodeLinker\.name|tc\.research_(name|text)\.TB\.NodeLinker=|tb\.rec\.nodeLink\.|tb\.txt\.link)')
 KEEP18 = re.compile(r'^(item\.tb\.spawnerCompass\.name|tc\.research_(name|text)\.TB\.SpawnerCompass|tb\.rec\.sc\.page\.0|'
                     # B4: ukuleles, crystal clusters, brass bracelet
                     r'item\.tb\.ukulele\.\d\.name|tb\.ukulele\.type\.|item\.tb\.shardCluster\.|item\.tb\.bracelet\.brass|'
                     r'tc\.research_(name|text)\.TB\.(Clusters|Bracelet\.Brass|Ukulele)|tb\.rec\.(clusters|bracelet\.brass|ukulele)\.|'
                     # B6: the 1.8.9 wood (golden oak log, the four planks and slabs)
+                    r'tile\.nodeLinker\.name|tc\.research_(name|text)\.TB\.NodeLinker=|tb\.rec\.nodeLink\.|tb\.txt\.link|'
                     r'tile\.(goldenTreeLog|enderTreePlanks|goldenOakPlanks|peacefullTreePlanks|netherTreePlanks)\.name|tile\.tb\.woodSlab\.)')
 
 

@@ -1,0 +1,63 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "TPT",
+    "ANA",
+    "BOB"
+  ],
+  "key": {
+    "T": {
+      "item": "thaumaturge:vis_relay"
+    },
+    "P": {
+      "item": "thaumaturge:primal_charm"
+    },
+    "A": {
+      "item": "thaumaturge:stone_arcane"
+    },
+    "B": {
+      "item": "thaumaturge:stone_arcane_brick"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "N": {
+      "item": "thaumaturge:alumentum"
+    }
+  },
+  "vis": 30,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumicbases:node_linker",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:node_linker"
+  }
+}

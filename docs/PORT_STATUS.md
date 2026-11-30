@@ -1,3 +1,20 @@
+## B11 (0.11.1, nodes): 0.11.0 deployed 2026-11-30, 0.11.1 beam fix (beam age 8 so the host beam stays opaque; harness nodes need aspects), not tested in game
+
+Design `../../docs/design/tb-b11-design.md` (answers K1 the node linker drains stock first, then capacity, then the transmitter fades; K2 the Speed
+focus is 5x the host node's own regeneration; K3 the aura linker is the node linker's model in a teal tint (hue 0.48, `gen_b11b.py` `AURA_HUE`);
+K4 flux goo and gas go only into air or replaceable blocks). Node Focus Manipulator (D11 name) and ten foci: times from the original, one shared
+work counter kept across swaps, ticker only with a focus, every 20 ticks; regular nodes only (energized refused). Speed mirrors the host's private
+`handleFeeding` (4 extra refills per host interval, 3 chunk vis each, flux for a tainted node). Fixes (D3): Destruction drains the node per orb and
+removes the node at the end (the original removed the manipulator); Efficiency refunds each drained point at 50%; Stability with nothing to
+restore resets the counter as the original does. Node Linking Device (1.3): wand receiver then transmitter, chat "Link Established" (typo fixed),
+receiver stock capped at its base (the original's `<=` let it pass by one), instability 0 never fires (1.3 crashed at 0), receiver never harmed.
+Aura Linking Device (1.8.9): different chunks only (real chunk coordinates; the original's `x / 16` was wrong below 0), redstone on either device
+stops both, 1 vis per 10 ticks by `AuraHelper`, nothing drained when the receiver's chunk is full (lane call: the host caps chunk vis); the
+1.8.9 effects act on the drained device, the text's transmitter (harm, explosion, zap), flux and wisps at either end. A wand whose stored receiver
+is gone restarts the link (D3: the original left the wand stuck). Recipe substitutions `PROVISIONAL(recipes)` in `tools/gen_b11.py` and
+`gen_b11b.py` (the aura recipe uses `obsidian_totem` twice: the host's charged totem has no item). In-game checks: QA `tb_node_manipulator`,
+`tb_node_linker`, `tb_aura_linker`.
+
 ## B10 (0.10.1, machines): deployed 2026-11-30, pack-tested (full run: every Bases test passes; two other-lane fails, FM `empty_cage_sleeps_attuned_cage_spawns` FLAKY alone and `ritual_damages_the_effigy_and_can_kill_it` FLAKY), not tested in game
 
 Design `../../docs/design/tb-b10-design.md` (answers J1 the overchanter starts with one wand click, J2 the deconstructor as coded: the aspect

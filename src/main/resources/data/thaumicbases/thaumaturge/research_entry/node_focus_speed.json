@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.node_focus_speed.title",
+  "parents": [
+    "thaumicbases:node_manipulator"
+  ],
+  "column": -4,
+  "row": -26,
+  "icons": [
+    "thaumicbases:node_focus_speed"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.node_focus_speed.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.node_focus_speed.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/node_focus_speed"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

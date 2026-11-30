@@ -1,0 +1,46 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.node_focus_brightness.title",
+  "parents": [
+    "thaumicbases:node_manipulator",
+    "~thaumaturge:primordial_pearl"
+  ],
+  "column": 2,
+  "row": -28,
+  "icons": [
+    "thaumicbases:node_focus_brightness"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.node_focus_brightness.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.node_focus_brightness.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/node_focus_brightness"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.aura_linker.title",
+  "parents": [
+    "thaumicbases:node_linker"
+  ],
+  "column": 5,
+  "row": -23,
+  "icons": [
+    "thaumicbases:aura_linker"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.aura_linker.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.aura_linker.stage_1",
+      "recipes": [
+        "thaumicbases:arcane_workbench/aura_linker"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

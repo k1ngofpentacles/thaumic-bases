@@ -1,0 +1,49 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.node_focus_sinister.title",
+  "parents": [
+    "thaumicbases:node_manipulator"
+  ],
+  "column": -3,
+  "row": -27,
+  "icons": [
+    "thaumicbases:node_focus_sinister"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.node_focus_sinister.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.node_focus_sinister.stage_1",
+      "recipes": [
+        "thaumicbases:infusion/node_focus_sinister"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

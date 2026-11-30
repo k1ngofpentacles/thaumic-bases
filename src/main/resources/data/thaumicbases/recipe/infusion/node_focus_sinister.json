@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumicbases:tainted_crystal_block"
+    },
+    {
+      "item": "thaumaturge:pech_wand"
+    },
+    {
+      "item": "thaumicbases:mixed_crystal_block"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumicbases:tainted_crystal_block"
+    },
+    {
+      "item": "thaumaturge:pech_wand"
+    },
+    {
+      "item": "thaumicbases:mixed_crystal_block"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 64
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:node_focus_sinister",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:node_focus_sinister"
+  }
+}
