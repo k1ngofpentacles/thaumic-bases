@@ -55,6 +55,14 @@ versionRange = "[9.5.1,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# research tab background drawn as one copy by Castle Lib's hook, from assets/thaumicbases/castlelib/research_backgrounds.json; data only, no compile dependency
+[[dependencies.thaumicbases]]
+modId = "castlelib"
+type = "required"
+versionRange = "[0.2.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # B12b: the Alumentum Alchemical Furnace runs twice as fast on alumentum (a required mixin on the host smelter's private hand-off interval).
 [[mixins]]
 config = "thaumicbases.mixins.json"

@@ -4,6 +4,5 @@
   "package": "dev.movingcastle.thaumicbases.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["SmelterHandOverMixin"],
-  "client": ["client.BasesResearchBackgroundMixin"],
   "injectors": { "defaultRequire": 1 }
 }

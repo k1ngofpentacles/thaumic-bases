@@ -1,3 +1,7 @@
+## 0.12.2
+
+- Refactor, no behaviour change: the research tab background (one clamped copy, panning with the map) is now drawn by Castle Lib (`castlelib` [0.2.0,), required) from `assets/thaumicbases/castlelib/research_backgrounds.json`. The module's own `BasesResearchBackgroundMixin` and `ResearchBackdrop` are deleted, and so are their host watch items. Test `research_background_registered_with_castlelib` (`BasesB1Tests`).
+
 ## B12b (0.12.0)
 
 - Part 1, Alumentum Alchemical Furnace (Q2 A, Q3 A): a host-smelter block and block entity of our own (`block/AlumentumFurnaceBlock`, `block/entity/AlumentumFurnaceBlockEntity`), basic stats from the data map, hand-off interval 6 on alumentum (module's first mixin, `mixin/SmelterHandOverMixin`), 15 without; arcane recipe and research `advanced_alchemical_furnace` at (7, 3); generator `tools/gen_b12b.py`; tests `BasesB12bTests` (batch `bases_b12b_`); not tested in game.
