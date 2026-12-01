@@ -38,18 +38,18 @@ L[f'research.{NS}.tobacco.stage_1'] = join(o('tb.rec.tobacco.page.1'), o('tb.rec
 # ---------------------------------------------------------------- one text page, then the recipe
 ENTRIES = [
     ('tobacco_eldritch', 'TB.Tobacco.Eldritch', 'etobacco',
-     'An infusion: a Tobacco Pile in the centre, an Eye of Ender and an arrow around it.'),
+     'An infusion: a Tobacco Pile in the center, an Eye of Ender and an arrow around it.'),
     ('tobacco_wispy', 'TB.Tobacco.Wispy', 'wtobacco',
-     'An infusion: a Tobacco Pile in the centre, a Salis Mundus and an essentia crystal of any aspect around it.'),
-    ('tobacco_angry', 'TB.Tobacco.Angry', 'atobacco', 'A crucible holding 4 aversio and 4 desiderium, with a Tobacco Pile thrown in.'),
-    ('tobacco_mining', 'TB.Tobacco.Mining', 'mtobacco', 'A crucible holding 4 instrumentum and 4 motus, with a Tobacco Pile thrown in.'),
-    ('tobacco_wisdom', 'TB.Tobacco.Wisdom', 'witobacco', 'A crucible holding 4 cognitio and 4 aer, with a Tobacco Pile thrown in.'),
-    ('tobacco_tainted', 'TB.Tobacco.Tainted', 'ttobacco', 'A crucible holding 4 vitium and 4 cognitio, with a Tobacco Pile thrown in.'),
+     'An infusion: a Tobacco Pile in the center, a Salis Mundus and an essentia crystal of any aspect around it.'),
+    ('tobacco_angry', 'TB.Tobacco.Angry', 'atobacco', 'A crucible holding four aversio and four desiderium, with a Tobacco Pile thrown in.'),
+    ('tobacco_mining', 'TB.Tobacco.Mining', 'mtobacco', 'A crucible holding four instrumentum and four motus, with a Tobacco Pile thrown in.'),
+    ('tobacco_wisdom', 'TB.Tobacco.Wisdom', 'witobacco', 'A crucible holding four cognitio and four aer, with a Tobacco Pile thrown in.'),
+    ('tobacco_tainted', 'TB.Tobacco.Tainted', 'ttobacco', 'A crucible holding four vitium and four cognitio, with a Tobacco Pile thrown in.'),
     ('tobacco_saturating', 'TB.Tobacco.Saturating', 'stobacco',
      'In the arcane workbench: a Tobacco Pile with pumpkin seeds, or with melon seeds.'),
     ('tobacco_sanity', 'TB.Tobacco.Sanity', 'satobacco', 'In the arcane workbench: a Tobacco Pile alone.'),
     ('silverwood_pipe', 'TB.SilverwoodPipe', 'silverPipe',
-     'An infusion: a Greatwood Smoking Pipe in the centre, three Salis Mundus, four Silverwood planks and a shimmerleaf around it.'),
+     'An infusion: a Greatwood Smoking Pipe in the center, three Salis Mundus, four Silverwood planks and a shimmerleaf around it.'),
 ]
 for name, key, page, recipe in ENTRIES:
     title(name, key)
@@ -65,10 +65,10 @@ RECIPE_TEXT = {
     'gold': 'In the arcane workbench: a gold cap on each upper corner, a gold ingot between them, and gold nuggets below.',
     'greatwood': 'In the arcane workbench: a gold cap on each upper corner, a greatwood log between them and one on each side below.',
     'thaumium': 'In the arcane workbench: two thaumium caps, thaumium ingots and Salis Mundus, in the shape of the band.',
-    'silverwood': 'An infusion: a silverwood wand rod in the centre; around it two thaumium caps, two balanced shards, two silverwood logs '
+    'silverwood': 'An infusion: a silverwood wand rod in the center; around it two thaumium caps, two balanced shards, two silverwood logs '
                   'and two balanced crystal clusters.',
-    'void': 'An infusion: a void ingot in the centre; around it two thaumium caps, two Salis Mundus, two void nuggets and two vacuos crystals.',
-    'primal': 'An infusion: a primal charm in the centre; around it two void caps and the reed, bone, obsidian, blaze, ice and quartz bracelets.',
+    'void': 'An infusion: a void ingot in the center; around it two thaumium caps, two Salis Mundus, two void nuggets and two vacuos crystals.',
+    'primal': 'An infusion: a primal charm in the center; around it two void caps and the reed, bone, obsidian, blaze, ice and quartz bracelets.',
 }
 ELEMENT_OF = {'reed': 'aer', 'bone': 'perditio', 'obsidian': 'terra', 'blaze': 'ignis', 'ice': 'aqua', 'quartz': 'ordo'}
 for kind, cap in BRACELETS:
@@ -83,7 +83,7 @@ for kind, cap in BRACELETS:
     if kind == 'primal':   # D1 (tb-b2-decisions.md, answer A, user 2026-11-28): the free Potency level is not built, so the sentence is cut (altered)
         pages = [pages[0].replace(" Lastly, similar to the primal staff core it will automatically add 1 level of Potency to any foci used with it.", "")]
     L[f'research.{NS}.{name}.stage_0'] = join(sub(key), pages[0])
-    recipe = RECIPE_TEXT.get(kind) or (f'An infusion: the {kind} wand rod in the centre; around it two thaumium caps and two essentia crystals of '
+    recipe = RECIPE_TEXT.get(kind) or (f'An infusion: the {kind} wand rod in the center; around it two thaumium caps and two essentia crystals of '
                                        f'{ELEMENT_OF[kind]}.')
     if kind == 'iron':
         L[f'research.{NS}.{name}.stage_1'] = join(o('tb.rec.bracelet.iron.page.1'), o('tb.rec.bracelet.iron.page.2'), recipe)
@@ -106,16 +106,16 @@ L['wand.thaumaturge.cap.thauminite'] = o('item.Wand.thauminite.cap')    # the ho
 L[f'item.{NS}.thauminite_compass'] = old18['item.tb.spawnerCompass.name']
 title('thauminite', 'TB.Thauminite')
 L[f'research.{NS}.thauminite.stage_0'] = join(sub('TB.Thauminite'), o('tb.rec.thauminite.page.0'))
-L[f'research.{NS}.thauminite.stage_1'] = ('The recipes: a crucible holding one of each primal, 8 vitreus and 2 fabrico, with a thaumium ingot thrown in, '
-    'makes 8 nuggets (some of the thaumium is lost). Nine nuggets make an ingot, nine ingots a block. In the arcane workbench, ingots '
+L[f'research.{NS}.thauminite.stage_1'] = ('The recipes: a crucible holding one of each primal, eight vitreus and two fabrico, with a thaumium ingot thrown in, '
+    'makes eight nuggets (some of the thaumium is lost). Nine nuggets make an ingot, nine ingots a block. In the arcane workbench, ingots '
     'and sticks make the axe, hoe, shovel, sword and pickaxe, ingots alone the shears, helmet, chestplate, leggings and boots.')
 title('cap_thauminite', 'CAP_thauminite')
 L[f'research.{NS}.cap_thauminite.stage_0'] = join(sub('CAP_thauminite'), o('tb.rec.capthauminite.page.0'))
 L[f'research.{NS}.cap_thauminite.stage_1'] = ('In the arcane workbench: thauminite nuggets across the top and on both sides of the middle row, and Salis Mundus '
-    'in the centre and across the bottom.')
+    'in the center and across the bottom.')
 L[f'research.{NS}.thauminite_compass.title'] = old18['tc.research_name.TB.SpawnerCompass']
 L[f'research.{NS}.thauminite_compass.stage_0'] = join(old18['tc.research_text.TB.SpawnerCompass'], old18['tb.rec.sc.page.0'])
-L[f'research.{NS}.thauminite_compass.stage_1'] = ('An infusion: a Lodestone in the centre; around it four thauminite ingots, two compasses and two '
+L[f'research.{NS}.thauminite_compass.stage_1'] = ('An infusion: a Lodestone in the center; around it four thauminite ingots, two compasses and two '
     'Salis Mundus, alternating.')
 # ---------------------------------------------------------------- B4: brass bracelet and cap, crystal clusters, ukuleles (1.8.9 text)
 def title18(name, key): L[f'research.{NS}.{name}.title'] = old18[f'tc.research_name.{key}']
@@ -147,20 +147,20 @@ L[f'subtitles.{NS}.ukulele.cast'] = 'Ukulele strums'       # port-only: the graf
 L[f'subtitles.{NS}.ukulele.channel'] = 'Ukulele shimmers'  # port-only: the channelled cast's tremolo (guitar.channel.*)
 title18('ukulele', 'TB.Ukulele')
 L[f'research.{NS}.ukulele.stage_0'] = join(sub18('TB.Ukulele'), old18['tb.rec.ukulele.base.page.0'], old18['tb.rec.ukulele.base.page.1'])
-L[f'research.{NS}.ukulele.stage_1'] = ('An infusion: a greatwood log in the centre; around it four note blocks, a jukebox, a redstone lamp, a string, two arcane ears '
+L[f'research.{NS}.ukulele.stage_1'] = ('An infusion: a greatwood log in the center; around it four note blocks, a jukebox, a redstone lamp, a string, two arcane ears '
     'and a warded jar.<BR><BR>'
-    'You have found how it is played. Hold it in your off hand and keep the right mouse button down; if a bracelet is in your main hand, it lets the '
+    'You have found how it is played. You hold it in your off hand and keep the right mouse button down; if a bracelet is in your main hand, it lets the '
     'click through to the ukulele. That bracelet is your strumming bracelet, and its focus decides the song. Every song in it is played again and again '
     'around you, each at its own pace. Anything else in it does nothing while you merely play, and a ukulele with no song in the bracelet plays for '
-    'free. A song can only be played on the ukulele: you have tried to cast one any other way and it would not come.<BR><BR>'
+    'free. A song can only be played on the ukulele, for you have tried to cast one any other way and it would not come.<BR><BR>'
     'The ukulele holds 300 vis, just as a wand does. While you play, the spells and songs you cast draw on it first and on the strumming bracelet '
     'for the rest, and the songs among them cost a quarter less while the ukulele pays. You have found three ways to fill it: on a recharge '
-    'pedestal, from a vis amulet, or slowly from the aura while it rides in your hotbar.<BR><BR>'
-    'Then you wore a second bracelet on the wrist, in the bracelet slot of your curios, and it turned out to be the ukulele\'s headstock. While you '
+    'pedestal, from a vis amulet, or slowly from the aura while it rides in your pack.<BR><BR>'
+    'Then you wore a second bracelet on the wrist, in a charm slot, and it turned out to be the ukulele\'s headstock. While you '
     'play, press the cast key (V) and the spell in the focus of the worn bracelet leaves the headstock, flying where you look, but it carries the '
     'songs of your strumming focus instead of its own effects. A spell that casts at once casts once, and your strumming bracelet must then rest; '
-    'a spell that is channelled goes on for as long as you hold V. A charged spell cannot be held while you play. Without a worn bracelet, V casts '
-    'the spell of your strumming focus. Be careful: two foci together may be too intricate for the music, and then nothing is cast.')
+    'a spell that is channeled goes on for as long as you hold V. A charged spell cannot be held while you play. Without a worn bracelet, V casts '
+    'the spell of your strumming focus. Take care, for two foci together may be too intricate for the music, and then nothing is cast.')
 UK_RES = {'knowledge': ('Knowledge', 'knowledge', 'An infusion on the Magical Ukulele: two sets of an illuminating curiosity, scribing tools and a Thaumonomicon, alternating.'),
           'calming': ('Sanity', 'sanity', 'An infusion on the Magical Ukulele: four Salis Mundus, two bath salts and two buckets of purifying fluid, alternating.'),
           'electric': ('Electric', 'electric', 'An infusion on the Magical Ukulele: two blank foci, two fire crystal blocks, two air crystal blocks, an essentia '
@@ -216,36 +216,36 @@ ALCH_RES = [
     ('deco_blocks', 'DecoBlocks', 'decoBlocks',
      'Everything here is made in the ordinary crafting grid, except the ancient blocks. Nine quicksilver make a block of it, four blocks make four '
      'bricks. Gold nuggets around obsidian make Gold Etched Obsidian; iron nuggets around greatwood planks make Iron Framed Greatwood (five each). '
-     'In the arcane workbench, for one vis of entropy, six vanilla blocks in two columns make six ancient ones: cobblestone, gravel, mossy cobblestone, '
+     'In the arcane workbench, for one vis of entropy, six ordinary blocks in two columns make six ancient ones: cobblestone, gravel, mossy cobblestone, '
      'iron, diamond, lapis or gold blocks, or bricks. Three of any of these, of the etched obsidian or of a crystal block in a row make six slabs.'),
     ('advanced_entropy', 'AdvancedEntropy', 'advEntr',
-     'A crucible holding 1 perditio breaks wool into 3 string, sandstone into 3 sand and a blaze rod into 3 blaze powder.'),
+     'A crucible holding one perditio breaks wool into three string, sandstone into three sand and a blaze rod into three blaze powder.'),
     ('alchemy_restoration', 'AlchemyRestoration', 'alcRest',
-     'A crucible holding 1 ordo turns any stone bricks into chiseled stone bricks and gravel into cobblestone; ice becomes packed ice with 1 terra.'),
+     'A crucible holding one ordo turns any stone bricks into chiseled stone bricks and gravel into cobblestone; ice becomes packed ice with one terra.'),
     ('backprocessing', 'Backprocessing', 'backProc',
-     'In a crucible: blaze powder becomes a blaze rod (6 ordo, 3 ignis, 2 praecantatio, 8 fabrico, 6 permutatio, 3 potentia), bone meal a bone '
-     '(2 ordo, 6 sensus, 2 fabrico, 1 permutatio, 4 mortuus), sugar sugar cane (1 ordo, 2 victus) and green dye a cactus (1 ordo, 2 victus, 1 terra).'),
+     'In a crucible: blaze powder becomes a blaze rod (six ordo, three ignis, two praecantatio, eight fabrico, six permutatio, three potentia), bone meal a bone '
+     '(two ordo, six sensus, two fabrico, one permutatio, four mortuus), sugar sugar cane (one ordo, two victus) and green dye a cactus (one ordo, two victus, one terra).'),
     ('master_entropy', 'MasterEntropy', 'mastEntr',
-     'A crucible holding 1 perditio and 1 fabrico now gives 4 string from wool, 4 sand from sandstone and 4 blaze powder from a blaze rod.'),
+     'A crucible holding one perditio and one fabrico now gives four string from wool, four sand from sandstone and four blaze powder from a blaze rod.'),
     ('strong_entropy', 'StrongEntropy', 'strEntr',
-     'A crucible holding 1 perditio breaks glass or gravel into sand, and iron bars into 3 iron nuggets.'),
+     'A crucible holding one perditio breaks glass or gravel into sand, and iron bars into three iron nuggets.'),
     ('simple_duplication', 'SimpleDublication', 'simDup',
-     'A crucible holding 1 aversio doubles an arrow, 1 gelum a snowball, and 1 machina with 1 potentia a piece of redstone dust.'),
-    ('amber', 'Amber', 'amber', 'A crucible holding 2 vinculum turns a spruce sapling into amber.'),
+     'A crucible holding one aversio doubles an arrow, one gelum a snowball, and one machina with one potentia a piece of redstone dust.'),
+    ('amber', 'Amber', 'amber', 'A crucible holding two vinculum turns a spruce sapling into amber.'),
     ('quicksilver', 'Quicksilver', 'cinnabar',
-     'A crucible holding 1 ordo and 1 mortuus turns a silverwood log into 3 quicksilver.'),
+     'A crucible holding one ordo and one mortuus turns a silverwood log into three quicksilver.'),
     ('salis_duplication', 'SM', 'sm',
-     'A crucible holding 2 of each primal and 3 praecantatio turns one Salis Mundus into two.'),
+     'A crucible holding two of each primal and three praecantatio turns one Salis Mundus into two.'),
     ('salis_block', 'SMB', 'smb',
-     'In the arcane workbench: nine Salis Mundus and 1 vis of each primal make a Salis Mundus Block (a stabiliser for the infusion altar). '
+     'In the arcane workbench: nine Salis Mundus and one vis of each primal make a Salis Mundus Block (a stabilizer for the infusion altar). '
      'A block alone makes nine Salis Mundus again, in the ordinary crafting grid.'),
     ('ore_destruction', 'OreDestruction', 'oreDestr',
-     'A crucible holding 2 perditio, 1 praecantatio and 3 of the primal of a vis crystal cluster turns the cluster (kept whole, with Silk Touch) into '
-     '8 essentia crystals of that primal.'),
+     'A crucible holding two perditio, one praecantatio and three of the primal of a vis crystal cluster turns the cluster (kept whole, with Silk Touch) into '
+     'eight essentia crystals of that primal.'),
     ('crystal_blocks', 'CrystalBlocks', 'cBlocks',
-     'A crucible holding 1 of each primal, 2 fabrico and 2 more of the cluster\'s own primal (a mixed cluster: 1 more of each primal) turns a crystal '
-     'cluster into a crystal block of its kind, light level 7. With 2 vitium added, any of the clusters becomes a Tainted Crystal Block. '
-     'Every crystal block, and every crystal slab (three blocks make six), stabilises the infusion altar.'),
+     'A crucible holding one of each primal, two fabrico and two more of the cluster\'s own primal (a mixed cluster: one more of each primal) turns a crystal '
+     'cluster into a crystal block of its kind, light level seven. With two vitium added, any of the clusters becomes a Tainted Crystal Block. '
+     'Every crystal block, and every crystal slab (three blocks make six), stabilizes the infusion altar.'),
 ]
 for name, key, page, recipe in ALCH_RES:
     title(name, f'TB.{key}')
@@ -270,28 +270,28 @@ for kind, key in {'air': 'air', 'fire': 'fire', 'water': 'aqua', 'earth': 'terra
     L[f'item.{NS}.{kind}_fragment'] = o(f'item.knoseFragment.{key}.name')
 L[f'item.{NS}.fragment.tooltip'] = o('tb.txt.knoseFragment')
 PLANT_RES = [   # entry, key, page keys, the port's recipe line
-    ('basic_plants', 'BasicPlants', ['basicPlants.page.0'], 'A crucible holding 2 motus and 1 victus turns grass or a fern into Sweed Seeds. Sweed grows on grass or dirt, and spreads.'),
-    ('plax', 'Plax', ['plax.page.0'], 'A crucible holding 4 fabrico turns wheat seeds into Plax Seeds. Plax grows on farmland and gives 3 string.'),
+    ('basic_plants', 'BasicPlants', ['basicPlants.page.0'], 'A crucible holding two motus and one victus turns grass or a fern into Sweed Seeds. Sweed grows on grass or dirt, and spreads.'),
+    ('plax', 'Plax', ['plax.page.0'], 'A crucible holding four fabrico turns wheat seeds into Plax Seeds. Plax grows on farmland and gives three string.'),
     ('briar', 'Briar', ['briar.page.0'],
-     'A crucible holding 8 victus and 4 herba turns a rose bush into a Briar. In the arcane workbench: a phial, '
+     'A crucible holding eight victus and four herba turns a rose bush into a Briar. In the arcane workbench: a phial, '
      'a Briar Seed Bag and sugar make Rosehip Syrup; it removes harmful effects and lowers six of the Thaumaturge ones by a level.'),
     ('aurelia', 'Aurelia', ['aurelia.page.0', 'aurelia.page.1'],
-     'A crucible holding 8 herba, 2 alienis and 2 auram turns a pink tulip into an Aurelia. It opens under a full moon with a clear sky and drops petals nearby.'),
+     'A crucible holding eight herba, two alienis and two auram turns a pink tulip into an Aurelia. It opens under a full moon with a clear sky and drops petals nearby.'),
     ('knose', 'Knose', ['knose.page.0', 'knose.page.1'],
-     'A crucible holding 16 cognitio, 8 victus and 2 potentia turns a rose bush into a Rosa Mysteria sprout; it grows only on a crystal block, and the kind of '
-     'block gives the kind of fragment. A crucible holding 1 ordo and 1 permutatio washes a fragment into an Illuminating Curiosity.'),
-    ('primal_shroom', 'Ashroom', ['ashroom.page.0'], 'A crucible holding 4 perditio and 2 herba turns a vishroom into a Primal Shroom.'),
-    ('glieonia', 'Glieonia', ['glieonia.page.0'], 'A crucible holding 8 lux, 6 praecantatio and 4 victus turns an azure bluet into Glieonia Seeds.'),
-    ('flaxium', 'Flaxium', ['flaxium.page.0'], 'A crucible holding 1 perditio and 2 praecantatio turns an allium into a Fluxium.'),
-    ('metalleat', 'Metalleat', ['metalleat.page.0'], 'A crucible holding 4 ordo, 12 metallum and 4 victus turns wheat seeds into Metalleat Seeds.'),
-    ('lazullia', 'Lazullia', ['lazullia.page.0'], 'A crucible holding 12 sensus and 3 desiderium turns wheat seeds into Lazullia Seeds.'),
-    ('rainbow_cacti', 'RainbowCacti', ['rainCacti.page.0'], 'A crucible holding 24 permutatio and 6 sensus turns a cactus into a Rainbow Cactus.'),
+     'A crucible holding 16 cognitio, eight victus and two potentia turns a rose bush into a Rosa Mysteria sprout; it grows only on a crystal block, and the kind of '
+     'block gives the kind of fragment. A crucible holding one ordo and one permutatio washes a fragment into an Illuminating Curiosity.'),
+    ('primal_shroom', 'Ashroom', ['ashroom.page.0'], 'A crucible holding four perditio and two herba turns a vishroom into a Primal Shroom.'),
+    ('glieonia', 'Glieonia', ['glieonia.page.0'], 'A crucible holding eight lux, six praecantatio and four victus turns an azure bluet into Glieonia Seeds.'),
+    ('flaxium', 'Flaxium', ['flaxium.page.0'], 'A crucible holding one perditio and two praecantatio turns an allium into a Fluxium.'),
+    ('metalleat', 'Metalleat', ['metalleat.page.0'], 'A crucible holding four ordo, twelve metallum and four victus turns wheat seeds into Metalleat Seeds.'),
+    ('lazullia', 'Lazullia', ['lazullia.page.0'], 'A crucible holding twelve sensus and three desiderium turns wheat seeds into Lazullia Seeds.'),
+    ('rainbow_cacti', 'RainbowCacti', ['rainCacti.page.0'], 'A crucible holding 24 permutatio and six sensus turns a cactus into a Rainbow Cactus.'),
     ('lucrite', 'Lucrite', ['lucrite.page.0'],
-     'A crucible holding 16 desiderium and 4 victus turns a carrot into Lucrite Seeds. It grows on farmland over a Salis Mundus Block.'),
+     'A crucible holding 16 desiderium and four victus turns a carrot into Lucrite Seeds. It grows on farmland over a Salis Mundus Block.'),
     ('redlon', 'Redlon', ['redlon.page.0'], 'A crucible holding 16 machina and 16 potentia turns melon seeds into Redlon Seeds.'),
     ('void_seed', 'VoidSeed', ['voidSeed.page.0'],
-     'An infusion: a void seed in the centre; around it wheat, pumpkin and melon seeds, a poisonous potato, a carrot and a nether wart.'),
-    ('pyrofluid', 'Pyrofluid', ['pyrofluid.page.0'], 'A crucible holding 24 ignis and 8 praecantatio turns a bucket of lava into a Bucket of Pyrofluid.'),
+     'An infusion: a void seed in the center; around it wheat, pumpkin and melon seeds, a poisonous potato, a carrot and a nether wart.'),
+    ('pyrofluid', 'Pyrofluid', ['pyrofluid.page.0'], 'A crucible holding 24 ignis and eight praecantatio turns a bucket of lava into a Bucket of Pyrofluid.'),
 ]
 for name, key, pages, recipe in PLANT_RES:
     title(name, f'TB.{key}')
@@ -307,11 +307,11 @@ TREE_KEYS = {   # tree: (sapling key, log key, leaves key, planks key (1.8.9), r
 }
 TREE_RES = {'golden_oak': 'golden_oak', 'peaceful': 'peaceful_tree', 'nether': 'nether_tree', 'ender': 'ender_tree'}
 TREE_RECIPE = {
-    'golden_oak': 'An infusion: an oak sapling in the centre; around it two apples and two golden apples.',
-    'peaceful': 'An infusion: a birch sapling in the centre; around it two slime balls, three Salis Mundus, two shimmerleaf and a Lamp of Fertility.',
-    'nether': 'An infusion: a greatwood sapling in the centre; around it four cinderpearls, three fire crystals, two ethereal blooms and a bucket of lava. '
+    'golden_oak': 'An infusion: an oak sapling in the center; around it two apples and two golden apples.',
+    'peaceful': 'An infusion: a birch sapling in the center; around it two slime balls, three Salis Mundus, two shimmerleaf and a Lamp of Fertility.',
+    'nether': 'An infusion: a greatwood sapling in the center; around it four cinderpearls, three fire crystals, two ethereal blooms and a bucket of lava. '
               'The essentia is infernum with Thaumic Additions or Forbidden Magic, else 32 ignis.',
-    'ender': 'An infusion: a silverwood sapling in the centre; around it four balanced shards, four ender pearls, two nitor and an ethereal bloom.',
+    'ender': 'An infusion: a silverwood sapling in the center; around it four balanced shards, four ender pearls, two nitor and an ethereal bloom.',
 }
 for tree, (sap, lg, lv, pl, res, page) in TREE_KEYS.items():
     L[f'block.{NS}.{tree}_sapling'] = o(f'tile.{sap}.name')
@@ -350,7 +350,7 @@ B7 = [   # (entry, original research key, page key, the port's recipe line)
     ('brazier', 'TB.Brazier', 'brazier',
      'In the arcane workbench: coal between two arcane stone slabs, an arcane stone block under it, three arcane stone slabs along the bottom.'),
     ('iron_spikes', 'TB.Spike.Iron', 'spikeIron',
-     'In the arcane workbench: iron nuggets and iron ingots around a heavy weighted pressure plate. A crucible holding 1 ordo turns Bloody Enchanted '
+     'In the arcane workbench: iron nuggets and iron ingots around a heavy weighted pressure plate. A crucible holding one ordo turns Bloody Enchanted '
      'Fabric back into Enchanted Fabric.'),
     ('thaumic_spikes', 'TB.Spike.Thaumic', 'spikeThaumic', 'In the arcane workbench: thaumium nuggets and thaumium ingots around an iron spike.'),
     ('void_spikes', 'TB.Spike.Void', 'spikeVoid', 'In the arcane workbench: void metal nuggets and void metal ingots around a thaumic spike.'),
@@ -364,14 +364,14 @@ for name, key, page, recipe in B7:
 # the obelisk: D11 renames it in the research title too; the original's subtitle "Never implemented" is left out (the page is the original's)
 L[f'research.{NS}.crying_obelisk.title'] = 'Crying Obelisk'
 L[f'research.{NS}.crying_obelisk.stage_0'] = o('tb.rec.cryingObs.page.0')
-L[f'research.{NS}.crying_obelisk.stage_1'] = 'An infusion: obsidian in the centre; around it a diamond, a bed and two ancient lapis blocks.'
+L[f'research.{NS}.crying_obelisk.stage_1'] = 'An infusion: obsidian in the center; around it a diamond, a bed and two ancient lapis blocks.'
 # F5: the void tools' own entry; the port's own text (the original's pages were glued onto the Void Metal entry and are not in its lang file)
 L[f'research.{NS}.void_tools.title'] = 'Void Tools'
-L[f'research.{NS}.void_tools.stage_0'] = ('Void metal does not wear as other metal does. Shears and a flint and steel made of it mend themselves while I '
-                                          'carry them, a little each second, though each carries a point of warp.')
-L[f'research.{NS}.void_tools.stage_1'] = ('At the crafting table: two void ingots set diagonally make the shears; a void ingot and a piece of flint, also '
-                                          'set diagonally, make the flint and steel. A block of void metal and a Stabilised Void Block change into one another at '
-                                          'the crafting table; the Stabilised one holds an infusion altar steady.')
+L[f'research.{NS}.void_tools.stage_0'] = ('Void metal does not wear as other metal does. Shears and a flint and steel made of it mend themselves while '
+                                          'carried, a little each second, though each carries a point of warp.')
+L[f'research.{NS}.void_tools.stage_1'] = ('At the crafting table: two void ingots set diagonally make the shears, and a void ingot and a piece of flint, also '
+                                          'set diagonally, make the flint and steel. A block of void metal and a Stabilized Void Block change into one another at '
+                                          'the crafting table. The Stabilized one holds an infusion altar steady.')
 
 # ---------------------------------------------------------------- B7 part B: the anvils, the thaumium and void wand rods and staffs, the scythe
 for k, orig in (('thaumium', 'thaumicAnvil'), ('void', 'voidAnvil')):
@@ -395,23 +395,23 @@ L[f'research.{NS}.rod_thaumium.stage_1'] = ('In the arcane workbench: thaumium i
                                             'study of staves as well.')
 title('rod_void', 'ROD_tbvoid')
 L[f'research.{NS}.rod_void.stage_0'] = join(sub('ROD_tbvoid'), o('tb.rec.voidRod.page.0'))
-L[f'research.{NS}.rod_void.stage_1'] = ('An infusion: a thaumium rod in the centre; around it four void metal ingots, two Salis Mundus blocks and two '
+L[f'research.{NS}.rod_void.stage_1'] = ('An infusion: a thaumium rod in the center; around it four void metal ingots, two Salis Mundus blocks and two '
                                         'tainted crystal blocks. The rod holds 160 vis of each primal. A staff core, which holds 400 of each, is a primal charm '
                                         'and two of these rods set diagonally; staffs need the study of staves as well.')
 title('thaumium_anvil', 'TB.ThaumicAnvil')
 L[f'research.{NS}.thaumium_anvil.stage_0'] = join(sub('TB.ThaumicAnvil'), o('tb.rec.thaumicAnvil.page.0'))
-L[f'research.{NS}.thaumium_anvil.stage_1'] = 'In the arcane workbench: thaumium blocks across the top, a thaumium ingot beneath their centre and three along the bottom.'
+L[f'research.{NS}.thaumium_anvil.stage_1'] = 'In the arcane workbench: thaumium blocks across the top, a thaumium ingot beneath their center and three along the bottom.'
 title('void_anvil', 'TB.VoidAnvil')
 # D3: the port's void anvil mends itself over time (random tick), not on a neighbouring block update; that one sentence is altered
 # (user rule 2026-12-01: research text describes the mechanic as it is now).
 _VA_OLD = 'The anvil will automatically repare itself, should you cause a block update right next to it.'
-_VA_NEW = 'The anvil will slowly repare itself as time passes, all on its own.'
+_VA_NEW = 'The anvil will slowly repair itself as time passes, all on its own.'
 assert _VA_OLD in o('tb.rec.voidAnvil.page.0')
 L[f'research.{NS}.void_anvil.stage_0'] = join(sub('TB.VoidAnvil'), o('tb.rec.voidAnvil.page.0').replace(_VA_OLD, _VA_NEW), o('tb.rec.voidAnvil.page.1'))
-L[f'research.{NS}.void_anvil.stage_1'] = 'An infusion: a thaumium anvil, whole or worn, in the centre, and five void metal blocks around it.'
+L[f'research.{NS}.void_anvil.stage_1'] = 'An infusion: a thaumium anvil, whole or worn, in the center, and five void metal blocks around it.'
 title('herobrines_scythe', 'TB.HerobrinesScythe')
 L[f'research.{NS}.herobrines_scythe.stage_0'] = join(sub('TB.HerobrinesScythe'), o('tb.rec.hScythe.page.0'), o('tb.rec.hScythe.page.1'))
-L[f'research.{NS}.herobrines_scythe.stage_1'] = ('An infusion: a void hoe in the centre; around it a nether star, two buckets of liquid death and a primal staff core.')
+L[f'research.{NS}.herobrines_scythe.stage_1'] = ('An infusion: a void hoe in the center; around it a nether star, two buckets of liquid death and a primal staff core.')
 
 # ---------------------------------------------------------------- B8 part A: the five enchantments
 for ench, orig in (('elder_knowledge', 'elderKnowledge'), ('eldritch_bane', 'eldritchBane'), ('magic_touch', 'magicTouch'),
@@ -431,7 +431,7 @@ B8A = [   # (entry, original research key, the port's recipe line)
      'An infusion enchanting a sword: two Salis Mundus and a diamond around it. Each infusion raises Vaporising by one level, up to three.'),
     ('tainted', 'TB.Tainted',
      'An infusion enchanting a sword: taint goo, a taint tendril and a Salis Mundus around it. Each infusion raises Tainted by one level, up to three. '
-     'Dropped into the centre of a Tainted node and left to despawn, a sword gains Tainted of a random level instead.'),
+     'Dropped into the center of a Tainted node and left until it vanishes, a sword gains Tainted of a random level instead.'),
 ]
 for name, key, recipe in B8A:
     title(name, key)
@@ -448,7 +448,7 @@ PARTS_B8 = [   # (part, research entry, original research key, original page key
     ('flux_scrub', 'focus_flux', 'TB.Foci.Flux', 'fluxFoci', 'Flux Scrubber',
      'Removes the first flux goo or gas along your line of sight. Channelled, under a beam: one block each pulse.'),
     ('remote_use', 'focus_activation', 'TB.Foci.Activation', 'actFoci', 'Activation',
-     'Sneak-cast at a block to bind it; cast to use it as if you right-clicked it from here, up to 32 blocks away and 10 more for each level of Amplify.'),
+     'Sneak-cast at a block to bind it; cast to use it as if you right-clicked it from here, up to 32 blocks away and ten more for each level of Amplify.'),
 ]
 for part, ent, okey, page, pname, pdesc in PARTS_B8:
     L[f'spell.{NS}.{part}.name'] = pname
@@ -472,33 +472,33 @@ L[f'tooltip.{NS}.activation.dim'] = 'Dim: %s'
 # user sees these lines in the build report; "Available at level 3" becomes "a setting of the part", Venenum becomes vitium, Frugal and Potency are the host's)
 L[f'research.{NS}.focus_drain.stage_0'] = join(sub('TB.Foci.Drain'), o('tb.rec.drainFoci.page.0'))
 L[f'research.{NS}.focus_drain.stage_1'] = join(
-    'An infusion on a blank wand focus: two buckets and two void jars around it. It is cast channelled, under a beam, and removes one block each pulse.',
-    'Aquatic (a choice of the part\'s mode): destroyed water drops an essentia crystal of Aqua in 40% of cases. With a 10% chance the essence gets poisoned '
+    'An infusion on a blank wand focus: two buckets and two void jars around it. It is cast channeled, under a beam, and removes one block each pulse.',
+    'In its Aquatic mode, destroyed water drops an essentia crystal of Aqua four times in ten. With a 10% chance the essence gets poisoned '
     'by magic pollution, otherwise known as flux, and is vitium instead.',
-    'Netheric (a choice of the part\'s mode): the focus destroys lava as well as water. Destroyed lava stops flowing near it just as water does, and flows again '
+    'In its Netheric mode the focus destroys lava as well as water. Destroyed lava stops flowing near it just as water does, and flows again '
     'after some time. Water is still destroyed. Destroying lava costs 0.03 vis more for each block.')
 L[f'research.{NS}.focus_experience.stage_0'] = join(sub('TB.Foci.Experience'), o('tb.rec.expFoci.page.0'))
 L[f'research.{NS}.focus_experience.stage_1'] = join(
     'An infusion on a blank wand focus: two gold ingots, two emeralds, an iron axe, an iron pickaxe, an iron shovel and shears around it. It is cast '
-    'with a touch. Blocks that drop no experience give some for each level of the Amplify modifier in the spell.',
-    'Decomposing (the mode setting, two levels): instantly decomposes any living creature that is neither a player nor a boss into experience, based on '
-    'its current health; the vis cost is also based on its health. The creature still drops its regular drops. Level II halves the cost. It excludes '
-    'Vaporizing: the mode holds one of them.',
-    'Vaporizing (the mode setting, two levels): consumed blocks also drop some crystallized essentia based on the block\'s aspects, in 50% of cases. '
-    'Level II makes it 100%. It excludes Decomposing.')
+    'with a touch. Blocks that drop no experience give some for each level of Amplify in the spell.',
+    'In its Decomposing mode, with two levels, the part instantly decomposes any living creature that is neither a player nor a boss into experience, based on '
+    'its current health, and the vis cost is also based on its health. The creature still drops its regular drops. Level II halves the cost. It excludes '
+    'Vaporizing, for the focus holds only one of them.',
+    'In its Vaporizing mode, with two levels, consumed blocks also drop some crystallized essentia based on the block\'s aspects, half of the time. '
+    'Level II makes it every time. It excludes Decomposing.')
 L[f'research.{NS}.focus_flux.stage_0'] = join(sub('TB.Foci.Flux'), o('tb.rec.fluxFoci.page.0'))
 L[f'research.{NS}.focus_flux.stage_1'] = join(
-    'An infusion on a blank wand focus: a diamond, a flux scrubber, a void jar and two ordo crystal clusters around it. It is cast channelled, under a '
+    'An infusion on a blank wand focus: a diamond, a flux scrubber, a void jar and two ordo crystal clusters around it. It is cast channeled, under a '
     'beam, and removes one flux block each pulse.',
-    'Warping (the mode setting): warps the mind of the user, adding some temporary warp every time a flux block is removed. It excludes Crystallization.',
-    'Calming (the mode setting): the opposite of Warping. It calms the mind of the user, removing some temporary warp, and some regular warp on '
+    'In its Warping mode the part warps the mind of the user, adding some temporary warp every time a flux block is removed. It excludes Crystallization.',
+    'In its Calming mode, the opposite of Warping, the part calms the mind of the user, removing some temporary warp, and some regular warp on '
     'occasion, every time a flux block is removed. It excludes Crystallization.',
-    'Crystallization (the mode setting, two levels): consumed flux blocks also drop some potentia crystallized essentia. Level II drops a random '
+    'In its Crystallization mode, with two levels, consumed flux blocks also drop some potentia crystallized essentia. Level II drops a random '
     'crystallized essentia instead. It excludes Warping and Calming.')
 L[f'research.{NS}.focus_activation.stage_0'] = join(sub('TB.Foci.Activation'), o('tb.rec.actFoci.page.0'))
 L[f'research.{NS}.focus_activation.stage_1'] = join(
     'An infusion on a blank wand focus: mirrored glass, two Illuminating Curiosities and two Salis Mundus around it. It is cast alone, under the origin.',
-    'Amplify (the modifier, any level): each level increases the range of interaction by 10 blocks. Will not work in unloaded chunks!')
+    'Each level of Amplify increases the range of interaction by ten blocks. It will not work in unloaded chunks!')
 
 # ---------------------------------------------------------------- B9 part A: Thaumaturge's Revolver (items, sounds, death message, research)
 # Text changes from the original (all listed in the build report): "Atropods" is spelt Arthropods (D3, as "Eldrich"); the host's name of the ammo aspect,
@@ -540,12 +540,12 @@ REVOLVER_UPGRADES = [   # (id, original upgrade key, original research key, orig
     ('knowledge', 'KNOWLEDGE', 'Knowledge', 'kno', 'An infusion on the revolver: scribing tools, two Salis Mundus, a book and paper around it.'),
     ('heavy', 'HEAVY', 'Heavy', 'hev', 'An infusion on the revolver: two Salis Mundus and an iron sword around it.'),
 ]
-LEVELS = ' Each infusion raises the level by one, up to the maximum; each level already on the revolver doubles the cost in essentia and adds to the instability.'
+LEVELS = ' Each infusion raises the level by one, up to its limit. Each level already on the revolver doubles the cost in essentia and adds to the instability.'
 title('revolver', 'TB.Revolver')
 _p2 = o('tb.rec.revolver.page.2').replace('The aspect cost will also increase for each level of improvement by the amount it originally cost.',
                                           'The aspect cost will also double for each level of improvement already installed.')
 L[f'research.{NS}.revolver.stage_0'] = rev(join(sub('TB.Revolver'), o('tb.rec.revolver.page.0'), o('tb.rec.revolver.page.1'), _p2))
-L[f'research.{NS}.revolver.stage_1'] = ('An infusion: an iron block in the centre; around it two fire charges, four gunpowder, a primal charm, two greatwood logs, '
+L[f'research.{NS}.revolver.stage_1'] = ('An infusion: an iron block in the center; around it two fire charges, four gunpowder, a primal charm, two greatwood logs, '
                                         'a wand focus, a bow and a repeater.')
 for up, okey, rkey, page, recipe in REVOLVER_UPGRADES:
     L[f'item.{NS}.revolver.upgrade.{up}'] = rev(o(f'revolverUpgrade.{okey}.name'))
@@ -553,7 +553,7 @@ for up, okey, rkey, page, recipe in REVOLVER_UPGRADES:
     text = o(f'tb.rec.revolver.{page}.page.0')
     if up == 'efficiency':
         text = ('You have found a way to get more out of the essentia the revolver uses. Each level of this upgrade gives one more shot for every point of '
-                'Aversio the revolver is loaded with. With the Primal upgrade, level 5 brings the cost of a shot down from 2 points to 1.<BR>'
+                'Aversio the revolver is loaded with. With the Primal upgrade, level five brings the cost of a shot down from two points to one.<BR>'
                 + text.split('<BR>', 1)[1])
     L[f'research.{NS}.revolver_{up}.stage_0'] = rev(join(sub(f'TB.Revolver.{rkey}'), text))
     L[f'research.{NS}.revolver_{up}.stage_1'] = recipe + LEVELS
@@ -566,7 +566,7 @@ L[f'research.{NS}.revolver_poisoned.stage_0'] = ('Venom is a kind of death that 
 L[f'research.{NS}.revolver_poisoned.stage_1'] = ('An infusion on the revolver: two spider eyes, two fermented spider eyes and a poisonous potato around it. Every hit '
                                                  'poisons the target for ten seconds, whatever the level.' + LEVELS)
 # B12b: the Void Block (the host names its own block "Void Metal Block", so ours is told apart) and its two crafting swaps
-L[f'block.{NS}.void_block'] = 'Stabilised Void Block'
+L[f'block.{NS}.void_block'] = 'Stabilized Void Block'
 
 # ---------------------------------------------------------------- B10: the Thaumic Relocator
 L[f'block.{NS}.relocator_push'] = o('tile.thaumicRelocator.name')
@@ -585,11 +585,11 @@ title('overchanter', 'TB.Overchanter')
 L[f'research.{NS}.overchanter.stage_0'] = join(sub('TB.Overchanter'), o('tb.rec.overchanter.page.0'),
     o('tb.rec.overchanter.page.1').replace('start the overchanting process by using your wand on the table twice', 'start the overchanting process by using your wand on the table'),
     o('tb.rec.overchanter.page.2'))
-L[f'research.{NS}.overchanter.stage_1'] = ('An infusion: an enchanting table in the centre; around it the six primal crystal blocks, two mixed crystal blocks, two Salis Mundus '
+L[f'research.{NS}.overchanter.stage_1'] = ('An infusion: an enchanting table in the center; around it the six primal crystal blocks, two mixed crystal blocks, two Salis Mundus '
                                            'blocks and two thaumium blocks.')
 title('entity_deconstructor', 'TB.EntityDec')
 L[f'research.{NS}.entity_deconstructor.stage_0'] = join(sub('TB.EntityDec'), o('tb.rec.eDec.page.0'))
-L[f'research.{NS}.entity_deconstructor.stage_1'] = ('An infusion: a thaumometer in the centre; around it two light and two heavy weighted pressure plates, two knowledge '
+L[f'research.{NS}.entity_deconstructor.stage_1'] = ('An infusion: a thaumometer in the center; around it two light and two heavy weighted pressure plates, two knowledge '
                                                     'fragments and two primal charms.')
 title('entity_deconstructor_adv', 'TB.EntityDecAdv')
 L[f'research.{NS}.entity_deconstructor_adv.stage_0'] = join(sub('TB.EntityDecAdv'), o('tb.rec.eDeca.page.0'), o('tb.rec.eDeca.page.1'))   # verbatim (user: the text matches the code)
@@ -598,19 +598,19 @@ L[f'research.{NS}.entity_deconstructor_adv.stage_0'] = join(sub('TB.EntityDecAdv
 L[f'block.{NS}.node_manipulator'] = 'Node Focus Manipulator'
 title('node_manipulator', 'TB.NodeMan')
 L[f'research.{NS}.node_manipulator.stage_0'] = join(sub('TB.NodeMan'), *[o(f'tb.rec.nodeMan.page.{i}') for i in range(4)])
-L[f'research.{NS}.node_manipulator.stage_1'] = ('An infusion: a node transducer in the centre; around it two advanced node stabilizers, two magic mirrors, two essentia mirrors, '
+L[f'research.{NS}.node_manipulator.stage_1'] = ('An infusion: a node transducer in the center; around it two advanced node stabilizers, two magic mirrors, two essentia mirrors, '
                                                 'two flux scrubbers and two Salis Mundus blocks.')
 B11_FOCI = [   # (id, original name key, research key, page key, the port's recipe line)
-    ('brightness', 'brightness', 'Bright', 'bright', 'An infusion: a primordial pearl in the centre; around it two lamps of growth, four Salis Mundus and two cinderpearls.'),
-    ('destruction', 'destruction', 'Destr', 'destr', 'An infusion: a primal charm in the centre; around it two amber, two tainted crystal blocks, two essentia crystalizers and two wand foci.'),
-    ('efficiency', 'efficiency', 'Efficiency', 'efficiency', 'An infusion: a primal charm in the centre; around it four balanced shards and four Salis Mundus blocks.'),
-    ('hunger', 'hunger', 'Hunger', 'hunger', 'An infusion: a primal charm in the centre; around it four Salis Mundus, two thaumometers and two node transducers.'),
-    ('instability', 'instability', 'Unstable', 'unstable', 'An infusion: a primal charm in the centre; around it four ender pearls and four entropy crystal blocks.'),
-    ('purity', 'purity', 'Purity', 'pure', 'An infusion: a primal charm in the centre; around it a silverwood sapling, two ethereal blooms, two silverwood logs, two shimmerleaf and a silverwood leaves.'),
-    ('sinister', 'sinister', 'Sinister', 'sinister', 'An infusion: a primal charm in the centre; around it two essentia crystals, two tainted crystal blocks, two pech wands and two mixed crystal blocks.'),
-    ('speed', 'speed', 'Speed', 'speed', 'An infusion: a primal charm in the centre; around it four mixed crystal blocks and four Salis Mundus blocks.'),
-    ('stability', 'stability', 'Stability', 'stability', 'An infusion: a primal charm in the centre; around it four Salis Mundus blocks, two mirrored glass and two mixed crystal blocks.'),
-    ('taint', 'taint', 'Taint', 'taint', 'An infusion: a primal charm in the centre; around it two tainted goo, two taint tendrils, two tainted crystal blocks and two tainted knowledge fragments.'),
+    ('brightness', 'brightness', 'Bright', 'bright', 'An infusion: a primordial pearl in the center; around it two lamps of growth, four Salis Mundus and two cinderpearls.'),
+    ('destruction', 'destruction', 'Destr', 'destr', 'An infusion: a primal charm in the center; around it two amber, two tainted crystal blocks, two essentia crystalizers and two wand foci.'),
+    ('efficiency', 'efficiency', 'Efficiency', 'efficiency', 'An infusion: a primal charm in the center; around it four balanced shards and four Salis Mundus blocks.'),
+    ('hunger', 'hunger', 'Hunger', 'hunger', 'An infusion: a primal charm in the center; around it four Salis Mundus, two thaumometers and two node transducers.'),
+    ('instability', 'instability', 'Unstable', 'unstable', 'An infusion: a primal charm in the center; around it four ender pearls and four entropy crystal blocks.'),
+    ('purity', 'purity', 'Purity', 'pure', 'An infusion: a primal charm in the center; around it a silverwood sapling, two ethereal blooms, two silverwood logs, two shimmerleaf and a silverwood leaves.'),
+    ('sinister', 'sinister', 'Sinister', 'sinister', 'An infusion: a primal charm in the center; around it two essentia crystals, two tainted crystal blocks, two pech wands and two mixed crystal blocks.'),
+    ('speed', 'speed', 'Speed', 'speed', 'An infusion: a primal charm in the center; around it four mixed crystal blocks and four Salis Mundus blocks.'),
+    ('stability', 'stability', 'Stability', 'stability', 'An infusion: a primal charm in the center; around it four Salis Mundus blocks, two mirrored glass and two mixed crystal blocks.'),
+    ('taint', 'taint', 'Taint', 'taint', 'An infusion: a primal charm in the center; around it two tainted goo, two taint tendrils, two tainted crystal blocks and two tainted knowledge fragments.'),
 ]
 for fid, okey, rkey, page, recipe in B11_FOCI:
     L[f'item.{NS}.node_focus_{fid}'] = o(f'item.nodeFoci.{okey}.name').replace('§e', '')   # the yellow name is the item's rarity
@@ -625,12 +625,12 @@ L[f'message.{NS}.link_started'] = o('tb.txt.linkStarted')
 L[f'message.{NS}.link_established'] = o('tb.txt.linkEstabilished').replace('Estabilished', 'Established')
 title('node_linker', 'TB.NodeLinker')
 L[f'research.{NS}.node_linker.stage_0'] = join(sub('TB.NodeLinker'), *[o(f'tb.rec.nodeLink.page.{i}') for i in range(3)])
-L[f'research.{NS}.node_linker.stage_1'] = ('An arcane workbench recipe: a vis relay on each upper corner around a primal charm; below it two arcane stone and an '
-                                           'alumentum; at the bottom two arcane bricks and obsidian.')
+L[f'research.{NS}.node_linker.stage_1'] = ('An arcane workbench recipe: a vis relay on each upper corner around a primal charm, with two arcane stone and an '
+                                           'alumentum below it and two arcane bricks and obsidian at the bottom.')
 L[f'research.{NS}.aura_linker.title'] = old18['tc.research_name.TB.NodeLinker']
 L[f'research.{NS}.aura_linker.stage_0'] = join(old18['tc.research_text.TB.NodeLinker'], *[old18[f'tb.rec.nodeLink.page.{i}'] for i in range(3)])
-L[f'research.{NS}.aura_linker.stage_1'] = ('An arcane workbench recipe: an arcane workbench charger in each upper corner around a primal charm; below it two obsidian '
-                                           'totems and an alumentum; at the bottom two more obsidian totems and obsidian.')
+L[f'research.{NS}.aura_linker.stage_1'] = ('An arcane workbench recipe: an arcane workbench charger in each upper corner around a primal charm, with two obsidian '
+                                           'totems and an alumentum below it and two more obsidian totems and obsidian at the bottom.')
 
 # ---- B12b: the Alumentum Alchemical Furnace (Q3 A: the name differs from the original's "Advanced Alchemical Furnace", which the host's multiblock owns;
 # the research text is the original's TB.AdvAlc page, unchanged; the subtitle is the original's)
@@ -651,7 +651,7 @@ L[f'research.{NS}.taint_minor.title'] = 'Concentrated Taint'
 L[f'research.{NS}.taint_minor.stage_0'] = join('A flask of the plague',
     'Boil enough Vitium down in the crucible and a single flask holds more taint than a whole blighted grove. Poured out on the ground, '
     'it sends taint fibres through the land around you and turns it into tainted lands; poured into an aura node, it taints the node. '
-    'Pressed on a creature, it poisons it with taint, and a person so treated tears off their armour in panic. Drinking it is another '
+    'Pressed on a creature, it poisons it with taint, and a person so treated tears off their armor in panic. Drinking it is another '
     'matter. Only one in perfect health survives the draught, and barely; what it does to the mind seems to depend on how deep in the '
     'world it is drunk.')
 L[f'research.{NS}.taint_minor.stage_1'] = 'In the crucible: a glass bottle in a cauldron holding 32 vitium and 16 alienis.'
