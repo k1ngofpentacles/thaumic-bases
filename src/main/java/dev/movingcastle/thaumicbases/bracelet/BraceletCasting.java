@@ -136,8 +136,14 @@ public final class BraceletCasting {
     }
 
     private static void fx(ServerPlayer player, byte mode, ItemStack focus, boolean mainHand) {
+        fx(player, mode, focus, mainHand, false);
+    }
+
+    /** {@code offhandWand}: the cast goes through the off-hand wand (0.16.0, OH2); public for the QA look trigger. */
+    public static void fx(ServerPlayer player, byte mode, ItemStack focus, boolean mainHand, boolean offhandWand) {
         int color = FocusItems.isFocus(focus) ? FocusItems.color(focus, player.registryAccess()) : 0xFFFFFF;
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new BraceletFxPayload(player.getId(), mode, color, mainHand));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player,
+                new BraceletFxPayload(player.getId(), mode, color, mainHand, offhandWand));
     }
 
     /**

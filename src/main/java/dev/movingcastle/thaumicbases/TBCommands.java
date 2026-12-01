@@ -23,6 +23,7 @@ import dev.movingcastle.thaumicbases.ukulele.UkuleleStance;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.registry.TTWandParts;
 import dev.movingcastle.thaumicbases.bracelet.BraceletCasting;
+import dev.movingcastle.thaumicbases.network.BraceletFxPayload;
 import dev.movingcastle.thaumicbases.bracelet.DualGraftCast;
 import dev.movingcastle.thaumicbases.registry.TBItems;
 import dev.movingcastle.thaumicbases.ukulele.UkuleleVariant;
@@ -76,7 +77,11 @@ public final class TBCommands {
                                 .then(Commands.literal("instant").executes(c -> dualKit(c, CastStyle.INSTANT)))
                                 .then(Commands.literal("bolt").executes(TBCommands::boltKit))
                                 .then(Commands.literal("press").executes(c -> dualPress(c, true)))
-                                .then(Commands.literal("release").executes(c -> dualPress(c, false))))));
+                                .then(Commands.literal("release").executes(c -> dualPress(c, false))))
+                        .then(Commands.literal("offhand")
+                                .then(Commands.literal("look").executes(c -> offhandLook(c, BraceletFxPayload.HOLD)))
+                                .then(Commands.literal("burst").executes(c -> offhandLook(c, BraceletFxPayload.BURST)))
+                                .then(Commands.literal("release").executes(c -> offhandLook(c, BraceletFxPayload.RELEASE))))));
     }
 
     private static SpellNode node(String ns, String part, SpellNode... children) {
@@ -177,6 +182,27 @@ public final class TBCommands {
         p.setData(TTAttachments.CASTER_COOLDOWN, 0L);
         BraceletApi.setCooldown(p, 0);
         c.getSource().sendSuccess(() -> Component.literal("Cast-key bolt kit: bracelet bolt in the Curios slot, idle wand in the off hand. Run qa dual press."), false);
+        return 1;
+    }
+
+    /**
+     * {@code /thaumicbases qa offhand look|burst|release}: the look of a cast through the off-hand wand (0.16.0, OH2) before the cast
+     * exists. {@code look} and {@code burst} give the {@code qa dual bolt} kit (worn bracelet bolt, idle wand in the off hand) and send the
+     * bracelet fx flagged "through the off-hand wand": a held cast ({@code look}, until {@code release}) or one cast ({@code burst}). Nothing
+     * is cast or spent; the real cast sends the same fx.
+     */
+    private static int offhandLook(CommandContext<CommandSourceStack> c, byte mode) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ItemStack focus = BraceletCasting.curio(p).getItem() instanceof CastingBracelet b ? b.socketedFocus(BraceletCasting.curio(p)) : ItemStack.EMPTY;
+        if (mode != BraceletFxPayload.RELEASE) {
+            if (boltKit(c) == 0) {
+                return 0;
+            }
+            ItemStack worn = BraceletCasting.curio(p);
+            focus = ((CastingBracelet) worn.getItem()).socketedFocus(worn);
+            BraceletCasting.fx(p, BraceletFxPayload.PREPARE, focus, false, true);
+        }
+        BraceletCasting.fx(p, mode, focus, false, true);
         return 1;
     }
 

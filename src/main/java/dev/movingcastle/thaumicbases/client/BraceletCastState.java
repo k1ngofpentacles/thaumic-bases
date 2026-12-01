@@ -40,11 +40,14 @@ public final class BraceletCastState {
         boolean holding;
         int color;
         boolean mainHand;
+        boolean offhandWand;
     }
 
     private static final Map<Integer, State> STATES = new HashMap<>();
     /** Entity id to the game time until which a {@link BraceletFxPayload#PREPARE} counts as casting. */
     private static final Map<Integer, Float> PENDING = new HashMap<>();
+    /** The pending casts (PENDING) that go through an off-hand wand. */
+    private static final java.util.Set<Integer> PENDING_WAND = new java.util.HashSet<>();
     /** Long enough to cover the host's spell packets and the first tick of the arm's raise. */
     private static final float PENDING_TICKS = 2.0F;
 
@@ -60,6 +63,11 @@ public final class BraceletCastState {
         if (fx.mode() == BraceletFxPayload.PREPARE) {
             // A cast is about to start: count it as casting until the arm is up, without raising the arm.
             PENDING.put(fx.entityId(), now + PENDING_TICKS);
+            if (fx.offhandWand()) {
+                PENDING_WAND.add(fx.entityId());
+            } else {
+                PENDING_WAND.remove(fx.entityId());
+            }
             return;
         }
         State state = STATES.get(fx.entityId());
@@ -71,6 +79,7 @@ public final class BraceletCastState {
         if (fx.mode() != BraceletFxPayload.RELEASE) {
             state.color = fx.color();
             state.mainHand = fx.mainHand();
+            state.offhandWand = fx.offhandWand();
         }
         switch (fx.mode()) {
             case BraceletFxPayload.HOLD -> {
@@ -118,6 +127,24 @@ public final class BraceletCastState {
         return !STATES.isEmpty() && raise(entity, 0.0F) > 0.0F;
     }
 
+    /**
+     * Whether that entity's cast-key cast goes through the wand in its off hand (0.16.0, OH2): from the cast-start notice until the arm
+     * state ends. Read by the look (pose, ring, tip); written only by the server's fx.
+     */
+    public static boolean offhandWand(LivingEntity entity) {
+        if (PENDING_WAND.contains(entity.getId()) && casting(entity)) {
+            return true;
+        }
+        State state = STATES.get(entity.getId());
+        return state != null && state.offhandWand;
+    }
+
+    /** The cast's colour (the focus colour the server sent), or white when none is known. */
+    public static int color(LivingEntity entity) {
+        State state = STATES.get(entity.getId());
+        return state != null ? state.color : 0xFFFFFF;
+    }
+
     /** The casting arm: the main arm for a bracelet held in the main hand, else the off arm (worn or shield slot). */
     public static HumanoidArm castingArm(LivingEntity entity) {
         State state = STATES.get(entity.getId());
@@ -160,11 +187,13 @@ public final class BraceletCastState {
         if (level == null) {
             STATES.clear();
             PENDING.clear();
+            PENDING_WAND.clear();
             return;
         }
         float now = level.getGameTime();
         if (!PENDING.isEmpty()) {
             PENDING.values().removeIf(until -> now > until);
+            PENDING_WAND.retainAll(PENDING.keySet());
         }
         Iterator<Map.Entry<Integer, State>> it = STATES.entrySet().iterator();
         while (it.hasNext()) {

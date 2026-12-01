@@ -11,9 +11,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * Server to every client tracking the caster (and the caster): a bracelet cast happened, so raise that player's casting
  * arm and spray particles in the spell's colour. {@link #BURST}: one cast (the arm goes up, then down);
  * {@link #HOLD} / {@link #RELEASE}: a channelled or charged spell starts and stops. {@code mainHand}: the cast came from
- * a bracelet held in the main hand (that arm rises); otherwise the off arm (worn, or in the shield slot).
+ * a bracelet held in the main hand (that arm rises); otherwise the off arm (worn, or in the shield slot). {@code offhandWand}
+ * (0.16.0, OH2): the cast goes through a wand in the off hand, empowered by the worn bracelet.
  */
-public record BraceletFxPayload(int entityId, byte mode, int color, boolean mainHand) implements CustomPacketPayload {
+public record BraceletFxPayload(int entityId, byte mode, int color, boolean mainHand, boolean offhandWand) implements CustomPacketPayload {
     public static final byte BURST = 0;
     public static final byte HOLD = 1;
     public static final byte RELEASE = 2;
@@ -28,7 +29,13 @@ public record BraceletFxPayload(int entityId, byte mode, int color, boolean main
             ByteBufCodecs.BYTE, BraceletFxPayload::mode,
             ByteBufCodecs.INT, BraceletFxPayload::color,
             ByteBufCodecs.BOOL, BraceletFxPayload::mainHand,
+            ByteBufCodecs.BOOL, BraceletFxPayload::offhandWand,
             BraceletFxPayload::new);
+
+    /** A cast that does not go through an off-hand wand. */
+    public BraceletFxPayload(int entityId, byte mode, int color, boolean mainHand) {
+        this(entityId, mode, color, mainHand, false);
+    }
 
     @Override
     public Type<? extends CustomPacketPayload> type() {
