@@ -20,7 +20,10 @@ import dev.movingcastle.thaumicbases.api.bracelet.BraceletStance;
 import dev.movingcastle.thaumicbases.api.bracelet.CastingBracelet;
 import dev.movingcastle.thaumicbases.ukulele.UkuleleGraftCast;
 import dev.movingcastle.thaumicbases.ukulele.UkuleleStance;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
+import com.leclowndu93150.thaumaturge.registry.TTWandParts;
 import dev.movingcastle.thaumicbases.bracelet.BraceletCasting;
+import dev.movingcastle.thaumicbases.bracelet.DualGraftCast;
 import dev.movingcastle.thaumicbases.registry.TBItems;
 import dev.movingcastle.thaumicbases.ukulele.UkuleleVariant;
 import java.util.LinkedHashMap;
@@ -66,7 +69,13 @@ public final class TBCommands {
                                 .then(Commands.literal("channel").executes(c -> kit(c, true)))
                                 .then(Commands.literal("press").executes(c -> press(c, true)))
                                 .then(Commands.literal("release").executes(c -> press(c, false)))
-                                .then(Commands.literal("stop").executes(TBCommands::stop)))));
+                                .then(Commands.literal("stop").executes(TBCommands::stop)))
+                        .then(Commands.literal("dual")
+                                .then(Commands.literal("channel").executes(c -> dualKit(c, CastStyle.CHANNELED)))
+                                .then(Commands.literal("charged").executes(c -> dualKit(c, CastStyle.CHARGED)))
+                                .then(Commands.literal("instant").executes(c -> dualKit(c, CastStyle.INSTANT)))
+                                .then(Commands.literal("press").executes(c -> dualPress(c, true)))
+                                .then(Commands.literal("release").executes(c -> dualPress(c, false))))));
     }
 
     private static SpellNode node(String ns, String part, SpellNode... children) {
@@ -113,6 +122,45 @@ public final class TBCommands {
         }
         p.setData(TTAttachments.CASTER_COOLDOWN, 0L);
         c.getSource().sendSuccess(() -> Component.literal("Ukulele graft kit (" + (channel ? "channel" : "instant") + "), playing."), false);
+        return 1;
+    }
+
+    /**
+     * {@code /thaumicbases qa dual channel|charged|instant}: a wand with a channelled, charged or instant focus in the main hand, an iron bracelet
+     * with an instant fire tone in the Curios slot, all research, and the server logging each dual-graft phase as {@code [tb qa dual]}.
+     * <b>The client must hold use</b> (the harness {@code use_hold}); {@code press} and {@code release} are the real cast key path.
+     */
+    private static int dualKit(CommandContext<CommandSourceStack> c, CastStyle style) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        var slot = CuriosApi.getCuriosInventory(p).flatMap(inv -> inv.getStacksHandler("bracelet"));
+        if (slot.isEmpty()) {
+            c.getSource().sendFailure(Component.literal("No Curios bracelet slot."));
+            return 0;
+        }
+        slot.get().getStacks().setStackInSlot(0, bracelet(focus(CastStyle.INSTANT, node(TT, "projectile", node(TT, "fire")))));
+        ItemStack wand = ItemWand.create(TTItems.WAND.get(), TTWandParts.CAP_IRON.get(), TTWandParts.STAFF_SILVERWOOD.get(), false);
+        WandVisHelper.fill(wand);
+        SpellNode aim = style == CastStyle.CHANNELED ? node(TT, "beam", node(TT, "frost")) : node(TT, "bolt", node(TT, "frost"));
+        ((ItemWand) wand.getItem()).socketFocus(wand, focus(style, aim));
+        ResearchGrants.grantAll(p);
+        p.stopUsingItem();
+        p.setItemInHand(InteractionHand.MAIN_HAND, wand);
+        p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        p.setData(TTAttachments.CASTER_COOLDOWN, 0L);
+        BraceletApi.setCooldown(p, 0);
+        DualGraftCast.QA_LOG = true;
+        c.getSource().sendSuccess(() -> Component.literal("Dual cast kit (" + style + "): hold use, then press the cast key or run qa dual press. Phases log as [tb qa dual]."), false);
+        return 1;
+    }
+
+    private static int dualPress(CommandContext<CommandSourceStack> c, boolean press) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        DualGraftCast.QA_LOG = true;
+        if (press) {
+            BraceletCasting.press(p);
+        } else {
+            BraceletCasting.release(p);
+        }
         return 1;
     }
 

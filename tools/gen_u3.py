@@ -1,0 +1,46 @@
+"""U-3 part B2: the research entry `thaumicbases:dual_casting` (Q8: one new Bases entry after the bracelet entry unlocks the held-caster graft;
+casting each hand on its own needs nothing new) and the graft's action-bar messages. Text in the original author's voice, rules from
+docs/design/dual-casting-decisions.md. Lang is read-modify-write, so this generator runs AFTER gen_lang.py (and gen_u1.py).
+Cost: the tab's FORMULA (gen_all.py) is the tab's; the entry's own note aspects follow the neighbouring bracelet entries (3 each).
+Run from the module root via gen_all.py.
+"""
+import json
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from genlib import *
+
+R = lambda x: f'{NS}:{x}'
+
+# The casting bracelet's first entry is the parent; the cell below it was free on the tab map (2026-12-01).
+entry('dual_casting', -5, 1, R('iron_bracelet'), [R('iron_bracelet')],
+      [('praecantatio', 3), ('instrumentum', 3), ('potentia', 3), ('auram', 3)], complexity=2)
+
+TITLE = 'Two Hands, One Spell'
+STAGE_0 = ('A wand in one hand, a bracelet on the other wrist<BR><BR>You have been casting from both hands for a while now: the wand or staff '
+           'on the right-click, the bracelet at the cast key (V). Each has its own rest between casts, and neither troubles the other. But one '
+           'evening, holding a channeled spell with the wand and pressing V without thinking, you saw the two spells run into one another.<BR><BR>'
+           'You have found that the wand may keep the shape of its spell while the bracelet lends it what it does. The wand aims; the bracelet '
+           'gives the effects.')
+STAGE_1 = ('While a staff, sceptre, wand or bracelet in your main hand holds a channeled or a charged spell, '
+           'press V. The spell in your main hand keeps its deliveries and its modifiers, but the effects of the focus in your worn bracelet '
+           'take the place of its own. A spell that casts at once cannot be joined this way. With such a focus in your main hand, or with nothing '
+           'in use there, V casts the worn bracelet alone, as it always did.<BR><BR>'
+           'A channeled spell goes out as the combined spell at every pulse for as long as you hold V; let go of V and your main hand goes on '
+           'channeling its own spell. A charged spell is marked when you press V, and the combined spell leaves your hand when you '
+           'let go of the charge. Let it go too soon and nothing is cast.<BR><BR>'
+           'Your main hand pays for the whole combined spell from its own store and takes its own rest. The worn '
+           'bracelet pays nothing, and the rest of V is untouched. Take care: two foci together may be too intricate, and a spell made '
+           'for a shield cannot be lent. Then nothing is cast and nothing is spent. '
+           'While you play the ukulele or the drum, V is theirs and the spells are not joined.')
+
+lp = f'src/main/resources/assets/{NS}/lang/en_us.json'
+L = json.load(open(lp, encoding='utf-8'))
+L[f'research.{NS}.dual_casting.title'] = TITLE
+L[f'research.{NS}.dual_casting.stage_0'] = STAGE_0
+L[f'research.{NS}.dual_casting.stage_1'] = STAGE_1
+L[f'message.{NS}.dual_no_effects'] = 'Your worn bracelet has no effect to lend'
+L[f'message.{NS}.bracelet_equip_refused'] = 'The wrist will bear only one bracelet.'
+L[f'message.{NS}.dual_no_aim'] = 'The spell in your hand has nothing to aim'
+json.dump(dict(sorted(L.items())), open(lp, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+print('U3 B2 written: research entry dual_casting and three messages')

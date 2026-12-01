@@ -1,0 +1,46 @@
+{
+  "category": "thaumicbases:thaumicbases",
+  "name": "research.thaumicbases.dual_casting.title",
+  "parents": [
+    "thaumicbases:iron_bracelet"
+  ],
+  "column": -5,
+  "row": 1,
+  "icons": [
+    "thaumicbases:iron_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicbases.dual_casting.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicbases:thaumicbases",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumicbases.dual_casting.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

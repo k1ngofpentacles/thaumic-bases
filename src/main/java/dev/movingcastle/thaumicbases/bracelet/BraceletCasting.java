@@ -211,6 +211,10 @@ public final class BraceletCasting {
         if (onCooldown(player)) {
             return;
         }
+        // Dual casting (U-3 B2): V while the main-hand caster channels or charges lends this bracelet's effects to that spell.
+        if (!plain && DualGraftCast.press(player, bracelet, focus)) {
+            return;
+        }
         // A stance's own cast (the ukulele's graft) replaces the branches below.
         BraceletStanceCast over = stance != null ? stance.override(player, bracelet) : null;
         if (over != null && over.press(player, bracelet, focus)) {
@@ -245,6 +249,7 @@ public final class BraceletCasting {
     }
 
     public static void release(ServerPlayer player) {
+        DualGraftCast.release(player);
         Long start = HELD.remove(player.getUUID());
         boolean plain = mainHandStance(player);
         ItemStack bracelet = caster(player);
@@ -277,6 +282,7 @@ public final class BraceletCasting {
 
     /** Stops any held cast, as when the focus changes. */
     public static void cancel(ServerPlayer player) {
+        DualGraftCast.cancel(player);
         boolean held = HELD.remove(player.getUUID()) != null;
         // The ukulele's own channel (a graft or the strumming spell) shows no wrist fx: end it, send nothing else.
         boolean stance = dev.movingcastle.thaumicbases.ukulele.UkuleleGraftCast.active(player);
@@ -377,12 +383,19 @@ public final class BraceletCasting {
         if (bracelet == null || !(bracelet.getItem() instanceof CastingBracelet item)) {
             return;
         }
-        if (item.kind().volley()) {
-            float cap = Math.max(0.1F, WandVisHelper.getParts(bracelet).cap().baseCostModifier());
-            event.setVisCost(event.visCost() * VOLLEY_MODIFIER / cap);
-        } else {
-            event.setVisCost(event.visCost() * DISCOUNT);
+        event.setVisCost(event.visCost() * priceFactor(bracelet));
+    }
+
+    /** The factor a bracelet's cast takes off (or, for the volley kinds, puts on) the vis: 1 for anything that is not a bracelet. */
+    static float priceFactor(ItemStack stack) {
+        if (!(stack.getItem() instanceof CastingBracelet item)) {
+            return 1.0F;
         }
+        if (item.kind().volley()) {
+            float cap = Math.max(0.1F, WandVisHelper.getParts(stack).cap().baseCostModifier());
+            return VOLLEY_MODIFIER / cap;
+        }
+        return DISCOUNT;
     }
 
     /** The bracelet whose cast is running on this thread, or empty. */
@@ -482,6 +495,7 @@ public final class BraceletCasting {
             player.drop(off, false);
         }
         NeoForge.EVENT_BUS.post(new BraceletEquipRefusedEvent(player, refused));
+        PacketDistributor.sendToPlayer(player, new dev.movingcastle.thaumicbases.network.BraceletEquipRefusedPayload());
     }
 
     private static void setCooldown(Player player, ItemStack bracelet, int ticks, boolean v) {

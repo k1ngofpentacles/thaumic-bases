@@ -8,6 +8,9 @@
   with or endorsed by them or by Modbder.
   The ukulele's first-person cast swirl draws with Thaumaturge's own beam textures and render types (`BeamRenderType.NODE_TYPE`,
   `TRUNK_BEAM`) by reference at run time; nothing of them is copied into or shipped with this mod.
+  The dual-cast look (two hands joining) likewise uses Thaumaturge by reference at run time, copying and shipping nothing: the sparkle
+  particle through `ClientEffects.drawSimpleSparkle`, the sounds `thaumaturge:hhon`, `thaumaturge:wandfail` and `thaumaturge:hhoff` by id,
+  and `WandTipTracker.firstPersonTip()` for the wand tip.
 - Port code and adaptation: k1ngofpentacles (MIT).
 
 ## Licence boundary (0.5.1: all adapted Thaumic Bases material is CC BY-SA 4.0, our own is MIT)
