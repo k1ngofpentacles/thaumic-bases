@@ -16,7 +16,8 @@
   `FocusItems.spell`. The own view's dots use vanilla's `minecraft:textures/particle/flash.png` by reference.
   Wand-tip starts (0.15.0): four small client mixins into Thaumaturge's classes (`BeamAnchor.castPoint`, `WandTipTracker.WandSource.tip`,
   `StreamEffectClientHandler.dispatch`, `NodeRenderer.drainHand`) hand the host the drawn wand tip as the start of its beams, bolts and
-  drain streams. Each only changes a returned point or one argument; no Thaumaturge code is copied.
+  drain streams. A fifth (0.15.2) into `StreamEffectClientHandler.localWand` answers "no local wand" for the own player's bracelet beam beside
+  an idle wand. Each only changes a returned value or one argument; no Thaumaturge code is copied.
 - Port code and adaptation: k1ngofpentacles (MIT).
 
 ## Licence boundary (0.5.1: all adapted Thaumic Bases material is CC BY-SA 4.0, our own is MIT)

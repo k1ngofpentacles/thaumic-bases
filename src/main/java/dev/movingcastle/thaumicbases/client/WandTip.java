@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.client.casters.WandTipTracker;
 import com.leclowndu93150.thaumaturge.client.model.WandItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.movingcastle.thaumicbases.api.bracelet.CastingBracelet;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.Util;
@@ -168,6 +169,35 @@ public final class WandTip {
             hostChanged = true;
         }
         return null;
+    }
+
+    /** Development: "host" leaves the host's pick of the local wand alone (the "before" of the round 7 pair). */
+    public static final String LOCAL_WAND_PROPERTY = "thaumicbases.localwand";
+
+    /**
+     * For the host's pick of the own player's wand for a beam or bolt it tags with a hand ({@code wandSource}, the host's
+     * {@code WandTipTracker.WandSource}, never null): whether that effect is not that wand's after all. True while the own
+     * player's bracelet arm is up and the picked hand is not in use: the cast key's channel of a worn bracelet, which the host
+     * tags with the main hand. A wand in use in the picked hand keeps the effect (a plain cast, the joined cast), and so does a
+     * bracelet held in that hand (its own casts raise the arm too). One empty-map check when no bracelet cast is running.
+     */
+    public static boolean notTheWands(Object wandSource) {
+        if (hostChanged) {
+            return false;
+        }
+        try {
+            if (wandSource instanceof WandTipTracker.WandSource source && BraceletCastState.casting(source.player())) {
+                LivingEntity player = source.player();
+                if (player.isUsingItem() && player.getUsedItemHand() == source.hand()) {
+                    return false;
+                }
+                return !(player.getItemInHand(source.hand()).getItem() instanceof CastingBracelet)
+                        && !"host".equals(System.getProperty(LOCAL_WAND_PROPERTY));
+            }
+        } catch (LinkageError changed) {
+            hostChanged = true;
+        }
+        return false;
     }
 
     /**

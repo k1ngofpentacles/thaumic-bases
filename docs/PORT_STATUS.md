@@ -1,10 +1,22 @@
+## 0.15.2: the own player's cast-key beam no longer flickers beside an idle wand (user, 2026-12-01, "Client mixin, next build")
+
+- New soft client mixin `mixin/client/BraceletBeamLocalWandMixin` (RETURN of Thaumaturge's `StreamEffectClientHandler.localWand`): while the own
+  player's bracelet arm is up and the hand the host picked is not in use (and holds no bracelet), the host gets "no local wand", so the beam
+  is built and ended as with an empty hand (`WandTip.notTheWands`). Once per stream packet of the own player, never per tick. Nothing changes on
+  the server or for other players. Development value `thaumicbases.localwand=host` restores the host's pick. Look worker round 7.
+- **Update watch: now six client mixins, five of them soft into Thaumaturge** (the five in the U-3 list below, plus
+  `StreamEffectClientHandler.localWand(LocalPlayer, ClientboundStreamEffectPayload) : WandTipTracker$WandSource`, private static, 1.1.1). Re-check all
+  five on every Thaumaturge update.
+- Open (no change): a real host bolt from the cast key with an idle off-hand wand (needs a server change); a worn bracelet's channel while
+  another bracelet is held idle.
+
 ## 0.15.1: only a wand in use gives the tip (user, 2026-12-01, "Fix in a follow-up build")
 
 - `client/WandTip.source` (beams and the node drain seen from outside) answers only for the hand in use; a held idle wand gives nothing, so
   a worn bracelet's cast-key beam no longer starts on it. Hand-tagged effects (bolts, the own wand source) use `wandCast`: the hand in use,
   or, with no use held (the host's instant cast and charged release), any hand unless the bracelet arm is up (`BraceletCastState.casting`).
   The 0.15.0 rule only behind the development value `thaumicbases.wandtip=held`. Look worker round 6 (notes, section "Round 6").
-- Known, not fixed (the host): with a wand in the main hand the own player's cast-key channel beam flickers (since 0.14); the host tags the
+- Known, fixed in 0.15.2 (client mixin): with a wand in the main hand the own player's cast-key channel beam flickered (since 0.14); the host tags the
   pulse with the main hand and expires a channel beam whose wand is not in use. Other players see it steady. Unshot: a cast-key instant cast
   with an idle off-hand wand may start its bolt on that wand for the first frames.
 - Needs in-game testing: within the `dual_casting` check (wand-tip starts), with an idle wand held during bracelet casts.
