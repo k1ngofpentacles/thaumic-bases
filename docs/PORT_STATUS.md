@@ -1,4 +1,4 @@
-## 0.15.3: a cast-key bolt beside an idle off-hand wand starts at the bracelet (user, 2026-12-01, "Go ahead with the cast-key bolt fix"; PROVISIONAL, not deployed)
+## 0.15.3: a cast-key bolt beside an idle off-hand wand starts at the bracelet (user, 2026-12-01, "Go ahead with the cast-key bolt fix"; look round 8 confirms it; DEPLOYED on "Deploy now, no push (Recommended)", not pushed)
 
 - The fault: the host's bolt packet goes out inside the host cast, before our BURST fx, so the client did not yet know a bracelet cast was
   starting when it picked the bolt's start (idle wand). Also `BraceletCastState.casting` was false on the tick the arm state was created.
