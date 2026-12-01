@@ -1,7 +1,7 @@
 # Thaumic Bases (Thaumaturge port)
 
 Thaumic Bases 1.3 (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge.
-Mod id `thaumicbases`, version 0.14.1 (**beta**: built and pack-tested, not yet played through).
+Mod id `thaumicbases`, version 0.15.0 (**beta**: built and pack-tested, not yet played through).
 
 **B1, tobacco:**
 - the Tobacco crop (eight growth stages, farmland, light), Tobacco Seeds, Tobacco Leaves Pile;
@@ -77,6 +77,16 @@ Mod id `thaumicbases`, version 0.14.1 (**beta**: built and pack-tested, not yet 
   Curios slot, V while playing casts a graft: the worn bracelet's deliveries and modifiers carry the main-hand focus's songs, instant or
   channelled, aimed from the eye and drawn from the headstock. A song part is refused in any cast made without the ukulele played.
   Playing pose, aim turn, first-person view and strummed cast sounds.
+
+**Dual casting (0.15.0, new design, not in the original):**
+- With a bracelet worn in the Curios slot, press V while the wand (or bracelet) in your main hand channels or charges: the worn bracelet's
+  effects join the main-hand spell. A channel carries them while it runs; a charged cast is marked and fires with them on release. The graft
+  pays its own aspects and has its own cooldown, shown by a chip right of the hotbar. Unlocked by the "Dual Casting" research after the iron bracelet.
+- Only one off-hand bracelet at a time: a bracelet bounces back from the Curios slot while one is held in the off hand, and the reverse.
+- The bracelet hand comes to the wand (a stance with the bracelet side leading, the wand levelled from behind), with a sparkle thread to the tip,
+  a join sound and a first-person view of its own.
+- Every beam, its swirl, bolts and node-drain streams now leave the drawn tip of a Thaumaturge wand in third person, bracelet or not
+  (small fail-soft client mixins into Thaumaturge; without them the host's own start points are used).
 
 Requires NeoForge 21.1.265+, Thaumaturge 1.1.x, Curios 9.5.1+ and Castle Lib 0.2.0+ (https://github.com/k1ngofpentacles/castle-lib).
 Create, Dynamic Trees 1.7.2+, Thaumic Concilium and Just Another Witchery Remake are optional.

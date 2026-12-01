@@ -1,3 +1,35 @@
+## U-3 (0.15.0): dual casting, a worn bracelet joined to the main-hand caster (new design, `docs/design/dual-casting-decisions.md`)
+
+- Bracelet API (B1, additive; hook contract in `docs/design/dual-casting-design.md` section 6): V has its own cooldown everywhere (attachment
+  `BRACELET_COOLDOWN`, `BraceletApi.onCooldown/cooldown/setCooldown`, `BraceletCooldownPayload` for the HUD); V sets no vanilla item cooldown, so a
+  same-kind bracelet still answers right-click (the host's own cooldown is kept). One off-hand bracelet: a bracelet bounces back from the Curios
+  slot while one is in the off hand and the reverse (`CastingBracelet.canEquip`, `BraceletEquipRefusedEvent`, a line and a sound). Graft gates
+  `registerGraftGate`/`graftRefusal`; queries `vChannelling`, `mainCaster`, `BraceletStance.priority()`.
+- Graft (B2, `api/bracelet/BraceletGraft`, `bracelet/DualGraftCast`, `DualGraftEvent`): V while the main-hand wand or bracelet channels joins the
+  worn bracelet's effects to it; V while it charges marks the cast and the release fires it with them; an instant main focus does not join (V casts
+  the bracelet alone). The graft pays its own aspects and its cooldown (charged: the host's Pre is cancelled, cooldown = the graft's summary / 2,
+  a held bracelet halves it again; channel: the root node is cancelled, the wand's vis put back on Post, the graft paid and cast). Drum and ukulele
+  stances keep their own V. V's cooldown blocks the press. Research `thaumicbases:dual_casting` (under `iron_bracelet`, cell -5,1). Payloads
+  `DualGraftPayload` (phases 1-6) and `BraceletEquipRefusedPayload`. QA command `/thaumicbases qa dual channel|charged|instant|press|release`.
+- Look (chief's look worker, five rounds, approved by the user 2026-12-01): `client/DualCast`, `DualCastArmPose` (two stances: base for every
+  aimed and caster-centred delivery, inward for self casts), `DualCastFirstPerson` (view B, along; the own view draws the held wand through the
+  host's public `WandRenderers.render` while joined), `DualCastFx` (sparkle thread from the gem to the tip, join sound, refused-equip line and
+  sound, release kick), `DualCastHud` (the V cooldown chip right of the hotbar). `client/WandTip`: every drawn Thaumaturge wand's tip is sampled
+  in the item-in-hand layer, so beams, their swirl, bolts and the node-drain stream leave the drawn tip in third person, bracelet or not.
+- **Update watch (not a licence exception):** five client mixins, each fail-soft (`require = 0`; the four into Thaumaturge `@Pseudo` with
+  string targets), copying no code. Vanilla `ItemInHandLayer.renderArmWithItem` (`DualCastItemAngleMixin`); Thaumaturge 1.1.1
+  `BeamAnchor.castPoint(LivingEntity, float)`, `WandTipTracker$WandSource.tip()`, `StreamEffectClientHandler.dispatch(ClientboundStreamEffectPayload)`
+  (the `BoltInstance` constructor's first argument), `NodeRenderer.drainHand(Player, LocalPlayer, float)`. Re-check all four on every
+  Thaumaturge update; a changed signature only drops the effect back to the host's own start point (proved by renaming the targets).
+- Left as they are (chief, on cards for the user): other players' cast particles and carriers (projectile, mine, cloud...) still start where
+  the server puts them; `WandTip.source` answers with a held idle wand; a bracelet held in the hand is sampled like a wand.
+- Under watch: the main spell's own cast sounds still play on each channel-graft pulse.
+- Tests `BasesU3Tests` (`bases_u3_`, 21). Render harness: the look worker's 45 scenes (`bases_dual_casting.json`) plus a real graft
+  driven by the QA commands (base channel, own view, charged, inward).
+- Needs in-game testing (QA check `dual_casting`): the join's feel and the pose (to be tuned in game), the first-person view, charged mark and
+  release, the chip, the refused equip, wand-tip starts from every angle and for other players, sneaking/riding/left-handed/shaders,
+  the sounds.
+
 ## U-2 (0.14.1): the ukulele stance, one ukulele, the graft cast (new design, `docs/design/ukulele-bracelet-decisions.md`)
 
 - One ukulele: the eight variant items, their infusions and models are gone (pre-launch, no migration); the `ukulele_<v>` research entries keep

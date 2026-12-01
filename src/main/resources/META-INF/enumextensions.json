@@ -35,6 +35,15 @@
         "class": "dev/movingcastle/thaumicbases/client/ScytheArmPose",
         "field": "HOLD"
       }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "THAUMICBASES_DUAL_CAST",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/movingcastle/thaumicbases/client/DualCastArmPose",
+        "field": "POSE"
+      }
     }
   ]
 }

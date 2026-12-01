@@ -10,7 +10,13 @@
   `TRUNK_BEAM`) by reference at run time; nothing of them is copied into or shipped with this mod.
   The dual-cast look (two hands joining) likewise uses Thaumaturge by reference at run time, copying and shipping nothing: the sparkle
   particle through `ClientEffects.drawSimpleSparkle`, the sounds `thaumaturge:hhon`, `thaumaturge:wandfail` and `thaumaturge:hhoff` by id,
-  and `WandTipTracker.firstPersonTip()` for the wand tip.
+  and `WandTipTracker.firstPersonTip()` for the wand tip. In the own view, while joined, it draws the held wand through Thaumaturge's
+  public `WandRenderers.render(WandItemSpecialRenderer.context(...))` (with `WandItemSpecialRenderer.extract` and `tipModelY`) and tells the
+  host where its tip is with `WandTipTracker.capture(...)`; it reads the main-hand spell's delivery with `FocusCaster.socketedFocus` and
+  `FocusItems.spell`. The own view's dots use vanilla's `minecraft:textures/particle/flash.png` by reference.
+  Wand-tip starts (0.15.0): four small client mixins into Thaumaturge's classes (`BeamAnchor.castPoint`, `WandTipTracker.WandSource.tip`,
+  `StreamEffectClientHandler.dispatch`, `NodeRenderer.drainHand`) hand the host the drawn wand tip as the start of its beams, bolts and
+  drain streams. Each only changes a returned point or one argument; no Thaumaturge code is copied.
 - Port code and adaptation: k1ngofpentacles (MIT).
 
 ## Licence boundary (0.5.1: all adapted Thaumic Bases material is CC BY-SA 4.0, our own is MIT)
