@@ -1,0 +1,31 @@
+{
+  "aspect": "thaumaturge:praemunio",
+  "behavior": {
+    "type": "thaumicbases:song_resistance"
+  },
+  "color": 16762409,
+  "complexity": 3,
+  "vis": 1.0,
+  "icon": "thaumicbases:textures/foci/song_resistance.png",
+  "research": {
+    "entry": "thaumicbases:ukulele_resistance"
+  },
+  "settings": [
+    {
+      "key": "duration",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.0,
+      "vis": 1.0,
+      "name": "spell.thaumicbases.setting.duration",
+      "labels": [
+        "spell.thaumicbases.value.song_resistance.duration.1",
+        "spell.thaumicbases.value.song_resistance.duration.2",
+        "spell.thaumicbases.value.song_resistance.duration.3",
+        "spell.thaumicbases.value.song_resistance.duration.4",
+        "spell.thaumicbases.value.song_resistance.duration.5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "aspect": "thaumaturge:perditio",
+  "behavior": {
+    "type": "thaumicbases:song_confusion"
+  },
+  "color": 8291360,
+  "complexity": 4,
+  "vis": 2.0,
+  "icon": "thaumicbases:textures/foci/song_confusion.png",
+  "research": {
+    "entry": "thaumicbases:ukulele_confusion"
+  }
+}

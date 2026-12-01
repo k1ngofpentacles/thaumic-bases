@@ -1,3 +1,16 @@
+## U-1 (0.13.0): ukulele song parts (new design beyond the port, `docs/design/ukulele-bracelet-decisions.md`)
+
+- Eight EFFECT spell parts `thaumicbases:song_<variant>` (knowledge, calming, electric, resistance, buffing, confusion, growth, love): the
+  variants' effects acting on what a spell hits (`spell/SongEffect`, one class with a variant; targeted cores `UkuleleEffects.*At`, dispatcher
+  `applyAt`). Resistance pins any living target's health for its `duration` setting (data attachment `TBAttachments.HEALTH_PIN`, enforced in
+  `ukulele/HealthPinEvents` on damage and heal, no tick handler). Part JSON, lang and the research paragraph from `tools/gen_u1.py`; each
+  `ukulele_<variant>` research entry unlocks its part (cells, parents and infusion pages unchanged). Tests `BasesU1Tests` (`bases_u1_`, 18).
+- Lane calls: part vis = the original's undiscounted per-use cost (the x0.75 discount comes with the ukulele battery in U-2);
+  `PROVISIONAL(song-numbers)` complexity, aspects, resistance 40 t per step; `PROVISIONAL(song-power)` electric 6 x power. Icons and colours: the chief's
+  look work, approved by the user 2026-12-01 (`tools/gen_song_icons.py`, original drawings).
+- Not yet: the gate (song parts cast only while the ukulele is played) and removal of the variant items come in U-2, so in 0.13.0 songs cast
+  from any caster. Not tested in game.
+
 ## 0.12.2
 
 - Refactor, no behaviour change: the research tab background (one clamped copy, panning with the map) is now drawn by Castle Lib (`castlelib` [0.2.0,), required) from `assets/thaumicbases/castlelib/research_backgrounds.json`. The module's own `BasesResearchBackgroundMixin` and `ResearchBackdrop` are deleted, and so are their host watch items. Test `research_background_registered_with_castlelib` (`BasesB1Tests`).

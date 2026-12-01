@@ -1,0 +1,13 @@
+{
+  "aspect": "thaumaturge:auram",
+  "behavior": {
+    "type": "thaumicbases:song_calming"
+  },
+  "color": 4103831,
+  "complexity": 3,
+  "vis": 2.0,
+  "icon": "thaumicbases:textures/foci/song_calming.png",
+  "research": {
+    "entry": "thaumicbases:ukulele_calming"
+  }
+}

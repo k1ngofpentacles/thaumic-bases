@@ -1,0 +1,13 @@
+{
+  "aspect": "thaumaturge:humanus",
+  "behavior": {
+    "type": "thaumicbases:song_buffing"
+  },
+  "color": 12616949,
+  "complexity": 6,
+  "vis": 20.0,
+  "icon": "thaumicbases:textures/foci/song_buffing.png",
+  "research": {
+    "entry": "thaumicbases:ukulele_buffing"
+  }
+}

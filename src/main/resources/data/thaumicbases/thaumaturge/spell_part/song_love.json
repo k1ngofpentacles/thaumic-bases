@@ -1,0 +1,13 @@
+{
+  "aspect": "thaumaturge:bestia",
+  "behavior": {
+    "type": "thaumicbases:song_love"
+  },
+  "color": 15626134,
+  "complexity": 3,
+  "vis": 1.0,
+  "icon": "thaumicbases:textures/foci/song_love.png",
+  "research": {
+    "entry": "thaumicbases:ukulele_love"
+  }
+}

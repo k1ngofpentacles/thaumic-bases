@@ -1,0 +1,13 @@
+{
+  "aspect": "thaumaturge:potentia",
+  "behavior": {
+    "type": "thaumicbases:song_electric"
+  },
+  "color": 3520767,
+  "complexity": 4,
+  "vis": 0.5,
+  "icon": "thaumicbases:textures/foci/song_electric.png",
+  "research": {
+    "entry": "thaumicbases:ukulele_electric"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "aspect": "thaumaturge:cognitio",
+  "behavior": {
+    "type": "thaumicbases:song_knowledge"
+  },
+  "color": 11570530,
+  "complexity": 3,
+  "vis": 2.0,
+  "icon": "thaumicbases:textures/foci/song_knowledge.png",
+  "research": {
+    "entry": "thaumicbases:ukulele_knowledge"
+  }
+}

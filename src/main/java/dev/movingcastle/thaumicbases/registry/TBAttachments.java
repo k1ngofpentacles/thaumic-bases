@@ -2,6 +2,7 @@ package dev.movingcastle.thaumicbases.registry;
 
 import com.mojang.serialization.Codec;
 import dev.movingcastle.thaumicbases.ThaumicBases;
+import dev.movingcastle.thaumicbases.ukulele.HealthPin;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -17,6 +18,10 @@ public final class TBAttachments {
      */
     public static final Supplier<AttachmentType<Boolean>> TAINT_PROGRESS = ATTACHMENTS.register("taint_progress",
             () -> AttachmentType.builder(() -> Boolean.FALSE).serialize(Codec.BOOL).copyOnDeath().build());
+
+    /** The resistance song's pin on a living entity: not saved (a pin lasts at most seconds), enforced by {@code HealthPinEvents}. */
+    public static final Supplier<AttachmentType<HealthPin>> HEALTH_PIN = ATTACHMENTS.register("health_pin",
+            () -> AttachmentType.<HealthPin>builder(() -> null).build());
 
     private TBAttachments() {
     }

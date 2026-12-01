@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
+import dev.movingcastle.thaumicbases.registry.TBAttachments;
 import dev.movingcastle.thaumicbases.registry.TBDataComponents;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +17,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
@@ -29,6 +31,7 @@ import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * The nine ukuleles' effects (1.8.9 {@code ItemUkulele.onUsingTick}, lines 104-454), one pure static method each taking the level, the
@@ -260,6 +263,146 @@ public final class UkuleleEffects {
         animals.removeIf(a -> a.isInLove() || !a.isAlive());
         if (!animals.isEmpty()) {
             animals.get(level.random.nextInt(animals.size())).setInLove(player);
+        }
+    }
+
+    // ================================================================== targeted cores (U-1: the song spell parts)
+    // Each acts on the target a spell delivery hands over, not on the player's surroundings; no vis is paid here (the spell pays). A target
+    // of the wrong kind is a no-op.
+
+    /** PROVISIONAL(song-power): electric's damage is 6 x the spell's power; whether power should scale it is not decided. */
+    public static final float ELECTRIC_DAMAGE = 6.0F;
+    /** PROVISIONAL(song-numbers): one step of the resistance part's {@code duration} setting, in ticks. */
+    public static final int RESISTANCE_STEP_TICKS = 40;
+
+    /** A player hit gains 1-3 experience (orbs at the player). */
+    public static void knowledgeAt(ServerLevel level, @Nullable LivingEntity caster, Entity target) {
+        if (target instanceof Player player) {
+            ExperienceOrb.award(level, player.position(), level.random.nextInt(3) + 1);
+        }
+    }
+
+    /** A player hit gets the warp ward for 200 ticks, or 120 ticks longer when already warded. */
+    public static void calmingAt(ServerLevel level, @Nullable LivingEntity caster, Entity target) {
+        if (target instanceof Player p) {
+            MobEffectInstance present = p.getEffect(TTMobEffects.WARP_WARD);
+            int ticks = present == null ? 200 : present.getDuration() + 120;
+            p.addEffect(new MobEffectInstance(TTMobEffects.WARP_WARD, ticks, present == null ? 0 : present.getAmplifier(), true, false));
+        }
+    }
+
+    /** A living target takes {@link #ELECTRIC_DAMAGE} x power, an arc from the caster (or from above the target) and the jacobs sound. */
+    public static void electricAt(ServerLevel level, @Nullable LivingEntity caster, Entity target, float power) {
+        if (!(target instanceof LivingEntity living) || !living.isAlive() || living == caster) {
+            return;
+        }
+        RandomSource random = level.random;
+        living.hurt(caster instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().magic(), ELECTRIC_DAMAGE * power);
+        Vec3 end = living.position().add(0.0D, living.getBbHeight() / 2.0D, 0.0D);
+        Vec3 start = caster != null ? caster.position().add(0.0D, 0.5D, 0.0D) : end.add(0.0D, 2.0D, 0.0D);
+        Effects.arcBolt(level, start).to(end).color(ARC_COLOR).send();
+        level.playSound(null, start.x, start.y, start.z, TTSounds.JACOBS.get(), SoundSource.PLAYERS, 1.0F, random.nextFloat() * 2.0F);
+        level.playSound(null, living.getX(), living.getY(), living.getZ(), TTSounds.JACOBS.get(), SoundSource.PLAYERS, 1.0F, random.nextFloat() * 2.0F);
+    }
+
+    /** Pins a living target's health at its current value for {@code ticks} (neither drops nor rises); enforced by {@code HealthPin}. */
+    public static void resistanceAt(ServerLevel level, @Nullable LivingEntity caster, Entity target, int ticks) {
+        if (target instanceof LivingEntity living && living.isAlive()) {
+            living.setData(TBAttachments.HEALTH_PIN.get(), new HealthPin(level.getGameTime() + ticks, living.getHealth()));
+        }
+    }
+
+    /** A player hit gets strength, speed, haste, night vision, water breathing and regeneration for 600 ticks (+600 if present). */
+    public static void buffingAt(ServerLevel level, @Nullable LivingEntity caster, Entity target) {
+        if (target instanceof Player p) {
+            for (Holder<MobEffect> effect : List.of(MobEffects.DAMAGE_BOOST, MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED, MobEffects.NIGHT_VISION,
+                    MobEffects.WATER_BREATHING, MobEffects.REGENERATION)) {
+                giveOrExtend(p, effect, 600);
+            }
+        }
+    }
+
+    /** An animal is hurt for 0; a monster takes a random creature within 16 (6 vertically) as its attacker; a player is blinded and nauseated 100 ticks. */
+    public static void confusionAt(ServerLevel level, @Nullable LivingEntity caster, Entity target) {
+        if (!(target instanceof LivingEntity e) || !e.isAlive() || e == caster) {
+            return;
+        }
+        if (e instanceof Animal animal) {
+            animal.hurt(caster instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().magic(), 0.0F);
+        }
+        if (e instanceof Enemy) {
+            AABB near = new AABB(e.getX() - 16.0D, e.getY() - 6.0D, e.getZ() - 16.0D, e.getX() + 16.0D, e.getY() + 6.0D, e.getZ() + 16.0D);
+            List<LivingEntity> others = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class, near));
+            others.remove(caster);
+            others.remove(e);
+            if (!others.isEmpty()) {
+                LivingEntity other = others.get(level.random.nextInt(others.size()));
+                e.setLastHurtByMob(other);
+                e.setLastHurtMob(other);
+            }
+        }
+        if (e instanceof Player) {
+            e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0, true, false));
+            e.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0, true, false));
+        }
+    }
+
+    /** 64 random-tick tries on plants within 6 blocks of {@code point}, at the point's height (an entity hit gives its position). */
+    public static void growthAt(ServerLevel level, Vec3 point) {
+        RandomSource random = level.random;
+        for (int i = 0; i < 64; i++) {
+            int dx = Mth.floor(point.x + (random.nextDouble() - random.nextDouble()) * 6.0D);
+            int dy = Mth.floor(point.y);
+            int dz = Mth.floor(point.z + (random.nextDouble() - random.nextDouble()) * 6.0D);
+            BlockPos pos = new BlockPos(dx, dy, dz);
+            BlockState state = level.getBlockState(pos);
+            if (isPlant(state.getBlock())) {
+                state.randomTick(level, pos, random);
+            }
+        }
+    }
+
+    /**
+     * An animal hit falls in love (with the caster when a player); any other target: the nearest animal within 4 of {@code point} that is not in love
+     * falls in love. Reading of the design table, "an animal hit falls in love (else the nearest within 4 of the point)".
+     */
+    public static void loveAt(ServerLevel level, @Nullable LivingEntity caster, Entity target, Vec3 point) {
+        Player lover = caster instanceof Player p ? p : null;
+        if (target instanceof Animal animal) {
+            if (animal.isAlive() && !animal.isInLove()) {
+                animal.setInLove(lover);
+            }
+            return;
+        }
+        AABB box = new AABB(point.x - 4.0D, point.y - 4.0D, point.z - 4.0D, point.x + 4.0D, point.y + 4.0D, point.z + 4.0D);
+        Animal best = null;
+        double bestDist = 16.0D;
+        for (Animal a : level.getEntitiesOfClass(Animal.class, box)) {
+            double d = a.position().distanceToSqr(point);
+            if (a.isAlive() && !a.isInLove() && d <= bestDist) {
+                best = a;
+                bestDist = d;
+            }
+        }
+        if (best != null) {
+            best.setInLove(lover);
+        }
+    }
+
+    /** Dispatches the variant's targeted core ({@code point} is the delivery's hit point; SIMPLE does nothing). */
+    public static void applyAt(ServerLevel level, UkuleleVariant variant, @Nullable LivingEntity caster, @Nullable Entity target, Vec3 point,
+            float power, int resistanceTicks) {
+        switch (variant) {
+            case KNOWLEDGE -> knowledgeAt(level, caster, target);
+            case CALMING -> calmingAt(level, caster, target);
+            case ELECTRIC -> electricAt(level, caster, target, power);
+            case RESISTANCE -> resistanceAt(level, caster, target, resistanceTicks);
+            case BUFFING -> buffingAt(level, caster, target);
+            case CONFUSION -> confusionAt(level, caster, target);
+            case GROWTH -> growthAt(level, point);
+            case LOVE -> loveAt(level, caster, target, point);
+            default -> {
+            }
         }
     }
 }

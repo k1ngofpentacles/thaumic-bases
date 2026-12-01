@@ -1,0 +1,13 @@
+{
+  "aspect": "thaumaturge:herba",
+  "behavior": {
+    "type": "thaumicbases:song_growth"
+  },
+  "color": 11067471,
+  "complexity": 3,
+  "vis": 1.0,
+  "icon": "thaumicbases:textures/foci/song_growth.png",
+  "research": {
+    "entry": "thaumicbases:ukulele_growth"
+  }
+}
