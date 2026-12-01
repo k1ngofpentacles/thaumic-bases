@@ -110,9 +110,16 @@ public final class WandTip {
         return entity == mc.player && mc.options.getCameraType().isFirstPerson();
     }
 
+    /** Development: the 0.15.0 rule, where a held wand that is not in use also answers (the "before" of the round 6 pair). */
+    private static boolean heldRule() {
+        return "held".equals(System.getProperty(OFF_PROPERTY));
+    }
+
     /**
      * For the host's points that are computed from an entity alone (a beam's start seen from outside, the hand a node is drained
-     * into): the drawn tip of the wand that entity is using, or holds, else {@code host}.
+     * into): the drawn tip of the wand that entity is using, else {@code host}. A wand that is held but not in use gives nothing
+     * (the user, 2026-12-01): a channelled beam of its holder is then not the wand's (a worn bracelet's from the cast key, say),
+     * and the host's channelled wand casts and its node drain all hold the use.
      */
     public static Vec3 source(LivingEntity entity, Vec3 host) {
         if (SAMPLES.isEmpty() || ownView(entity)) {
@@ -121,13 +128,27 @@ public final class WandTip {
         Vec3 tip;
         if (entity.isUsingItem()) {
             tip = of(entity, entity.getUsedItemHand());
-        } else {
+        } else if (heldRule()) {
             tip = of(entity, InteractionHand.MAIN_HAND);
             if (tip == null) {
                 tip = of(entity, InteractionHand.OFF_HAND);
             }
+        } else {
+            return host;
         }
         return tip == null ? host : tip;
+    }
+
+    /**
+     * Whether an effect the host tags with a hand can be that hand's wand's. While its holder uses an item: only the hand in use.
+     * Otherwise (the host's instant cast and its charged release do not hold the use): yes, unless the holder's bracelet arm is up
+     * for a cast of its own, which the host tags with a hand all the same (the cast key's channel: the main hand).
+     */
+    private static boolean wandCast(LivingEntity holder, InteractionHand hand) {
+        if (holder.isUsingItem()) {
+            return holder.getUsedItemHand() == hand;
+        }
+        return !BraceletCastState.casting(holder) || heldRule();
     }
 
     /**
@@ -140,7 +161,7 @@ public final class WandTip {
         }
         try {
             if (wandSource instanceof WandTipTracker.WandSource source && source.player() == Minecraft.getInstance().player
-                    && !ownView(source.player())) {
+                    && !ownView(source.player()) && wandCast(source.player(), source.hand())) {
                 return of(source.player(), source.hand());
             }
         } catch (LinkageError changed) {
@@ -158,7 +179,7 @@ public final class WandTip {
         if (hand == null || SAMPLES.isEmpty() || mc.level == null) {
             return host;
         }
-        if (mc.level.getEntity(entityId) instanceof LivingEntity caster && !ownView(caster)) {
+        if (mc.level.getEntity(entityId) instanceof LivingEntity caster && !ownView(caster) && wandCast(caster, hand)) {
             Vec3 tip = of(caster, hand);
             return tip == null ? host : tip;
         }

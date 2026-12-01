@@ -1,3 +1,14 @@
+## 0.15.1: only a wand in use gives the tip (user, 2026-12-01, "Fix in a follow-up build")
+
+- `client/WandTip.source` (beams and the node drain seen from outside) answers only for the hand in use; a held idle wand gives nothing, so
+  a worn bracelet's cast-key beam no longer starts on it. Hand-tagged effects (bolts, the own wand source) use `wandCast`: the hand in use,
+  or, with no use held (the host's instant cast and charged release), any hand unless the bracelet arm is up (`BraceletCastState.casting`).
+  The 0.15.0 rule only behind the development value `thaumicbases.wandtip=held`. Look worker round 6 (notes, section "Round 6").
+- Known, not fixed (the host): with a wand in the main hand the own player's cast-key channel beam flickers (since 0.14); the host tags the
+  pulse with the main hand and expires a channel beam whose wand is not in use. Other players see it steady. Unshot: a cast-key instant cast
+  with an idle off-hand wand may start its bolt on that wand for the first frames.
+- Needs in-game testing: within the `dual_casting` check (wand-tip starts), with an idle wand held during bracelet casts.
+
 ## U-3 (0.15.0): dual casting, a worn bracelet joined to the main-hand caster (new design, `docs/design/dual-casting-decisions.md`)
 
 - Bracelet API (B1, additive; hook contract in `docs/design/dual-casting-design.md` section 6): V has its own cooldown everywhere (attachment

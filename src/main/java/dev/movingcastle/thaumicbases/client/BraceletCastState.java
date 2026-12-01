@@ -98,6 +98,11 @@ public final class BraceletCastState {
         return Math.min(up, 1.0F - Mth.clamp((time - state.lowerAt) / LOWER_TICKS, 0.0F, 1.0F));
     }
 
+    /** Whether that entity's bracelet arm is up for a cast-key cast or a held bracelet's (from the first fx until the arm is down again). */
+    public static boolean casting(LivingEntity entity) {
+        return !STATES.isEmpty() && raise(entity, 0.0F) > 0.0F;
+    }
+
     /** The casting arm: the main arm for a bracelet held in the main hand, else the off arm (worn or shield slot). */
     public static HumanoidArm castingArm(LivingEntity entity) {
         State state = STATES.get(entity.getId());
