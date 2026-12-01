@@ -30,7 +30,7 @@ STAGE_1 = ('While a staff, sceptre, wand or bracelet in your main hand holds a c
            'channeling its own spell. A charged spell is marked when you press V, and the combined spell leaves your hand when you '
            'let go of the charge. Let it go too soon and nothing is cast.<BR><BR>'
            'Your main hand pays for the whole combined spell from its own store and takes its own rest. The worn '
-           'bracelet pays nothing, and the rest of V is untouched. Take care: two foci together may be too intricate, and a spell made '
+           'bracelet pays nothing, and the rest of V is untouched. But while V still rests from a cast of the bracelet alone, it cannot join the two spells either. Take care: two foci together may be too intricate, and a spell made '
            'for a shield cannot be lent. Then nothing is cast and nothing is spent. '
            'While you play the ukulele or the drum, V is theirs and the spells are not joined.')
 
