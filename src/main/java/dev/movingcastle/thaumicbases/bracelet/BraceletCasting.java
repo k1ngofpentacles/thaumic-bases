@@ -185,6 +185,21 @@ public final class BraceletCasting {
         }
     }
 
+    /**
+     * Items in the off hand that let the cast key cast (OH1, user 2026-12-01; packs extend the tag): wands, staffs and sceptres, shields,
+     * the drum and the ukulele, all through {@code thaumicbases:offhand_casting}. An empty hand, any casting bracelet (its own cast) and any
+     * item that blocks like a shield (Concilium's guard stance reads the same ability) are allowed in code as well.
+     */
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> OFFHAND_CASTING = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ITEM, ThaumicBases.id("offhand_casting"));
+
+    /** Whether the off-hand item lets the cast key cast (OH1). */
+    public static boolean offhandAllows(LivingEntity entity) {
+        ItemStack off = entity.getOffhandItem();
+        return off.isEmpty() || off.getItem() instanceof CastingBracelet || off.is(OFFHAND_CASTING)
+                || off.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHIELD_BLOCK);
+    }
+
     public static void press(ServerPlayer player) {
         boolean plain = mainHandStance(player);
         ItemStack bracelet = caster(player);
@@ -194,6 +209,12 @@ public final class BraceletCasting {
         ItemStack focus = item.socketedFocus(bracelet);
         if (!FocusItems.isFocus(focus)) {
             player.displayClientMessage(Component.translatable("message.thaumicbases.bracelet_no_focus")
+                    .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC), true);
+            return;
+        }
+        // OH1 (user): only some off-hand items let the cast key cast; anything else refuses, nothing spent.
+        if (!offhandAllows(player)) {
+            player.displayClientMessage(Component.translatable("message.thaumicbases.offhand_busy")
                     .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC), true);
             return;
         }

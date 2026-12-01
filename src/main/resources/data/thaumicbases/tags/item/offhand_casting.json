@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "thaumaturge:wand",
+    "#c:tools/shield",
+    "thaumicbases:simple_ukulele",
+    {
+      "id": "thaumicconcilium:thaumaturge_drum",
+      "required": false
+    },
+    {
+      "id": "thaumicconcilium:warped_drum",
+      "required": false
+    }
+  ]
+}

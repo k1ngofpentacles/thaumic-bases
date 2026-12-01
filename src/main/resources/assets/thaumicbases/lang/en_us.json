@@ -256,6 +256,7 @@
   "message.thaumicbases.link_established": "Link Established",
   "message.thaumicbases.link_started": "Link Started",
   "message.thaumicbases.no_charge_while_playing": "You cannot hold a charge while playing",
+  "message.thaumicbases.offhand_busy": "Your off hand is too full for a spell to pass",
   "message.thaumicbases.song_needs_ukulele": "Songs can only be cast while playing the Magical Ukulele",
   "message.thaumicbases.spawn_set": "Spawn point set!",
   "message.thaumicbases.taint_develop": "What was that? You need to remember what just happened!",

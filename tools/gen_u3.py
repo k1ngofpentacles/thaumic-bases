@@ -42,5 +42,16 @@ L[f'research.{NS}.dual_casting.stage_1'] = STAGE_1
 L[f'message.{NS}.dual_no_effects'] = 'Your worn bracelet has no effect to lend'
 L[f'message.{NS}.bracelet_equip_refused'] = 'The wrist will bear only one bracelet.'
 L[f'message.{NS}.dual_no_aim'] = 'The spell in your hand has nothing to aim'
+L[f'message.{NS}.offhand_busy'] = 'Your off hand is too full for a spell to pass'
 json.dump(dict(sorted(L.items())), open(lp, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
-print('U3 B2 written: research entry dual_casting and three messages')
+
+# OH1 (user, 2026-12-01, "Tagged list"): off-hand items that let the cast key cast; packs extend it. An empty hand, any casting bracelet
+# and anything that blocks like a shield are allowed in code too (BraceletCasting.offhandAllows). Concilium's drums only when it is loaded.
+w(f'data/{NS}/tags/item/offhand_casting.json', {'replace': False, 'values': [
+    'thaumaturge:wand',
+    '#c:tools/shield',
+    f'{NS}:simple_ukulele',
+    {'id': 'thaumicconcilium:thaumaturge_drum', 'required': False},
+    {'id': 'thaumicconcilium:warped_drum', 'required': False},
+]})
+print('U3 written: research entry dual_casting, four messages, the off-hand casting tag')
