@@ -119,8 +119,7 @@ public final class TBCommands {
     private static int press(CommandContext<CommandSourceStack> c, boolean press) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         if (press) {
-            p.setData(TTAttachments.CASTER_COOLDOWN, 0L);
-            p.getCooldowns().removeCooldown(p.getMainHandItem().getItem());
+            BraceletApi.setCooldown(p, 0);   // V's cooldown (U-3 B1)
             String why = explain(p);
             ThaumicBases.LOG.info("[tb qa ukulele] press: {}", why);
             UkuleleGraftCast.logNextSend = true;
@@ -156,8 +155,8 @@ public final class TBCommands {
                 return "REFUSED: cast gate " + gate.getClass().getName();
             }
         }
-        if (CasterManager.isOnCooldown(p)) {
-            return "REFUSED: caster on cooldown";
+        if (BraceletApi.onCooldown(p)) {
+            return "REFUSED: V on cooldown";
         }
         if (!UkuleleStance.isPlaying(p)) {
             return "REFUSED: not playing (isUsingItem=" + p.isUsingItem() + ", use=" + p.getUseItem() + ")";

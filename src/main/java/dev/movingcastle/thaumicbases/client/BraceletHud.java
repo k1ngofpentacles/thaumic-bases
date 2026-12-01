@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import dev.movingcastle.thaumicbases.api.bracelet.CastingBracelet;
 import dev.movingcastle.thaumicbases.bracelet.BraceletCasting;
+import dev.movingcastle.thaumicbases.registry.TBAttachments;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,6 +20,18 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class BraceletHud implements LayeredDraw.Layer {
     private static final int BAR_HEIGHT = 16;
+    /** Ticks of the cooldown last received (its full length, for the darkening's proportion). */
+    private static long span;
+
+    /** The server set V's cooldown: store it on the local player and note its length. */
+    public static void received(long end) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) {
+            return;
+        }
+        mc.player.setData(TBAttachments.BRACELET_COOLDOWN, end);
+        span = Math.max(0L, end - mc.level.getGameTime());
+    }
 
     @Override
     public void render(GuiGraphics graphics, DeltaTracker delta) {
@@ -36,7 +49,9 @@ public final class BraceletHud implements LayeredDraw.Layer {
         int y = graphics.guiHeight() - 20;
         ItemStack focus = item.socketedFocus(bracelet);
         graphics.renderItem(focus.isEmpty() ? bracelet : focus, x, y);
-        float cooldown = player.getCooldowns().getCooldownPercent(item, delta.getGameTimeDeltaPartialTick(false));
+        // V's own cooldown (U-3), synced by BraceletCooldownPayload: the darkening shrinks over the span seen when it was set.
+        long left = player.getData(TBAttachments.BRACELET_COOLDOWN) - player.level().getGameTime();
+        float cooldown = left > 0L && span > 0L ? Math.min(1.0F, left / (float) span) : 0.0F;
         if (cooldown > 0.0F) {
             int h = Math.round(16 * cooldown);
             graphics.fill(x, y + 16 - h, x + 16, y + 16, 0x80000000);

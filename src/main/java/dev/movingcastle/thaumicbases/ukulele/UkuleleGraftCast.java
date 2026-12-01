@@ -9,7 +9,7 @@ import com.leclowndu93150.thaumaturge.api.spell.SpellProblem;
 import com.leclowndu93150.thaumaturge.api.spell.SpellSummary;
 import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
-import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
 import com.leclowndu93150.thaumaturge.content.spell.SpellText;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
@@ -97,8 +97,7 @@ public final class UkuleleGraftCast implements BraceletStanceCast {
         SpellTarget target = target(player, plan);
         Spells.cast(player, plan.focus(), plan.spell(), List.of(target), 1.0F);
         int cooldown = plan.summary().cooldown();
-        CasterManager.setCooldown(player, cooldown);
-        player.getCooldowns().addCooldown(bracelet.getItem(), cooldown);
+        BraceletApi.setCooldown(player, cooldown);   // a stance V cast is a V cast: V's own cooldown
         if (plan.graft()) {
             send(player, UkuleleGraftPayload.INSTANT, target);
         }

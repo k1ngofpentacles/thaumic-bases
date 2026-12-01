@@ -12,6 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,6 +34,7 @@ public final class BraceletApi {
     private static final Map<BraceletKind, Entry> KINDS = Collections.synchronizedMap(new LinkedHashMap<>());
     private static final List<BraceletStance> STANCES = new CopyOnWriteArrayList<>();
     private static final List<BraceletCastGate> GATES = new CopyOnWriteArrayList<>();
+    private static final List<BraceletGraftGate> GRAFT_GATES = new CopyOnWriteArrayList<>();
 
     private record Entry(DeferredItem<CastingBracelet> item, DeferredHolder<WandRod, WandRod> rod) {
     }
@@ -128,20 +130,63 @@ public final class BraceletApi {
         GATES.add(gate);
     }
 
+    /** Thread-safe; call in common setup. Asked by the dual graft (U-3 B2), not by the ukulele graft. */
+    public static void registerGraftGate(BraceletGraftGate gate) {
+        GRAFT_GATES.add(gate);
+    }
+
+    /** The first non-null refusal of a graft of this tone focus, or null when none refuses (server). */
+    @Nullable
+    public static Component graftRefusal(ServerPlayer player, ItemStack toneFocus) {
+        for (BraceletGraftGate gate : GRAFT_GATES) {
+            Component refusal = gate.refuse(player, toneFocus);
+            if (refusal != null) {
+                return refusal;
+            }
+        }
+        return null;
+    }
+
+    /** Whether the cast key's own cooldown is running (separate from the host's right-click cooldown). */
+    public static boolean onCooldown(LivingEntity entity) {
+        return BraceletCasting.onCooldown(entity);
+    }
+
+    /** Ticks left on the cast key's own cooldown, 0 if ready. */
+    public static int cooldown(LivingEntity entity) {
+        return BraceletCasting.cooldown(entity);
+    }
+
+    /** Sets the cast key's own cooldown (0 clears); the owner's client is told. */
+    public static void setCooldown(LivingEntity entity, int ticks) {
+        BraceletCasting.setCooldown(entity, ticks);
+    }
+
+    /** Server: whether a cast-key channel (or charge) is held right now. */
+    public static boolean vChannelling(LivingEntity entity) {
+        return BraceletCasting.vChannelling(entity);
+    }
+
+    /** The main-hand caster stack while the entity is using it, else {@link ItemStack#EMPTY}. */
+    public static ItemStack mainCaster(LivingEntity entity) {
+        return BraceletCasting.mainCaster(entity);
+    }
+
     // ------------------------------------------------------------------ internal
 
-    /** The first stance that applies to the entity, or null. */
+    /** The applying stance with the highest priority (ties: first registered), or null. */
     @Nullable
     public static BraceletStance stanceOf(@Nullable LivingEntity entity) {
         if (entity == null) {
             return null;
         }
+        BraceletStance best = null;
         for (BraceletStance stance : STANCES) {
-            if (stance.applies(entity)) {
-                return stance;
+            if (stance.applies(entity) && (best == null || stance.priority() > best.priority())) {
+                best = stance;
             }
         }
-        return null;
+        return best;
     }
 
     public static List<BraceletCastGate> gates() {

@@ -23,6 +23,13 @@ public final class TBAttachments {
     public static final Supplier<AttachmentType<HealthPin>> HEALTH_PIN = ATTACHMENTS.register("health_pin",
             () -> AttachmentType.<HealthPin>builder(() -> null).build());
 
+    /**
+     * The bracelet cast key's own cooldown (U-3: each hand its own cooldown): the game time it ends, 0 when ready. Not saved, as the host's
+     * {@code CASTER_COOLDOWN}; the owner's client is told by {@code BraceletCooldownPayload}. Read it through {@code BraceletApi.cooldown}.
+     */
+    public static final Supplier<AttachmentType<Long>> BRACELET_COOLDOWN = ATTACHMENTS.register("bracelet_cooldown",
+            () -> AttachmentType.builder(() -> 0L).build());
+
     private TBAttachments() {
     }
 }

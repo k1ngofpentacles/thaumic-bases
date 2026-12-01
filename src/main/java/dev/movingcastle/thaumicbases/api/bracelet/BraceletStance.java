@@ -14,6 +14,11 @@ public interface BraceletStance {
     /** Whether the stance holds for this entity right now (called on both sides). */
     boolean applies(LivingEntity entity);
 
+    /** When two stances apply, the higher priority wins; ties go to the first registered. */
+    default int priority() {
+        return 0;
+    }
+
     /** Refuse a cast with your own message and sound; nothing is spent when this returns false. */
     default boolean allow(ServerPlayer player, ItemStack focus) {
         return true;

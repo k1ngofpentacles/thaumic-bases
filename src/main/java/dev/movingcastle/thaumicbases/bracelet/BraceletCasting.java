@@ -9,7 +9,13 @@ import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundStreamEffectPayload;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
+import com.leclowndu93150.thaumaturge.api.casters.FocusCaster;
 import dev.movingcastle.thaumicbases.ThaumicBases;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletEquipRefusedEvent;
+import dev.movingcastle.thaumicbases.network.BraceletCooldownPayload;
+import dev.movingcastle.thaumicbases.registry.TBAttachments;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
 import dev.movingcastle.thaumicbases.api.bracelet.BraceletCastGate;
 import dev.movingcastle.thaumicbases.api.bracelet.BraceletChannelEndedEvent;
@@ -146,17 +152,15 @@ public final class BraceletCasting {
         boolean main = hand == InteractionHand.MAIN_HAND;
         boolean instant = FocusItems.isFocus(focus) && !SpellCasting.channels(focus);
         if (instant && item.kind().volley() && !CasterManager.isOnCooldown(player)) {
-            if (volley(player, bracelet, item, focus, hand)) {
+            if (volley(player, bracelet, item, focus, hand, false)) {
                 fx(player, BraceletFxPayload.BURST, focus, main);
             }
             return InteractionResultHolder.success(bracelet);
         }
-        long before = cooldownEnd(player);
         InteractionResultHolder<ItemStack>[] result = new InteractionResultHolder[1];
-        run(bracelet, () -> result[0] = wandUse.get());
-        int cooldown = remaining(player, before);
+        int cooldown = hostCast(player, false, () -> run(bracelet, () -> result[0] = wandUse.get()));
         if (cooldown > 0) {
-            setCooldown(player, bracelet, Math.max(1, cooldown / 2));
+            setCooldown(player, bracelet, Math.max(1, cooldown / 2), false);
             fx(player, BraceletFxPayload.BURST, focus, main);
         } else if (player.isUsingItem() && FocusItems.isFocus(focus) && SpellCasting.channels(focus)) {
             fx(player, BraceletFxPayload.HOLD, focus, main);
@@ -172,11 +176,9 @@ public final class BraceletCasting {
     /** A held bracelet let go: a charged spell fires at bracelet prices and half cooldown; the arm comes down. */
     public static void handRelease(ServerPlayer player, ItemStack bracelet, boolean mainHand, Runnable wandRelease) {
         ItemStack focus = ((CastingBracelet) bracelet.getItem()).socketedFocus(bracelet);
-        long before = cooldownEnd(player);
-        run(bracelet, wandRelease);
-        int cooldown = remaining(player, before);
+        int cooldown = hostCast(player, false, () -> run(bracelet, wandRelease));
         if (cooldown > 0) {
-            setCooldown(player, bracelet, Math.max(1, cooldown / 2));
+            setCooldown(player, bracelet, Math.max(1, cooldown / 2), false);
         }
         if (FocusItems.isFocus(focus) && SpellCasting.channels(focus)) {
             fx(player, BraceletFxPayload.RELEASE, focus, mainHand);
@@ -206,7 +208,7 @@ public final class BraceletCasting {
                 return;
             }
         }
-        if (CasterManager.isOnCooldown(player)) {
+        if (onCooldown(player)) {
             return;
         }
         // A stance's own cast (the ukulele's graft) replaces the branches below.
@@ -223,19 +225,20 @@ public final class BraceletCasting {
             return;
         }
         if (plain) {
-            long before = cooldownEnd(player);
-            runAs(player, bracelet, true, () -> SpellCasting.use(player.level(), player, InteractionHand.MAIN_HAND, bracelet, focus));
-            if (remaining(player, before) > 0) {
+            int cooldown = hostCast(player, true, () -> runAs(player, bracelet, true,
+                    () -> SpellCasting.use(player.level(), player, InteractionHand.MAIN_HAND, bracelet, focus)));
+            if (cooldown > 0) {
+                setCooldown(player, bracelet, cooldown, true);   // a stance cast is not halved
                 fx(player, BraceletFxPayload.BURST, focus, true);
             }
         } else if (item.kind().volley()) {
-            if (volley(player, bracelet, item, focus)) {
+            if (volley(player, bracelet, item, focus, InteractionHand.OFF_HAND, true)) {
                 fx(player, BraceletFxPayload.BURST, focus);
             }
         } else {
-            int cooldown = castInstant(player, bracelet, item, focus);
+            int cooldown = castInstant(player, bracelet, item, focus, InteractionHand.OFF_HAND, true);
             if (cooldown > 0) {
-                setCooldown(player, bracelet, Math.max(1, cooldown / 2));
+                setCooldown(player, bracelet, Math.max(1, cooldown / 2), true);
                 fx(player, BraceletFxPayload.BURST, focus);
             }
         }
@@ -261,15 +264,14 @@ public final class BraceletCasting {
         }
         fx(player, BraceletFxPayload.RELEASE, focus, plain);
         stopBeams(player);
-        long before = cooldownEnd(player);
-        runAs(player, bracelet, plain, () -> SpellCasting.release(player.serverLevel(), player, bracelet, focus, used));
+        int cooldown = hostCast(player, true, () -> runAs(player, bracelet, plain,
+                () -> SpellCasting.release(player.serverLevel(), player, bracelet, focus, used)));
         Spell spell = Spells.spellOf(focus);
         if (spell != null) {
             NeoForge.EVENT_BUS.post(new BraceletChannelEndedEvent(player, spell, used));   // Concilium: Warp Extraction's throw, Spotlight's overheat...
         }
-        int cooldown = remaining(player, before);
-        if (cooldown > 0 && !plain) {
-            setCooldown(player, bracelet, Math.max(1, cooldown / 2));
+        if (cooldown > 0) {
+            setCooldown(player, bracelet, plain ? cooldown : Math.max(1, cooldown / 2), true);
         }
     }
 
@@ -296,29 +298,23 @@ public final class BraceletCasting {
                 ClientboundStreamEffectPayload.beamStop(player.getId(), player.getUsedItemHand()));
     }
 
-    /** One cast; returns the cooldown it started, or 0 if nothing was cast. */
-    private static int castInstant(ServerPlayer player, ItemStack bracelet, CastingBracelet item, ItemStack focus) {
-        return castInstant(player, bracelet, item, focus, InteractionHand.OFF_HAND);
+    /** One cast; returns the cooldown it started (raw), or 0 if nothing was cast. {@code v}: a cast-key cast, which leaves the host's cooldown alone. */
+    private static int castInstant(ServerPlayer player, ItemStack bracelet, CastingBracelet item, ItemStack focus, InteractionHand hand,
+                                   boolean v) {
+        return hostCast(player, v, () -> run(bracelet, () -> SpellCasting.use(player.level(), player, hand, bracelet, focus)));
     }
 
-    private static int castInstant(ServerPlayer player, ItemStack bracelet, CastingBracelet item, ItemStack focus, InteractionHand hand) {
-        long before = cooldownEnd(player);
-        run(bracelet, () -> SpellCasting.use(player.level(), player, hand, bracelet, focus));
-        return remaining(player, before);
-    }
-
-    /** Returns whether anything was cast. */
-    private static boolean volley(ServerPlayer player, ItemStack bracelet, CastingBracelet item, ItemStack focus) {
-        return volley(player, bracelet, item, focus, InteractionHand.OFF_HAND);
-    }
-
-    private static boolean volley(ServerPlayer player, ItemStack bracelet, CastingBracelet item, ItemStack focus, InteractionHand hand) {
+    /** Returns whether anything was cast. {@code v}: the cooldown goes to V's, not the host's. */
+    private static boolean volley(ServerPlayer player, ItemStack bracelet, CastingBracelet item, ItemStack focus, InteractionHand hand,
+                                  boolean v) {
         int first = 0;
         VOLLEY_TOKEN.set(new Object());
         try {
             for (int i = 0; i < VOLLEY; i++) {
-                CasterManager.setCooldown(player, 0);
-                int cooldown = castInstant(player, bracelet, item, focus, hand);
+                if (!v) {
+                    CasterManager.setCooldown(player, 0);
+                }
+                int cooldown = castInstant(player, bracelet, item, focus, hand, v);
                 if (cooldown <= 0) {
                     break;
                 }
@@ -329,7 +325,7 @@ public final class BraceletCasting {
         } finally {
             VOLLEY_TOKEN.remove();
         }
-        setCooldown(player, bracelet, first * 3);
+        setCooldown(player, bracelet, first * 3, v);
         return first > 0;
     }
 
@@ -363,7 +359,10 @@ public final class BraceletCasting {
             cancel(player);
             return;
         }
-        runAs(player, bracelet, plain, () -> SpellCasting.tick(level, player, bracelet, focus, used));
+        int cooldown = hostCast(player, true, () -> runAs(player, bracelet, plain, () -> SpellCasting.tick(level, player, bracelet, focus, used)));
+        if (cooldown > 0) {
+            setCooldown(player, bracelet, cooldown, true);   // the host sets none on a channel pulse; kept for a part that does
+        }
     }
 
     @SubscribeEvent
@@ -411,7 +410,92 @@ public final class BraceletCasting {
         return after == before ? 0 : (int) Math.max(0L, after - player.level().getGameTime());
     }
 
-    private static void setCooldown(Player player, ItemStack bracelet, int ticks) {
+    /**
+     * Runs a host cast and returns the cooldown it started (0 if none). With {@code v} (a cast-key cast) the host's own cooldown is
+     * cleared for the cast, so V does not depend on the right-click's, and put back afterwards: the host's value is never changed by V.
+     */
+    private static int hostCast(Player player, boolean v, Runnable cast) {
+        if (!v) {
+            long before = cooldownEnd(player);
+            cast.run();
+            return remaining(player, before);
+        }
+        long saved = cooldownEnd(player);
+        player.setData(TTAttachments.CASTER_COOLDOWN, 0L);
+        try {
+            cast.run();
+            long after = cooldownEnd(player);
+            return after == 0L ? 0 : (int) Math.max(0L, after - player.level().getGameTime());
+        } finally {
+            player.setData(TTAttachments.CASTER_COOLDOWN, saved);
+        }
+    }
+
+    // ------------------------------------------------------------------ V's own cooldown (U-3)
+
+    public static boolean onCooldown(LivingEntity entity) {
+        return entity.getData(TBAttachments.BRACELET_COOLDOWN) > entity.level().getGameTime();
+    }
+
+    /** Ticks of V's cooldown left, 0 if ready. */
+    public static int cooldown(LivingEntity entity) {
+        return (int) Math.max(0L, entity.getData(TBAttachments.BRACELET_COOLDOWN) - entity.level().getGameTime());
+    }
+
+    /** Sets V's cooldown (0 clears) and tells the owner's client. */
+    public static void setCooldown(LivingEntity entity, int ticks) {
+        long end = ticks <= 0 ? 0L : entity.level().getGameTime() + ticks;
+        entity.setData(TBAttachments.BRACELET_COOLDOWN, end);
+        if (entity instanceof ServerPlayer player) {
+            PacketDistributor.sendToPlayer(player, new BraceletCooldownPayload(end));
+        }
+    }
+
+    /** V's channel is held on the server (the cast key is down on a channelled or charged spell). */
+    public static boolean vChannelling(LivingEntity entity) {
+        return entity != null && HELD.containsKey(entity.getUUID());
+    }
+
+    /** The main-hand caster stack while the entity is using it, else empty. */
+    public static ItemStack mainCaster(LivingEntity entity) {
+        if (entity != null && entity.isUsingItem() && entity.getUsedItemHand() == InteractionHand.MAIN_HAND
+                && entity.getUseItem().getItem() instanceof FocusCaster) {
+            return entity.getUseItem();
+        }
+        return ItemStack.EMPTY;
+    }
+
+    /** At most one off-hand bracelet (Q3b): a bracelet moved into the off hand while one is worn goes back to the inventory. */
+    @SubscribeEvent
+    public static void equipped(LivingEquipmentChangeEvent event) {
+        if (event.getSlot() != EquipmentSlot.OFFHAND || !(event.getEntity() instanceof ServerPlayer player)
+                || !(event.getTo().getItem() instanceof CastingBracelet)) {
+            return;
+        }
+        ItemStack off = player.getOffhandItem();
+        if (!(off.getItem() instanceof CastingBracelet) || curio(player).isEmpty()) {
+            return;
+        }
+        ItemStack refused = off.copy();   // Inventory.add empties the stack it takes
+        player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        if (!player.getInventory().add(off)) {
+            player.drop(off, false);
+        }
+        NeoForge.EVENT_BUS.post(new BraceletEquipRefusedEvent(player, refused));
+    }
+
+    private static void setCooldown(Player player, ItemStack bracelet, int ticks, boolean v) {
+        if (v) {
+            // V's cooldown only: no vanilla item cooldown, which would also block right-click on a held bracelet of the same
+            // kind (each hand its own cooldown, R3-1). The HUD shows V's cooldown (BraceletCooldownPayload).
+            setCooldown(player, ticks);
+            // The host's SpellCasting (:149) adds an item cooldown on the caster during the cast: take it off again, unless the
+            // host's own (right-click) cooldown is running, which that item cooldown then belongs to.
+            if (!CasterManager.isOnCooldown(player)) {
+                player.getCooldowns().removeCooldown(bracelet.getItem());
+            }
+            return;
+        }
         CasterManager.setCooldown(player, ticks);
         if (ticks > 0) {
             player.getCooldowns().addCooldown(bracelet.getItem(), ticks);

@@ -88,6 +88,12 @@ public class CastingBracelet extends ItemWand implements ICurioItem {
         return false;
     }
 
+    /** Only one off-hand bracelet (U-3 Q3b): refused in the Curios slot while the off hand holds one. */
+    @Override
+    public boolean canEquip(SlotContext slotContext, ItemStack stack) {
+        return !(slotContext.entity().getOffhandItem().getItem() instanceof CastingBracelet);
+    }
+
     /** The rod's self-recharge, which {@link ItemWand#inventoryTick} only runs for the main inventory. */
     @Override
     public void curioTick(SlotContext slot, ItemStack stack) {
