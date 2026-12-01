@@ -43,6 +43,10 @@ public final class BraceletCastState {
     }
 
     private static final Map<Integer, State> STATES = new HashMap<>();
+    /** Entity id to the game time until which a {@link BraceletFxPayload#PREPARE} counts as casting. */
+    private static final Map<Integer, Float> PENDING = new HashMap<>();
+    /** Long enough to cover the host's spell packets and the first tick of the arm's raise. */
+    private static final float PENDING_TICKS = 2.0F;
 
     private BraceletCastState() {
     }
@@ -53,6 +57,11 @@ public final class BraceletCastState {
             return;
         }
         float now = level.getGameTime();
+        if (fx.mode() == BraceletFxPayload.PREPARE) {
+            // A cast is about to start: count it as casting until the arm is up, without raising the arm.
+            PENDING.put(fx.entityId(), now + PENDING_TICKS);
+            return;
+        }
         State state = STATES.get(fx.entityId());
         if (state == null || raise(state, now) <= 0.0F) {
             state = new State();
@@ -100,6 +109,12 @@ public final class BraceletCastState {
 
     /** Whether that entity's bracelet arm is up for a cast-key cast or a held bracelet's (from the first fx until the arm is down again). */
     public static boolean casting(LivingEntity entity) {
+        if (!PENDING.isEmpty()) {
+            Float until = PENDING.get(entity.getId());
+            if (until != null && entity.level().getGameTime() <= until) {
+                return true;
+            }
+        }
         return !STATES.isEmpty() && raise(entity, 0.0F) > 0.0F;
     }
 
@@ -144,9 +159,13 @@ public final class BraceletCastState {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
             STATES.clear();
+            PENDING.clear();
             return;
         }
         float now = level.getGameTime();
+        if (!PENDING.isEmpty()) {
+            PENDING.values().removeIf(until -> now > until);
+        }
         Iterator<Map.Entry<Integer, State>> it = STATES.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<Integer, State> e = it.next();

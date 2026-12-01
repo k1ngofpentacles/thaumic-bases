@@ -17,6 +17,11 @@ public record BraceletFxPayload(int entityId, byte mode, int color, boolean main
     public static final byte BURST = 0;
     public static final byte HOLD = 1;
     public static final byte RELEASE = 2;
+    /**
+     * Sent just before a cast-key cast reaches the host, so the client knows a bracelet cast is starting before the
+     * host's own spell packets arrive (packets on one connection are handled in order). No arm, no particles.
+     */
+    public static final byte PREPARE = 3;
     public static final Type<BraceletFxPayload> TYPE = new Type<>(ThaumicBases.id("bracelet_fx"));
     public static final StreamCodec<ByteBuf, BraceletFxPayload> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, BraceletFxPayload::entityId,

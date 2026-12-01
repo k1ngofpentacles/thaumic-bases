@@ -1,3 +1,15 @@
+## 0.15.3: a cast-key bolt beside an idle off-hand wand starts at the bracelet (user, 2026-12-01, "Go ahead with the cast-key bolt fix"; PROVISIONAL, not deployed)
+
+- The fault: the host's bolt packet goes out inside the host cast, before our BURST fx, so the client did not yet know a bracelet cast was
+  starting when it picked the bolt's start (idle wand). Also `BraceletCastState.casting` was false on the tick the arm state was created.
+- Fix: a new `BraceletFxPayload.PREPARE` (mode 3), sent to the caster and tracking players just before the cast key's instant or volley cast
+  reaches the host. The client marks that player as casting for 2 ticks (`BraceletCastState.PENDING`): no arm raise, no particles, nothing if
+  the cast is refused. `WandTip` rules (`wandCast`, `notTheWands`) read it through `casting`. No change to aim, cost, cooldown, hit or the host.
+- QA preset `/thaumicbases qa dual bolt` (bracelet instant fire bolt in the Curios slot, idle wand with a frost bolt in the off hand, main hand
+  empty), then `/thaumicbases qa dual press` (the real cast key path). Run the preset again before each press (V's cooldown).
+- Test `bases_u3_cast_key_bolt_prepares_first` (payload order PREPARE, host BOLT, BURST on the caster's connection).
+- Needs in-game testing: the cast-key bolt with an idle off-hand wand starts at the raised bracelet hand, for the caster and for a second player.
+
 ## 0.15.2: the own player's cast-key beam no longer flickers beside an idle wand (user, 2026-12-01, "Client mixin, next build")
 
 - New soft client mixin `mixin/client/BraceletBeamLocalWandMixin` (RETURN of Thaumaturge's `StreamEffectClientHandler.localWand`): while the own

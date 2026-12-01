@@ -236,10 +236,12 @@ public final class BraceletCasting {
                 fx(player, BraceletFxPayload.BURST, focus, true);
             }
         } else if (item.kind().volley()) {
+            fx(player, BraceletFxPayload.PREPARE, focus);   // ahead of the host's spell packets (no visual)
             if (volley(player, bracelet, item, focus, InteractionHand.OFF_HAND, true)) {
                 fx(player, BraceletFxPayload.BURST, focus);
             }
         } else {
+            fx(player, BraceletFxPayload.PREPARE, focus);   // ahead of the host's spell packets (no visual)
             int cooldown = castInstant(player, bracelet, item, focus, InteractionHand.OFF_HAND, true);
             if (cooldown > 0) {
                 setCooldown(player, bracelet, Math.max(1, cooldown / 2), true);

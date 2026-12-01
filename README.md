@@ -1,7 +1,7 @@
 # Thaumic Bases (Thaumaturge port)
 
 Thaumic Bases 1.3 (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge.
-Mod id `thaumicbases`, version 0.15.2 (**beta**: built and pack-tested, not yet played through).
+Mod id `thaumicbases`, version 0.15.3 (**beta**: built and pack-tested, not yet played through).
 
 **B1, tobacco:**
 - the Tobacco crop (eight growth stages, farmland, light), Tobacco Seeds, Tobacco Leaves Pile;

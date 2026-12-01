@@ -74,6 +74,7 @@ public final class TBCommands {
                                 .then(Commands.literal("channel").executes(c -> dualKit(c, CastStyle.CHANNELED)))
                                 .then(Commands.literal("charged").executes(c -> dualKit(c, CastStyle.CHARGED)))
                                 .then(Commands.literal("instant").executes(c -> dualKit(c, CastStyle.INSTANT)))
+                                .then(Commands.literal("bolt").executes(TBCommands::boltKit))
                                 .then(Commands.literal("press").executes(c -> dualPress(c, true)))
                                 .then(Commands.literal("release").executes(c -> dualPress(c, false))))));
     }
@@ -150,6 +151,32 @@ public final class TBCommands {
         BraceletApi.setCooldown(p, 0);
         DualGraftCast.QA_LOG = true;
         c.getSource().sendSuccess(() -> Component.literal("Dual cast kit (" + style + "): hold use, then press the cast key or run qa dual press. Phases log as [tb qa dual]."), false);
+        return 1;
+    }
+
+    /**
+     * {@code /thaumicbases qa dual bolt}: a cast-key bolt beside an idle wand. An iron bracelet with an instant fire bolt in the Curios
+     * slot, an idle wand (instant frost bolt) in the off hand, the main hand empty, all research, both cooldowns cleared. Then
+     * {@code qa dual press} (the real cast key path) casts the bracelet's bolt; it must start at the raised bracelet hand, not the wand.
+     */
+    private static int boltKit(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        var slot = CuriosApi.getCuriosInventory(p).flatMap(inv -> inv.getStacksHandler("bracelet"));
+        if (slot.isEmpty()) {
+            c.getSource().sendFailure(Component.literal("No Curios bracelet slot."));
+            return 0;
+        }
+        slot.get().getStacks().setStackInSlot(0, bracelet(focus(CastStyle.INSTANT, node(TT, "bolt", node(TT, "fire")))));
+        ItemStack wand = ItemWand.create(TTItems.WAND.get(), TTWandParts.CAP_IRON.get(), TTWandParts.STAFF_SILVERWOOD.get(), false);
+        WandVisHelper.fill(wand);
+        ((ItemWand) wand.getItem()).socketFocus(wand, focus(CastStyle.INSTANT, node(TT, "bolt", node(TT, "frost"))));
+        ResearchGrants.grantAll(p);
+        p.stopUsingItem();
+        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        p.setItemInHand(InteractionHand.OFF_HAND, wand);
+        p.setData(TTAttachments.CASTER_COOLDOWN, 0L);
+        BraceletApi.setCooldown(p, 0);
+        c.getSource().sendSuccess(() -> Component.literal("Cast-key bolt kit: bracelet bolt in the Curios slot, idle wand in the off hand. Run qa dual press."), false);
         return 1;
     }
 
