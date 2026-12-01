@@ -1,7 +1,7 @@
 # Thaumic Bases (Thaumaturge port)
 
 Thaumic Bases 1.3 (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge.
-Mod id `thaumicbases`, version 0.9.0 (**beta**: built and pack-tested, not yet played through).
+Mod id `thaumicbases`, version 0.14.1 (**beta**: built and pack-tested, not yet played through).
 
 **B1, tobacco:**
 - the Tobacco crop (eight growth stages, farmland, light), Tobacco Seeds, Tobacco Leaves Pile;
@@ -26,8 +26,8 @@ Mod id `thaumicbases`, version 0.9.0 (**beta**: built and pack-tested, not yet p
 - the Brass Wand Cap and Brass Bracelet (Create optional: the brass recipes and research load only with Create); a worn or held brass
   bracelet draws a little vis from the aura of the chunk;
 - eight Crystal Clusters (right-click to break one in hand and add aura; the tainted one adds flux too);
-- the Magical Ukulele and eight variants (hold use to play: knowledge, warp ward, lightning, steady health, party buffs, confusion, growth,
-  love), vis from the host's rechargeable pool, the original's model and nine guitar tracks.
+- the Magical Ukulele (hold use to play; the original's model and nine guitar tracks). Since 0.14.0 there is one ukulele: the original's
+  eight variants became song spell parts (see "Ukulele bracelet casting" below).
 
 **B5, decor, alchemy and plants:**
 - decor blocks and slabs: quicksilver block and bricks, salis mundus block, gold-etched obsidian, iron-framed greatwood, nine ancient
@@ -56,10 +56,40 @@ Mod id `thaumicbases`, version 0.9.0 (**beta**: built and pack-tested, not yet p
 - a revolver loaded with a jar of Aversio essentia (sneak and left-click to open it), its bullets shattering glass and plants; aim by sneaking;
 - fifteen upgrades by infusion, each level costing twice the last: Power, Accuracy, Silver (undead, and Witchery's demons and werewolves),
   Bane of Arthropods, Bane of Eldritch, Piercing (with Thaumic Concilium), Dueling, Tainted, Primal (hit-scan through walls), Speed,
-  Efficiency, Eldritch, Void, Knowledge and Heavy; the original's model with its turning barrel.
+  Efficiency, Eldritch, Void, Knowledge and Heavy, and since 0.12.0 Poisoned; the original's model with its turning barrel.
 
-Requires NeoForge 21.1.265+, Thaumaturge 1.1.x and Curios 9.5.1+. Create, Dynamic Trees 1.7.2+, Thaumic Concilium and Just Another Witchery
-Remake are optional.
+**B10, machines:**
+- the Thaumic Relocator (push and pull, chained relocators carry further), the Overchanting Table (one enchantment past its maximum) and the
+  Entity Deconstructor with its six crystals.
+
+**B11, nodes:**
+- the Node Focus Manipulator and ten node foci; the Node Linking Device and the Aura Linking Device (moves vis between chunks).
+
+**B12, alchemy and void extras:**
+- the Alumentum Alchemical Furnace (faster on alumentum), the Stabilised Void Block (an infusion altar stabiliser), the revolver's Poisoned
+  upgrade and Concentrated Taint.
+
+**Ukulele bracelet casting (new design, not in the original):**
+- 0.13.0: the eight ukulele songs (knowledge, calming, electric, resistance, buffing, confusion, growth, love) are effect spell parts, each
+  unlocked by its research entry.
+- 0.14.0/0.14.1: play the Magical Ukulele from the off hand with a casting bracelet in the main hand: the main-hand focus's songs play
+  around you, paid from the ukulele's own vis store first (songs cost a quarter less while it pays). With a second bracelet worn in the
+  Curios slot, V while playing casts a graft: the worn bracelet's deliveries and modifiers carry the main-hand focus's songs, instant or
+  channelled, aimed from the eye and drawn from the headstock. A song part is refused in any cast made without the ukulele played.
+  Playing pose, aim turn, first-person view and strummed cast sounds.
+
+Requires NeoForge 21.1.265+, Thaumaturge 1.1.x, Curios 9.5.1+ and Castle Lib 0.2.0+ (https://github.com/k1ngofpentacles/castle-lib).
+Create, Dynamic Trees 1.7.2+, Thaumic Concilium and Just Another Witchery Remake are optional.
+
+## Download
+
+Players take the newest build from this repository's Releases page. Builds marked pre-release have passed the automated tests but not yet
+the in-game test sweep. The `main` branch is development and may be ahead of any release.
+
+## Tests
+
+The GameTest suite and its runner (a headless NeoForge server that loads this mod with the pack mods it depends on) live in
+https://github.com/k1ngofpentacles/moving-castle-kit.
 
 Oculifelis' separate "Thaumic/Thaumaturge Bases" port uses the same mod id `thaumicbases`, so the two cannot be installed together.
 
