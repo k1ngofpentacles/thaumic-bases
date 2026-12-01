@@ -57,6 +57,8 @@ public final class ThaumicBases {
         modBus.addListener(BraceletApi::defaultComponents);
         modBus.addListener(TBItems::defaultComponents);
         modBus.addListener(TBNetwork::register);
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) ->
+                e.enqueueWork(() -> BraceletApi.addStance(dev.movingcastle.thaumicbases.ukulele.UkuleleStance.STANCE)));
         TBCreativeTabs.TABS.register(modBus);
     }
 

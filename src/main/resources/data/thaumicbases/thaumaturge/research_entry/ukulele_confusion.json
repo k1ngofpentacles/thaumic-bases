@@ -7,7 +7,7 @@
   "column": -13,
   "row": -17,
   "icons": [
-    "thaumicbases:confusion_ukulele"
+    "thaumicbases:simple_ukulele"
   ],
   "stages": [
     {
@@ -18,12 +18,6 @@
           "category": "thaumicbases:thaumicbases",
           "amount": 1
         }
-      ]
-    },
-    {
-      "text": "research.thaumicbases.ukulele_confusion.stage_1",
-      "recipes": [
-        "thaumicbases:infusion/ukulele_confusion"
       ]
     }
   ],

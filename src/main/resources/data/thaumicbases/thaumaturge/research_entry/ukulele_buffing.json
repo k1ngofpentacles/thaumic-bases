@@ -7,7 +7,7 @@
   "column": -14,
   "row": -16,
   "icons": [
-    "thaumicbases:buffing_ukulele"
+    "thaumicbases:simple_ukulele"
   ],
   "stages": [
     {
@@ -18,12 +18,6 @@
           "category": "thaumicbases:thaumicbases",
           "amount": 1
         }
-      ]
-    },
-    {
-      "text": "research.thaumicbases.ukulele_buffing.stage_1",
-      "recipes": [
-        "thaumicbases:infusion/ukulele_buffing"
       ]
     }
   ],

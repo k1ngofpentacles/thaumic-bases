@@ -135,18 +135,32 @@ title18('crystal_clusters', 'TB.Clusters')
 L[f'research.{NS}.crystal_clusters.stage_0'] = join(sub18('TB.Clusters'), old18['tb.rec.clusters.page.0'])
 L[f'research.{NS}.crystal_clusters.stage_1'] = ('In the arcane workbench: a stick and six vis crystals of one aspect make a cluster of that aspect (fire, water, earth, air, '
     'order, entropy); one of each makes a mixed cluster, and six flux crystals a tainted one.')
-UK = ['simple', 'knowledge', 'calming', 'electric', 'resistance', 'buffing', 'confusion', 'growth', 'love']
-for i, v in enumerate(UK):
-    L[f'item.{NS}.{v}_ukulele'] = old18[f'item.tb.ukulele.{i}.name']
-    L[f'item.{NS}.{v}_ukulele.desc'] = old18[f'tb.ukulele.type.{v}']
-L[f'item.{NS}.ukulele.cost_use'] = 'Costs %s vis per use'
-L[f'item.{NS}.ukulele.cost_tick'] = 'Costs %s vis per tick'
+L[f'item.{NS}.simple_ukulele'] = old18['item.tb.ukulele.0.name']
+# U-2: one ukulele, its song from the bracelet's focus; the original's "simplest one" line read oddly (user, 2026-12-01, card "Bracelet hums")
+L[f'item.{NS}.simple_ukulele.desc'] = 'It plays whatever song your bracelet hums'
+# U-2: one ukulele; the eight variant items are gone
+L[f'message.{NS}.song_needs_ukulele'] = 'Songs can only be cast while playing the Magical Ukulele'
+L[f'message.{NS}.no_charge_while_playing'] = 'You cannot hold a charge while playing'
+L[f'message.{NS}.graft_too_complex'] = 'The two foci together are too intricate to play as one spell'
 L[f'subtitles.{NS}.ukulele.play'] = 'Ukulele plays'           # port-only: subtitle for all nine guitar.* tracks (the original had none)
+L[f'subtitles.{NS}.ukulele.cast'] = 'Ukulele strums'       # port-only: the graft cast's accent (guitar.cast.*)
+L[f'subtitles.{NS}.ukulele.channel'] = 'Ukulele shimmers'  # port-only: the channelled cast's tremolo (guitar.channel.*)
 title18('ukulele', 'TB.Ukulele')
 L[f'research.{NS}.ukulele.stage_0'] = join(sub18('TB.Ukulele'), old18['tb.rec.ukulele.base.page.0'], old18['tb.rec.ukulele.base.page.1'])
 L[f'research.{NS}.ukulele.stage_1'] = ('An infusion: a greatwood log in the centre; around it four note blocks, a jukebox, a redstone lamp, a string, two arcane ears '
-    'and a warded jar. Right-click and hold to play: the notes cost nothing, the variants spend vis from the ukulele, which fills at a '
-    'recharge pedestal, from a vis amulet, or slowly from the aura while it rides in your hotbar.')
+    'and a warded jar.<BR><BR>'
+    'You have found how it is played. Hold it in your off hand and keep the right mouse button down; if a bracelet is in your main hand, it lets the '
+    'click through to the ukulele. That bracelet is your strumming bracelet, and its focus decides the song. Every song in it is played again and again '
+    'around you, each at its own pace. Anything else in it does nothing while you merely play, and a ukulele with no song in the bracelet plays for '
+    'free. A song can only be played on the ukulele: you have tried to cast one any other way and it would not come.<BR><BR>'
+    'The ukulele holds 300 vis, just as a wand does. While you play, the spells and songs you cast draw on it first and on the strumming bracelet '
+    'for the rest, and the songs among them cost a quarter less while the ukulele pays. You have found three ways to fill it: on a recharge '
+    'pedestal, from a vis amulet, or slowly from the aura while it rides in your hotbar.<BR><BR>'
+    'Then you wore a second bracelet on the wrist, in the bracelet slot of your curios, and it turned out to be the ukulele\'s headstock. While you '
+    'play, press the cast key (V) and the spell in the focus of the worn bracelet leaves the headstock, flying where you look, but it carries the '
+    'songs of your strumming focus instead of its own effects. A spell that casts at once casts once, and your strumming bracelet must then rest; '
+    'a spell that is channelled goes on for as long as you hold V. A charged spell cannot be held while you play. Without a worn bracelet, V casts '
+    'the spell of your strumming focus. Be careful: two foci together may be too intricate for the music, and then nothing is cast.')
 UK_RES = {'knowledge': ('Knowledge', 'knowledge', 'An infusion on the Magical Ukulele: two sets of an illuminating curiosity, scribing tools and a Thaumonomicon, alternating.'),
           'calming': ('Sanity', 'sanity', 'An infusion on the Magical Ukulele: four Salis Mundus, two bath salts and two buckets of purifying fluid, alternating.'),
           'electric': ('Electric', 'electric', 'An infusion on the Magical Ukulele: two blank foci, two fire crystal blocks, two air crystal blocks, an essentia '
@@ -157,12 +171,26 @@ UK_RES = {'knowledge': ('Knowledge', 'knowledge', 'An infusion on the Magical Uk
                         'with two buckets of liquid death and two arcane ears between them.'),
           'growth': ('Growth', 'growth', 'An infusion on the Magical Ukulele: two Salis Mundus, two earth vis crystals and four lamps of growth, alternating.'),
           'love': ('Love', 'live', 'An infusion on the Magical Ukulele: a golden apple, a carrot, wheat seeds and wheat, between four lamps of fertility.')}
+# U-2 part 2: the infusions are gone, so the original sentences that describe infusing the ukulele are dropped (the flavour and effect
+# sentences stay; U-1's song paragraph is added by gen_u1.py). Original CC BY-SA text, altered.
+UK_DROP = {'knowledge': ['This infusion makes everyone hearing the ukulele to start thinking.'],
+           'calming': ['This infusion of the ukulele calms the mids of everyone hearing it, therefore reducing their warp level and giving them a long lasting warp ward effect.'],
+           'electric': ["You have infused your guitar with all sorts of 'electric' things."],
+           'resistance': ['This infusion seems to be the best you have achieved so far.'],
+           'buffing': ['By infusing the ukulele with all sorts of potions you have managed to create a very interesting effect.'],
+           'confusion': ['By infusing the ukulele with all sorts of dark twisted things you have managed to alter the music it plays.'],
+           'growth': ['This infusion causes plants in a huge range around you to hear you playing and start growing faster, similar to lamp of growth.'],
+           'love': ['This infusion makes a very interesting effect on the animals - they will start falling in love with eachother while they are hearing the song of this ukulele.']}
+def uk_page(v, text):
+    for s in UK_DROP[v]:
+        assert s in text, (v, s)
+        text = text.replace(s, '')
+    return text.strip()
 for v, (key, page, recipe) in UK_RES.items():
     name = f'ukulele_{v}'
     title18(name, f'TB.Ukulele.{key}')
-    L[f'research.{NS}.{name}.stage_0'] = join(sub18(f'TB.Ukulele.{key}'), old18[f'tb.rec.ukulele.{page}.page.0'])
-    L[f'research.{NS}.{name}.stage_1'] = recipe
-L[f'item.{NS}.casting_bracelet.desc'] = 'Worn or in the shield slot: cast key (V) casts. In hand: a wand'
+    L[f'research.{NS}.{name}.stage_0'] = join(sub18(f'TB.Ukulele.{key}'), uk_page(v, old18[f'tb.rec.ukulele.{page}.page.0']))
+L[f'item.{NS}.casting_bracelet.desc'] = 'Worn or in the shield slot, it casts at a key (V); held, it is a wand. While you play, it is the ukulele\'s headstock'
 L[f'item.{NS}.casting_bracelet.volley'] = 'Casts instant spells ten at once, at triple cooldown'
 L[f'key.categories.{NS}'] = 'Thaumic Bases'
 L[f'key.{NS}.bracelet_cast'] = 'Cast from bracelet'
@@ -374,7 +402,12 @@ title('thaumium_anvil', 'TB.ThaumicAnvil')
 L[f'research.{NS}.thaumium_anvil.stage_0'] = join(sub('TB.ThaumicAnvil'), o('tb.rec.thaumicAnvil.page.0'))
 L[f'research.{NS}.thaumium_anvil.stage_1'] = 'In the arcane workbench: thaumium blocks across the top, a thaumium ingot beneath their centre and three along the bottom.'
 title('void_anvil', 'TB.VoidAnvil')
-L[f'research.{NS}.void_anvil.stage_0'] = join(sub('TB.VoidAnvil'), o('tb.rec.voidAnvil.page.0'), o('tb.rec.voidAnvil.page.1'))
+# D3: the port's void anvil mends itself over time (random tick), not on a neighbouring block update; that one sentence is altered
+# (user rule 2026-12-01: research text describes the mechanic as it is now).
+_VA_OLD = 'The anvil will automatically repare itself, should you cause a block update right next to it.'
+_VA_NEW = 'The anvil will slowly repare itself as time passes, all on its own.'
+assert _VA_OLD in o('tb.rec.voidAnvil.page.0')
+L[f'research.{NS}.void_anvil.stage_0'] = join(sub('TB.VoidAnvil'), o('tb.rec.voidAnvil.page.0').replace(_VA_OLD, _VA_NEW), o('tb.rec.voidAnvil.page.1'))
 L[f'research.{NS}.void_anvil.stage_1'] = 'An infusion: a thaumium anvil, whole or worn, in the centre, and five void metal blocks around it.'
 title('herobrines_scythe', 'TB.HerobrinesScythe')
 L[f'research.{NS}.herobrines_scythe.stage_0'] = join(sub('TB.HerobrinesScythe'), o('tb.rec.hScythe.page.0'), o('tb.rec.hScythe.page.1'))

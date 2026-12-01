@@ -14,6 +14,7 @@ import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
 import dev.movingcastle.thaumicbases.api.bracelet.BraceletCastGate;
 import dev.movingcastle.thaumicbases.api.bracelet.BraceletChannelEndedEvent;
 import dev.movingcastle.thaumicbases.api.bracelet.BraceletStance;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletStanceCast;
 import dev.movingcastle.thaumicbases.api.bracelet.CastingBracelet;
 import net.neoforged.neoforge.common.NeoForge;
 import java.util.HashMap;
@@ -208,6 +209,14 @@ public final class BraceletCasting {
         if (CasterManager.isOnCooldown(player)) {
             return;
         }
+        // A stance's own cast (the ukulele's graft) replaces the branches below.
+        BraceletStanceCast over = stance != null ? stance.override(player, bracelet) : null;
+        if (over != null && over.press(player, bracelet, focus)) {
+            if (over.holding(player)) {
+                HELD.put(player.getUUID(), player.level().getGameTime());
+            }
+            return;
+        }
         if (SpellCasting.channels(focus)) {
             HELD.put(player.getUUID(), player.level().getGameTime());
             fx(player, BraceletFxPayload.HOLD, focus, plain);
@@ -244,9 +253,14 @@ public final class BraceletCasting {
             return;
         }
         ItemStack focus = item.socketedFocus(bracelet);
+        int used = (int) (player.level().getGameTime() - start);
+        BraceletStance stance = plain ? BraceletApi.stanceOf(player) : null;
+        BraceletStanceCast over = stance != null ? stance.override(player, bracelet) : null;
+        if (over != null && over.release(player, bracelet, focus, used)) {
+            return;
+        }
         fx(player, BraceletFxPayload.RELEASE, focus, plain);
         stopBeams(player);
-        int used = (int) (player.level().getGameTime() - start);
         long before = cooldownEnd(player);
         runAs(player, bracelet, plain, () -> SpellCasting.release(player.serverLevel(), player, bracelet, focus, used));
         Spell spell = Spells.spellOf(focus);
@@ -261,7 +275,13 @@ public final class BraceletCasting {
 
     /** Stops any held cast, as when the focus changes. */
     public static void cancel(ServerPlayer player) {
-        if (HELD.remove(player.getUUID()) != null) {
+        boolean held = HELD.remove(player.getUUID()) != null;
+        // The ukulele's own channel (a graft or the strumming spell) shows no wrist fx: end it, send nothing else.
+        boolean stance = dev.movingcastle.thaumicbases.ukulele.UkuleleGraftCast.active(player);
+        if (stance) {
+            dev.movingcastle.thaumicbases.ukulele.UkuleleGraftCast.stop(player);
+        }
+        if (held && !stance) {
             fx(player, BraceletFxPayload.RELEASE, ItemStack.EMPTY);
             stopBeams(player);
         }
@@ -329,12 +349,20 @@ public final class BraceletCasting {
             return;
         }
         ItemStack focus = item.socketedFocus(bracelet);
+        ServerLevel level = player.serverLevel();
+        int used = (int) (level.getGameTime() - start);
+        BraceletStance stance = plain ? BraceletApi.stanceOf(player) : null;
+        BraceletStanceCast over = stance != null ? stance.override(player, bracelet) : null;
+        if (over != null) {
+            if (!over.tick(player, bracelet, focus, used)) {
+                HELD.remove(player.getUUID());
+            }
+            return;
+        }
         if (!SpellCasting.channels(focus)) {
             cancel(player);
             return;
         }
-        ServerLevel level = player.serverLevel();
-        int used = (int) (level.getGameTime() - start);
         runAs(player, bracelet, plain, () -> SpellCasting.tick(level, player, bracelet, focus, used));
     }
 

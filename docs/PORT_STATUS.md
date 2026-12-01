@@ -1,3 +1,30 @@
+## U-2 (0.14.1): the ukulele stance, one ukulele, the graft cast (new design, `docs/design/ukulele-bracelet-decisions.md`)
+
+- One ukulele: the eight variant items, their infusions and models are gone (pre-launch, no migration); the `ukulele_<v>` research entries keep
+  their cells, show the simple ukulele, lose the infusion page and the original's infusion sentences (altered CC BY-SA text; listed in
+  `docs/agents/retro/tb-u2-part2-notes.md`).
+- Stance (`ukulele/UkuleleStance`, a Bases `BraceletStance`): main-hand bracelet + off-hand ukulele. Plain play runs every song on the
+  main-hand (strumming) focus on its variant's interval around the player, paid from the ukulele; the tune follows the first song.
+- Gate and battery (`ukulele/UkuleleCasting`, `SpellCastEvent.Pre`): a spell with a song part is refused unless its caster is playing; casts
+  while playing pay from the ukulele first, song parts x0.75 while it pays. Charged casts refused while playing.
+- Graft (`ukulele/UkuleleGraft`, `UkuleleGraftCast`): V while playing with a Curios (headstock) bracelet casts the headstock spell's deliveries
+  and modifiers carrying the strumming focus's effects, from `UkuleleHeadstock.origin/direction`; instant or channelled; every stance cast
+  while playing pays through this path (the host refuses unaffordable casts before `Pre`). Instant casts cool down the main-hand bracelet;
+  channels set none (as the host). Additive API: `BraceletStance.override`, `BraceletStanceCast`. Payload `UkuleleGraftPayload` -> `UkuleleClient.onGraft`.
+- The graft is traced from the eye (what the crosshair hits) and leaves `UkuleleFrame.tip` aimed at that point; a channel's end reaches the
+  client on every path (let go, stop playing, focus change, death, dimension change, respawn). No wrist fx for a graft.
+- Look (chief's look worker, approved by the user): playing pose, head and body turn while casting (first person too, slight zoom, smaller
+  arms, elbowed headstock arm); `client/Ukulele{ArmPose,BodyLayer,FirstPerson,Strum,AimLook}`, `ukulele/UkuleleFrame`. 0.14.1: the headstock
+  bead, its glow and the motes are gone (user); a first-person swirl of three ribbons winds round the drawn headstock for beam grafts, coloured
+  from the host's spell look (Thaumaturge's beam render types by reference, CREDITS.md).
+- Sound: a strummed accent per tune on each cast and a channel tremolo that fades at the end; the loop dips while they sound (local player's
+  loop only). 18 events `guitar.cast|channel.<tune>`; files adapted from Thaumic Bases' tracks (CREDITS.md, CC BY-SA 4.0, altered).
+- Text: ukulele, the eight song entries and two tooltips rewritten for the current mechanic in the original author's voice; void anvil's
+  repair sentence matches D3. QA command `/thaumicbases qa ukulele instant|channel|press|release|stop` (op; grants all research).
+- Tests `BasesU2Tests` (`bases_u2_`, 20) + `bases_u2_cast_sounds_registered`; full run 1127/1127 PASS. Channel pulses untested headless.
+- Needs in-game testing (QA checks `magical_ukulele`, `ukulele_graft`): the stance and plain play, the graft's feel and aim, sneaking/
+  swimming/riding/steep pitch/other players/shaders, the sound levels over the loop, the rewritten text.
+
 ## U-1 (0.13.0): ukulele song parts (new design beyond the port, `docs/design/ukulele-bracelet-decisions.md`)
 
 - Eight EFFECT spell parts `thaumicbases:song_<variant>` (knowledge, calming, electric, resistance, buffing, confusion, growth, love): the

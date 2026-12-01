@@ -26,9 +26,18 @@ public final class TBSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_RELOAD = SOUNDS.register("revolver.reload",
             () -> SoundEvent.createVariableRangeEvent(ThaumicBases.id("revolver.reload")));
 
+    /** U-2 part 4: the graft cast's strummed accent, {@code thaumicbases:guitar.cast.<tune>} (the simple tune is {@code SIMPLE}). */
+    public static final Map<UkuleleVariant, DeferredHolder<SoundEvent, SoundEvent>> GUITAR_CAST = new EnumMap<>(UkuleleVariant.class);
+    /** U-2 part 4: the channelled cast's looping tremolo bed, {@code thaumicbases:guitar.channel.<tune>}. */
+    public static final Map<UkuleleVariant, DeferredHolder<SoundEvent, SoundEvent>> GUITAR_CHANNEL = new EnumMap<>(UkuleleVariant.class);
+
     static {
         for (UkuleleVariant v : UkuleleVariant.values()) {
             GUITAR.put(v, SOUNDS.register(v.soundPath(), () -> SoundEvent.createVariableRangeEvent(ThaumicBases.id(v.soundPath()))));
+            String cast = "guitar.cast." + v.id;
+            String channel = "guitar.channel." + v.id;
+            GUITAR_CAST.put(v, SOUNDS.register(cast, () -> SoundEvent.createVariableRangeEvent(ThaumicBases.id(cast))));
+            GUITAR_CHANNEL.put(v, SOUNDS.register(channel, () -> SoundEvent.createVariableRangeEvent(ThaumicBases.id(channel))));
         }
     }
 

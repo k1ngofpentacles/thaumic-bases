@@ -6,6 +6,8 @@
   the code is a new implementation for NeoForge 1.21.1, and the files below are marked "unaltered" or "altered".
 - **Thaumaturge** by Leclowndu93150 and contributors: the host mod this is built on (compile-only, never shipped here). Not affiliated
   with or endorsed by them or by Modbder.
+  The ukulele's first-person cast swirl draws with Thaumaturge's own beam textures and render types (`BeamRenderType.NODE_TYPE`,
+  `TRUNK_BEAM`) by reference at run time; nothing of them is copied into or shipped with this mod.
 - Port code and adaptation: k1ngofpentacles (MIT).
 
 ## Licence boundary (0.5.1: all adapted Thaumic Bases material is CC BY-SA 4.0, our own is MIT)
@@ -84,6 +86,7 @@ recoloured thauminite and brass copies. They derive from Thaumaturge's art, not 
 | `textures/items/ukulele/ukulelebase.png`, `ukulelestrings.png`, `ukulelehandle.png` (1.8.9) | `item/ukulele_base.png`, `ukulele_strings.png`, `ukulele_handle.png` | unaltered |
 | `models/ukulele/ukulele.obj` (1.8.9) | `models/item/ukulele.obj` (+ our `.mtl`) | altered: every vertex moved by +0.5 (recentred on the item pivot), the three materials renamed `base`, `strings`, `handle` |
 | `sounds/{simple,knowledge,calming,electric,resistance,buffing,confusion,growth,love}.ogg` (1.8.9) | `sounds/guitar/<same name>.ogg` (`sounds.json`: `thaumicbases:guitar.<name>`) | unaltered |
+| `sounds/guitar/<tune>.ogg` above (Thaumic Bases 1.8.9 2.1.189.32, Modbder, treated as CC BY-SA 4.0) | `sounds/guitar/cast/<tune>.ogg` and `sounds/guitar/channel/<tune>.ogg` (nine tunes each) | altered: cut, pitch-shifted, layered, enveloped and level-shaped by `tools/gen_ukulele_cast_sounds.py` (ours, MIT); the files stay under CC BY-SA 4.0 |
 | Thaumaturge `textures/models/wand_cap_gold.png` (Thaumaturge assets, by its author's permission, `docs/licences/thaumaturge-assets-permission.md` in the workspace) | `textures/models/wand_cap_brass.png` (the brass cap's model texture) | altered: multiplied by a brass tint by `tools/gen_b4.py`; the cap's item icon references Thaumaturge's `item/wand_cap_gold` and is tinted in game |
 | (brass bracelet icon) | `item/brass_bracelet.png` | new art drawn by `tools/gen_b2.py` |
 | `assets/thaumicbases/lang/en_US.lang` lines for the brass bracelet, crystal clusters, ukuleles and their research (1.8.9) | `lang/en_us.json` (from `tools/original/en_US_tb18.lang`) | verbatim; port-only recipe lines are ours |

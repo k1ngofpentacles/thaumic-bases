@@ -77,7 +77,12 @@ else:
     print('Thaumaturge assets not found, brass cap texture not refreshed:', gold)
 
 # one shared subtitle: the original (1.8.9) had no subtitles, and all nine tracks are the one instrument playing (audio pass, 2026-11-28)
-w(f'assets/{NS}/sounds.json', {f'guitar.{u}': {'subtitle': f'subtitles.{NS}.ukulele.play', 'sounds': [{'name': f'{NS}:guitar/{u}', 'stream': True}]} for u in UKULELES})
+_sounds = {f'guitar.{u}': {'subtitle': f'subtitles.{NS}.ukulele.play', 'sounds': [{'name': f'{NS}:guitar/{u}', 'stream': True}]} for u in UKULELES}
+# U-2 part 4: the graft cast's strummed accent and channel tremolo bed, per tune (not streamed: short, and the bed loops gaplessly)
+for u in UKULELES:
+    _sounds[f'guitar.cast.{u}'] = {'subtitle': f'subtitles.{NS}.ukulele.cast', 'sounds': [{'name': f'{NS}:guitar/cast/{u}', 'stream': False}]}
+    _sounds[f'guitar.channel.{u}'] = {'subtitle': f'subtitles.{NS}.ukulele.channel', 'sounds': [{'name': f'{NS}:guitar/channel/{u}', 'stream': False}]}
+w(f'assets/{NS}/sounds.json', _sounds)
 
 # ---------------------------------------------------------------- models
 w(f'assets/{NS}/models/item/wand_cap_brass.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{T}:item/wand_cap_gold'}})  # tinted in TBClient
@@ -133,9 +138,8 @@ UKULELE_MODEL = {
                  'particle': f'{NS}:item/ukulele_base'}}
 w(f'assets/{NS}/models/item/ukulele_played.json', dict(UKULELE_MODEL, display=dict(
     UKULELE_DISPLAY, thirdperson_righthand=tr([0, 0, 0], [0, 0, 0], 0), thirdperson_lefthand=tr([0, 0, 0], [0, 0, 0], 0))))
-for u in UKULELES:
-    w(f'assets/{NS}/models/item/{u}_ukulele.json', dict(UKULELE_MODEL, display=UKULELE_DISPLAY,
-                                                        overrides=[{'predicate': {f'{NS}:playing': 1}, 'model': f'{NS}:item/ukulele_played'}]))
+w(f'assets/{NS}/models/item/simple_ukulele.json', dict(UKULELE_MODEL, display=UKULELE_DISPLAY,
+                                                      overrides=[{'predicate': {f'{NS}:playing': 1}, 'model': f'{NS}:item/ukulele_played'}]))
 
 # ---------------------------------------------------------------- tags
 w(f'data/{T}/tags/item/wand_caps.json', {'replace': False, 'values': [R('wand_cap_thauminite'), R('wand_cap_brass')]})
@@ -191,23 +195,7 @@ SIMPLE = it(R('simple_ukulele'))
 
 infusion('ukulele_simple', 'ukulele', [('sensus', 64), ('potentia', 64), ('humanus', 32), ('instrumentum', 48)], it('log_greatwood'),
          [NOTE, JUKE, NOTE, EAR, STR, NOTE, LAMP, NOTE, EAR, JAR], 5, 'simple_ukulele')
-VARIANTS = {
-    'knowledge': ([('cognitio', 72), ('auram', 18)], [FRAGMENT, SCRIBE, FRAGMENT, BOOK, FRAGMENT, SCRIBE, FRAGMENT, BOOK], 4),
-    'calming': ([('auram', 48), ('victus', 36), ('ordo', 64), ('cognitio', 12)], [SALIS, SALTS, SALIS, PURE, SALIS, SALTS, SALIS, PURE], 6),
-    'electric': ([('auram', 16), ('aer', 36), ('potentia', 64), ('perditio', 12), ('aversio', 24)],
-                 [SHOCK, CBLOCK_B, MIRROR, CBLOCK_A, SHOCK, CBLOCK_B, it(R('fire_crystal_cluster')), CBLOCK_A], 3),
-    'resistance': ([('auram', 64), ('praemunio', 48), ('victus', 64), ('permutatio', 36)], [it('primal_charm'), it('primordial_pearl'), it('primal_charm')], 8),
-    'buffing': ([('auram', 48), ('victus', 36), ('potentia', 60)],
-                [potion('water_breathing'), potion('strong_swiftness'), potion('strong_strength'), potion('strong_regeneration')] * 2, 3),
-    'confusion': ([('auram', 48), ('mortuus', 24), ('perditio', 36), ('cognitio', 24)],
-                  [it('minecraft:ghast_tear'), DEATH, it('minecraft:nether_wart'), EAR, it('minecraft:fermented_spider_eye'), DEATH,
-                   it('minecraft:ender_pearl'), EAR], 5),
-    'growth': ([('auram', 12), ('victus', 24), ('lux', 36), ('aqua', 24), ('terra', 24)], [DUST, LGROW, crystal('terra'), LGROW] * 2, 3),
-    'love': ([('auram', 12), ('victus', 84), ('bestia', 24), ('herba', 24)],
-             [it('minecraft:golden_apple'), LFERT, it('minecraft:carrot'), LFERT, it('minecraft:wheat_seeds'), LFERT, it('minecraft:wheat'), LFERT], 3),
-}
-for v, (asp_, comps, inst) in VARIANTS.items():
-    infusion(f'ukulele_{v}', f'ukulele_{v}', asp_, SIMPLE, comps, inst, f'{v}_ukulele')
+# U-2: one ukulele. The eight variant items and their infusions are gone; the songs are spell parts (gen_u1.py).
 
 # ---------------------------------------------------------------- ukulele research (the original's cells; base parent the host's arcane ear)
 entry('ukulele', -12, -14, R('simple_ukulele'), [f'~{T}:arcane_ear'], [('auram', 3), ('herba', 3), ('vacuos', 3), ('sensus', 3)],
@@ -223,6 +211,6 @@ CELLS = {
     'love': (-16, -14, [('victus', 3), ('bestia', 6)]),
 }
 for v, (col, row, notes) in CELLS.items():
-    entry(f'ukulele_{v}', col, row, R(f'{v}_ukulele'), [R('ukulele')], notes, [R(f'infusion/ukulele_{v}')], complexity=1)
+    entry(f'ukulele_{v}', col, row, R('simple_ukulele'), [R('ukulele')], notes, complexity=1, stages=1)   # U-2: no infusion page
 
 print('B4 data written')

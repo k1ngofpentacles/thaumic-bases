@@ -15,6 +15,7 @@ public final class TBNetwork {
         registrar.playToServer(BraceletCastPayload.TYPE, BraceletCastPayload.STREAM_CODEC, BraceletCastPayload::handle);
         registrar.playToClient(BraceletFxPayload.TYPE, BraceletFxPayload.STREAM_CODEC, BraceletFxPayload::handle);
         registrar.playToServer(BraceletFocusPayload.TYPE, BraceletFocusPayload.STREAM_CODEC, BraceletFocusPayload::handle);
+        registrar.playToClient(UkuleleGraftPayload.TYPE, UkuleleGraftPayload.STREAM_CODEC, UkuleleGraftPayload::handle);
         registrar.playToServer(OpenRevolverPayload.TYPE, OpenRevolverPayload.STREAM_CODEC, OpenRevolverPayload::handle);
     }
 }

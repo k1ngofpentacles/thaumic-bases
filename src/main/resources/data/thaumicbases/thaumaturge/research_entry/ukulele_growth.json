@@ -7,7 +7,7 @@
   "column": -13,
   "row": -11,
   "icons": [
-    "thaumicbases:growth_ukulele"
+    "thaumicbases:simple_ukulele"
   ],
   "stages": [
     {
@@ -18,12 +18,6 @@
           "category": "thaumicbases:thaumicbases",
           "amount": 1
         }
-      ]
-    },
-    {
-      "text": "research.thaumicbases.ukulele_growth.stage_1",
-      "recipes": [
-        "thaumicbases:infusion/ukulele_growth"
       ]
     }
   ],

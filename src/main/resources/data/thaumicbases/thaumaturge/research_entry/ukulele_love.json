@@ -7,7 +7,7 @@
   "column": -16,
   "row": -14,
   "icons": [
-    "thaumicbases:love_ukulele"
+    "thaumicbases:simple_ukulele"
   ],
   "stages": [
     {
@@ -18,12 +18,6 @@
           "category": "thaumicbases:thaumicbases",
           "amount": 1
         }
-      ]
-    },
-    {
-      "text": "research.thaumicbases.ukulele_love.stage_1",
-      "recipes": [
-        "thaumicbases:infusion/ukulele_love"
       ]
     }
   ],

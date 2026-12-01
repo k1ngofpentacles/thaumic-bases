@@ -98,13 +98,14 @@ public final class TBItems {
     public static final DeferredItem<ItemWandCap> WAND_CAP_BRASS = ITEMS.registerItem("wand_cap_brass",
             p -> new ItemWandCap(p, TBMaterials.CAP_BRASS));
     public static final Map<CrystalClusterItem.Kind, DeferredItem<CrystalClusterItem>> CLUSTERS = new EnumMap<>(CrystalClusterItem.Kind.class);
-    public static final Map<UkuleleVariant, DeferredItem<UkuleleItem>> UKULELES = new EnumMap<>(UkuleleVariant.class);
+    /** U-2: the one Magical Ukulele. */
+    public static final DeferredItem<UkuleleItem> UKULELE = ITEMS.registerItem("simple_ukulele",
+            p -> new UkuleleItem(p.stacksTo(1).rarity(Rarity.RARE)));
+    /** Kept as a one-entry map (SIMPLE) so client code that lists the ukulele items compiles unchanged. */
+    public static final Map<UkuleleVariant, DeferredItem<UkuleleItem>> UKULELES = new EnumMap<>(Map.of(UkuleleVariant.SIMPLE, UKULELE));
     static {
         for (CrystalClusterItem.Kind k : CrystalClusterItem.Kind.values()) {
             CLUSTERS.put(k, ITEMS.registerItem(k.itemPath(), p -> new CrystalClusterItem(k, p)));
-        }
-        for (UkuleleVariant v : UkuleleVariant.values()) {
-            UKULELES.put(v, ITEMS.registerItem(v.itemPath(), p -> new UkuleleItem(v, p.stacksTo(1).rarity(Rarity.RARE))));
         }
     }
 

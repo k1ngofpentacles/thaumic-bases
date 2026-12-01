@@ -2,6 +2,7 @@ package dev.movingcastle.thaumicbases.item;
 
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import dev.movingcastle.thaumicbases.ukulele.UkuleleEffects;
+import dev.movingcastle.thaumicbases.ukulele.UkuleleStance;
 import dev.movingcastle.thaumicbases.ukulele.UkuleleVariant;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -31,15 +32,8 @@ public final class UkuleleItem extends Item {
     public static final int RECHARGE_INTERVAL = 5;
     public static final int RECHARGE_VIS = 1;
 
-    private final UkuleleVariant variant;
-
-    public UkuleleItem(UkuleleVariant variant, Properties properties) {
+    public UkuleleItem(Properties properties) {
         super(properties);
-        this.variant = variant;
-    }
-
-    public UkuleleVariant variant() {
-        return this.variant;
     }
 
     @Override
@@ -62,7 +56,17 @@ public final class UkuleleItem extends Item {
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remaining) {
         if (level instanceof ServerLevel server && entity instanceof Player player) {
-            UkuleleEffects.run(server, player, stack, this.variant, remaining);
+            play(server, player, stack, remaining);
+        }
+    }
+
+    /**
+     * Plain play (no graft): each song in the strumming bracelet's focus runs its area effect on its own interval, paid from this ukulele.
+     * No bracelet in the main hand, no focus or no song: music only.
+     */
+    public static void play(ServerLevel level, Player player, ItemStack stack, int remaining) {
+        for (UkuleleVariant song : UkuleleStance.songsOf(UkuleleStance.strummingFocus(player))) {
+            UkuleleEffects.run(level, player, stack, song, remaining);
         }
     }
 
@@ -91,10 +95,6 @@ public final class UkuleleItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.thaumicbases." + this.variant.itemPath() + ".desc").withStyle(ChatFormatting.GRAY));
-        if (this.variant.cost > 0) {
-            tooltip.add(Component.translatable(this.variant.costPerTick ? "item.thaumicbases.ukulele.cost_tick" : "item.thaumicbases.ukulele.cost_use",
-                    this.variant.cost).withStyle(ChatFormatting.GOLD));
-        }
+        tooltip.add(Component.translatable("item.thaumicbases.simple_ukulele.desc").withStyle(ChatFormatting.GRAY));
     }
 }

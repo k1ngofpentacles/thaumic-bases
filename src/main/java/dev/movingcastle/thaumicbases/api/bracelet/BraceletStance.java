@@ -3,6 +3,7 @@ package dev.movingcastle.thaumicbases.api.bracelet;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A stance in which a bracelet held in the main hand casts from the cast key (Concilium's drum stance is the one user).
@@ -16,6 +17,15 @@ public interface BraceletStance {
     /** Refuse a cast with your own message and sound; nothing is spent when this returns false. */
     default boolean allow(ServerPlayer player, ItemStack focus) {
         return true;
+    }
+
+    /**
+     * The stance's own cast for this bracelet right now, or null for the plain main-hand cast (the default; Concilium's stances never
+     * override). Called on the server for every press, held tick and release in the stance.
+     */
+    @Nullable
+    default BraceletStanceCast override(ServerPlayer player, ItemStack bracelet) {
+        return null;
     }
 
     /** Wraps every cast made in the stance. */

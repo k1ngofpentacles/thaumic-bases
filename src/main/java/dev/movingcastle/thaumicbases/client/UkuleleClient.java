@@ -4,6 +4,7 @@ import dev.movingcastle.thaumicbases.ThaumicBases;
 import dev.movingcastle.thaumicbases.item.UkuleleItem;
 import dev.movingcastle.thaumicbases.registry.TBSounds;
 import dev.movingcastle.thaumicbases.ukulele.UkuleleMusic;
+import dev.movingcastle.thaumicbases.ukulele.UkuleleStance;
 import dev.movingcastle.thaumicbases.ukulele.UkuleleVariant;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
@@ -35,9 +36,74 @@ public final class UkuleleClient {
     private UkuleleClient() {
     }
 
+    /** The graft cast's cue (phase 0 instant, 1 channel start, 2 channel end) at the headstock origin heading dir: the aiming look ({@link UkuleleAimLook}). */
+    public static void onGraft(Player player, int phase, Vec3 origin, Vec3 dir) {
+        UkuleleAimLook.graft(player, phase);
+        graftSound(player, phase);
+        if (System.getProperty("thaumicbases.ukulele.debug") != null) ThaumicBases.LOG.info("[tb qa ukulele] payload phase {} received", phase);
+    }
+
+    /** Ticks an accent keeps the local loop ducked (the accent is 0.65 s long). */
+    private static final int ACCENT_TICKS = 13;
+    /** The loop's volume while an accent or a channel sounds, and ticks to ease there and back (so it does not pump). */
+    private static final float DUCK_VOLUME = 0.6F;
+    private static final int DUCK_EASE_TICKS = 4;
+    /** Ticks a channel bed takes to fade to silence at its end. */
+    private static final int CHANNEL_FADE_TICKS = 3;
+    /** The accent's volume per tune (cast-sounds notes, choice 1 B: no accent more than about 9 dB over its loop). */
+    private static float accentVolume(UkuleleVariant v) {
+        return switch (v) {
+            case KNOWLEDGE -> 0.87F;
+            case RESISTANCE -> 0.66F;
+            case BUFFING -> 0.38F;
+            default -> 1.0F;
+        };
+    }
+
+    /** One channel bed per caster, by entity id. */
+    private static final java.util.Map<Integer, ChannelSound> CHANNELS = new java.util.HashMap<>();
+    /** The game tick until which the local player's loop is ducked for an accent. */
+    private static long duckUntil;
+
+    private static void graftSound(Player player, int phase) {
+        Minecraft mc = Minecraft.getInstance();
+        if (phase == 2) {
+            ChannelSound ended = CHANNELS.remove(player.getId());
+            if (ended != null) {
+                ended.fadeOut();
+            }
+            return;
+        }
+        if (phase != 0 && phase != 1) {
+            return;
+        }
+        UkuleleVariant tune = UkuleleStance.currentSong(player);
+        if (tune == null) {
+            tune = UkuleleVariant.SIMPLE;
+        }
+        player.level().playLocalSound(player.getX(), player.getY(), player.getZ(), TBSounds.GUITAR_CAST.get(tune).get(),
+                SoundSource.RECORDS, accentVolume(tune), 1.0F, false);
+        if (player == mc.player) {
+            duckUntil = player.level().getGameTime() + ACCENT_TICKS;
+        }
+        if (phase == 1) {
+            ChannelSound old = CHANNELS.put(player.getId(), new ChannelSound(player, tune));
+            if (old != null) {
+                mc.getSoundManager().stop(old);
+            }
+            mc.getSoundManager().play(CHANNELS.get(player.getId()));
+        }
+    }
+
+    /** True while the local player's own channel bed sounds (the loop stays ducked for the whole channel). */
+    private static boolean localChannelling() {
+        Player me = Minecraft.getInstance().player;
+        return me != null && CHANNELS.containsKey(me.getId());
+    }
+
     @Nullable
     private static UkuleleVariant playing(Player player) {
-        return player.isUsingItem() && player.getUseItem().getItem() instanceof UkuleleItem u ? u.variant() : null;
+        return player.isUsingItem() && player.getUseItem().getItem() instanceof UkuleleItem ? UkuleleStance.currentSong(player) : null;
     }
 
     @SubscribeEvent
@@ -137,6 +203,53 @@ public final class UkuleleClient {
         }
     }
 
+    /** The channelled cast's tremolo bed: loops at the caster, fades over three ticks when the channel ends or the caster stops playing. */
+    private static final class ChannelSound extends AbstractTickableSoundInstance {
+        private final Player player;
+        private boolean fading;
+        private int fadeLeft = CHANNEL_FADE_TICKS;
+
+        ChannelSound(Player player, UkuleleVariant tune) {
+            super(TBSounds.GUITAR_CHANNEL.get(tune).get(), SoundSource.RECORDS, player.getRandom());
+            this.player = player;
+            this.looping = true;
+            this.delay = 0;
+            this.volume = 1.0F;
+            this.pitch = 1.0F;
+            this.x = player.getX();
+            this.y = player.getY();
+            this.z = player.getZ();
+        }
+
+        void fadeOut() {
+            this.fading = true;
+        }
+
+        @Override
+        public void tick() {
+            if (!this.fading && (!this.player.isAlive() || this.player.isRemoved() || !(this.player.isUsingItem()
+                    && this.player.getUseItem().getItem() instanceof UkuleleItem))) {
+                this.fading = true;
+            }
+            if (this.fading) {
+                if (--this.fadeLeft <= 0) {
+                    this.stop();
+                    CHANNELS.remove(this.player.getId(), this);
+                    return;
+                }
+                this.volume = (float) this.fadeLeft / CHANNEL_FADE_TICKS;
+            }
+            this.x = this.player.getX();
+            this.y = this.player.getY();
+            this.z = this.player.getZ();
+        }
+
+        @Override
+        public boolean canStartSilent() {
+            return true;
+        }
+    }
+
     /** A track that follows the local player and ends when they stop playing. */
     private static final class GuitarSound extends AbstractTickableSoundInstance {
         private final Player player;
@@ -161,6 +274,12 @@ public final class UkuleleClient {
             if (!this.player.isAlive() || this.player.isRemoved()) {
                 this.stop();
                 return;
+            }
+            // the duck: ease toward 0.6 while an accent sounds or a channel runs, back to full after
+            float target = localChannelling() || this.player.level().getGameTime() < duckUntil ? DUCK_VOLUME : 1.0F;
+            if (this.volume != target) {
+                float step = (1.0F - DUCK_VOLUME) / DUCK_EASE_TICKS;
+                this.volume = this.volume < target ? Math.min(target, this.volume + step) : Math.max(target, this.volume - step);
             }
             if (playing(this.player) != null) {
                 this.notPlaying = 0;

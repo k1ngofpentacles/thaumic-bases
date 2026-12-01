@@ -1,11 +1,14 @@
 package dev.movingcastle.thaumicbases.client;
 
-import dev.movingcastle.thaumicbases.item.UkuleleItem;
+import dev.movingcastle.thaumicbases.ukulele.UkuleleStance;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
+import dev.movingcastle.thaumicbases.api.bracelet.CastingBracelet;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 /**
  * The ukulele's playing motion, shared by first person ({@link UkuleleFirstPerson}), third person ({@link UkuleleArmPose},
@@ -33,12 +36,30 @@ public final class UkuleleStrum {
     private UkuleleStrum() {
     }
 
-    /** The arm that strums if {@code entity} is playing a ukulele (the arm of the hand that holds it), else null. */
+    /**
+     * The arm that strums if {@code entity} is playing a ukulele, else null: the MAIN arm, whichever hand holds the instrument (U-2:
+     * the ukulele is played from the off hand with a casting bracelet in the main hand, and the main arm strums; left-handed players
+     * mirror). The other arm frets. Reads {@link UkuleleStance} (the lane's common reads), for any living entity.
+     */
     public static HumanoidArm strumArm(LivingEntity entity) {
-        if (!entity.isUsingItem() || !(entity.getUseItem().getItem() instanceof UkuleleItem)) {
+        if (!UkuleleStance.isPlaying(entity)) {
             return null;
         }
-        return entity.getUsedItemHand() == InteractionHand.MAIN_HAND ? entity.getMainArm() : entity.getMainArm().getOpposite();
+        return entity instanceof Player player ? UkuleleStance.strummingArm(player) : entity.getMainArm();
+    }
+
+    /** The casting bracelet on the strumming wrist (held in the main hand), or empty. */
+    public static ItemStack strummingBracelet(LivingEntity entity) {
+        if (entity instanceof Player player) {
+            return UkuleleStance.strummingBracelet(player);
+        }
+        ItemStack main = entity.getMainHandItem();
+        return main.getItem() instanceof CastingBracelet ? main : ItemStack.EMPTY;
+    }
+
+    /** The casting bracelet on the fretting wrist (worn in the Curios slot), the headstock caster, or empty. */
+    public static ItemStack headstockBracelet(LivingEntity entity) {
+        return entity instanceof Player player ? UkuleleStance.headstockBracelet(player) : BraceletApi.curio(entity);
     }
 
     /** Ticks played so far, with the partial tick. */

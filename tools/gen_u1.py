@@ -79,7 +79,9 @@ TEXT = {   # variant: (name, one-line description of what it does to the target)
     'growth': ('Song of Growth', 'Plants within six blocks of the place it strikes grow as if time had passed.'),
     'love': ('Song of Love', 'An animal it strikes falls in love; if it strikes nothing alive, the nearest animal within four blocks does.'),
 }
-EXTRA = 'This song is also a spell part: place it in a focus and it does the same to whatever the spell strikes, for the vis of the part.'
+EXTRA = ('You have learnt to put this song into a focus. Set in the focus of the bracelet in your main hand, it is played around you while you play '
+         'the ukulele from your off hand. Cast with V from the headstock, it works on whatever the spell strikes. It sounds only while the ukulele '
+         'is played, and it costs vis.')
 
 lp = f'src/main/resources/assets/{NS}/lang/en_us.json'
 L = json.load(open(lp, encoding='utf-8'))

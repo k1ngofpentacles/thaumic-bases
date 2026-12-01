@@ -80,6 +80,168 @@
       }
     ]
   },
+  "guitar.cast.simple": {
+    "subtitle": "subtitles.thaumicbases.ukulele.cast",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/cast/simple",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.channel.simple": {
+    "subtitle": "subtitles.thaumicbases.ukulele.channel",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/channel/simple",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.cast.knowledge": {
+    "subtitle": "subtitles.thaumicbases.ukulele.cast",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/cast/knowledge",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.channel.knowledge": {
+    "subtitle": "subtitles.thaumicbases.ukulele.channel",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/channel/knowledge",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.cast.calming": {
+    "subtitle": "subtitles.thaumicbases.ukulele.cast",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/cast/calming",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.channel.calming": {
+    "subtitle": "subtitles.thaumicbases.ukulele.channel",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/channel/calming",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.cast.electric": {
+    "subtitle": "subtitles.thaumicbases.ukulele.cast",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/cast/electric",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.channel.electric": {
+    "subtitle": "subtitles.thaumicbases.ukulele.channel",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/channel/electric",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.cast.resistance": {
+    "subtitle": "subtitles.thaumicbases.ukulele.cast",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/cast/resistance",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.channel.resistance": {
+    "subtitle": "subtitles.thaumicbases.ukulele.channel",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/channel/resistance",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.cast.buffing": {
+    "subtitle": "subtitles.thaumicbases.ukulele.cast",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/cast/buffing",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.channel.buffing": {
+    "subtitle": "subtitles.thaumicbases.ukulele.channel",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/channel/buffing",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.cast.confusion": {
+    "subtitle": "subtitles.thaumicbases.ukulele.cast",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/cast/confusion",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.channel.confusion": {
+    "subtitle": "subtitles.thaumicbases.ukulele.channel",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/channel/confusion",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.cast.growth": {
+    "subtitle": "subtitles.thaumicbases.ukulele.cast",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/cast/growth",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.channel.growth": {
+    "subtitle": "subtitles.thaumicbases.ukulele.channel",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/channel/growth",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.cast.love": {
+    "subtitle": "subtitles.thaumicbases.ukulele.cast",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/cast/love",
+        "stream": false
+      }
+    ]
+  },
+  "guitar.channel.love": {
+    "subtitle": "subtitles.thaumicbases.ukulele.channel",
+    "sounds": [
+      {
+        "name": "thaumicbases:guitar/channel/love",
+        "stream": false
+      }
+    ]
+  },
   "fire.loop": {
     "subtitle": "subtitles.thaumicbases.fire.loop",
     "sounds": [

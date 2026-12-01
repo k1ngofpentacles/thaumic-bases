@@ -30,7 +30,8 @@ public final class UkuleleBodyLayer extends RenderLayer<AbstractClientPlayer, Pl
         }
         pose.pushPose();
         this.getParentModel().body.translateAndRotate(pose);
-        pose.mulPose(UkuleleArmPose.frame(arm == HumanoidArm.RIGHT ? 1.0F : -1.0F));
+        float aim = UkuleleAimLook.aim(player, partialTick);
+        pose.mulPose(UkuleleArmPose.frame(arm == HumanoidArm.RIGHT ? 1.0F : -1.0F, aim, this.getParentModel().head.xRot));
         // the item renderer centres the model on (0.5, 0.5, 0.5); the frame is in the model's own coordinates
         pose.translate(0.5F, 0.5F, 0.5F);
         // no entity: the plain model, not the hidden one of the playing override
