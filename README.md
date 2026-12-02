@@ -1,95 +1,89 @@
 # Thaumic Bases (Thaumaturge port)
 
-Thaumic Bases 1.3 (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge.
-Mod id `thaumicbases`, version 0.15.3 (**beta**: built and pack-tested, not yet played through).
+Thaumic Bases (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge: tobacco, casting
+bracelets, thauminite, magical plants and trees, fire and spikes, enchantments, wand foci, a revolver, machines and node tools.
+Mod id `thaumicbases`, version 0.16.0, Minecraft 1.21.1, NeoForge (**beta**: built and pack-tested, not yet played through).
 
-**B1, tobacco:**
-- the Tobacco crop (eight growth stages, farmland, light), Tobacco Seeds, Tobacco Leaves Pile;
-- the Pestle and Mortar (256 uses, comes back from crafting) and the Tobacco Pile;
-- eight flavoured piles: Eldritch, Angry, Saturating, Wisdom, Miner's, Relaxing, Tainted and Wispy;
-- the Greatwood and Silverwood Smoking Pipes (hold to draw for 64 ticks; the first tobacco in your inventory is burnt);
-- a "Thaumic Bases" tab of ten research entries.
+## Requirements
 
-**B2, casting bracelets:**
-- thirteen bracelets (iron to primal, 10 to 30 vis), worn in the Curios bracelet slot; V casts, the change-focus key picks the focus;
-  a cast costs two thirds of a wand's and cools down in half the time; the elemental, thaumium, void and primal ones recharge themselves;
-- the bracelet API (`dev.movingcastle.thaumicbases.api.bracelet`): other mods register their own kinds, stances and cast gates.
+Required: NeoForge 21.1.265+, Minecraft 1.21.1, Thaumaturge 1.1.x (1.1.0 up to, not including, 1.2), Curios 9.5.1+ and Castle Lib 0.2.0+
+(https://github.com/k1ngofpentacles/castle-lib; it draws the research tab background).
+Optional: Create (brass recipes and research), Dynamic Trees 1.7.2+ (the four trees become its species), Thaumic Concilium (Piercing
+revolver upgrade), Just Another Witchery Remake (silver upgrade against its demons and werewolves).
 
-**B3, thauminite:**
-- Thauminite Nuggets, Ingots and Block (a lossy crucible step from a thaumium ingot), a pickaxe, axe, shovel, hoe, sword, shears and a
-  four-piece armour set (5/2/3/1 percent vis discount, 11 for the set), and the Thauminite Cap (a wand cap better than thaumium; the
-  thaumium bracelet now wears it);
-- the Thauminite Compass: held in the main hand, a red beam points to the nearest loaded spawner (mob spawners and trial spawners);
-  infused on a Lodestone.
+## From the original
 
-**B4, 1.8.9 extras:**
-- the Brass Wand Cap and Brass Bracelet (Create optional: the brass recipes and research load only with Create); a worn or held brass
-  bracelet draws a little vis from the aura of the chunk;
-- eight Crystal Clusters (right-click to break one in hand and add aura; the tainted one adds flux too);
-- the Magical Ukulele (hold use to play; the original's model and nine guitar tracks). Since 0.14.0 there is one ukulele: the original's
-  eight variants became song spell parts (see "Ukulele bracelet casting" below).
+**Tobacco**
+- Tobacco crop (eight growth stages), seeds, leaves pile, Pestle and Mortar, Tobacco Pile and eight flavoured piles (Eldritch, Angry,
+  Saturating, Wisdom, Miner's, Relaxing, Tainted, Wispy).
+- Greatwood and Silverwood Smoking Pipes (hold to draw; the first tobacco in your inventory is burnt).
 
-**B5, decor, alchemy and plants:**
-- decor blocks and slabs: quicksilver block and bricks, salis mundus block, gold-etched obsidian, iron-framed greatwood, nine ancient
-  blocks, eight crystal blocks and their slabs; the alchemy entries (entropy, restoration, backprocessing, duplication, ore destruction,
-  amber, quicksilver) as crucible recipes;
-- fourteen magical plants grown from crafted seeds (sweed, plax, metalleat, lazullia, lucrite, glieonia, void crop, primal shroom, knose,
-  aurelia, fluxium, briar, rainbow cactus, redlon), knowledge fragments, aurelia petals, Rosehip Syrup, and Pyrofluid with its bucket.
+**Casting bracelets**
+- Thirteen bracelets (iron to primal, 10 to 30 vis); a cast costs two thirds of a wand's and cools down in half the time; the elemental,
+  thaumium, void and primal ones recharge themselves.
 
-**B6, trees and wood:**
-- four trees from infused saplings: golden oak (golden apples), peaceful (spawns the biome's animals), nether and ender (turn the ground and
-  call their mobs); logs, leaves, planks and slabs; on Dynamic Trees as species when it is installed, plain trees otherwise.
+**Thauminite**
+- Nuggets, ingots and block (a lossy crucible step from a thaumium ingot), pickaxe, axe, shovel, hoe, sword, shears, a four-piece armour
+  set (5/2/3/1 percent vis discount) and the Thauminite Cap, a wand cap better than thaumium.
+- The Thauminite Compass: a red beam to the nearest loaded spawner.
 
-**B7, fire, spikes and gear:**
-- the Campfire and Brazier (monsters flee them; the brazier burns Ignis essentia from nearby jars), iron, thaumic and void spikes (bloody
-  ones stain enchanted fabric), Bloody Robes, void shears and flint and steel, the Crying Obelisk (a respawn point);
-- the Thaumium Anvil (cost cap 60, no repair penalty) and Void Anvil (a flat 7 levels, repairs itself), thaumium and void wand rods and
-  staffs, and Herobrine's Scythe (each hit sends a pulse bouncing from monster to monster).
+**Plants, decor and alchemy**
+- Fourteen magical plants grown from crafted seeds (sweed, plax, metalleat, lazullia, lucrite, glieonia, void crop, primal shroom, knose,
+  aurelia, fluxium, briar, rainbow cactus, redlon), knowledge fragments, aurelia petals, Rosehip Syrup, Pyrofluid and its bucket.
+- Decor blocks and slabs (quicksilver, salis mundus, gold-etched obsidian, iron-framed greatwood, ancient and crystal blocks); the
+  alchemy entries as crucible recipes.
 
-**B8, enchantments and foci:**
-- five enchantments, infused or from the table: Elder Wisdom (aspect points from kills), Eldritch Bane, Magic Touched (primal orbs),
-  Vaporising (essentia crystals) and Tainted (also from a sword left in a tainted node);
-- four wand foci as Thaumaturge spell parts with their upgrades as settings: Liquid Drain, Experience, Flux Scrubber and Activation (use a
-  block from afar).
+**Trees**
+- Golden oak, peaceful, nether and ender trees from infused saplings, with logs, leaves, planks and slabs; each ground-converts and
+  spawns its own creatures.
 
-**B9, Thaumaturge's Revolver:**
-- a revolver loaded with a jar of Aversio essentia (sneak and left-click to open it), its bullets shattering glass and plants; aim by sneaking;
-- fifteen upgrades by infusion, each level costing twice the last: Power, Accuracy, Silver (undead, and Witchery's demons and werewolves),
-  Bane of Arthropods, Bane of Eldritch, Piercing (with Thaumic Concilium), Dueling, Tainted, Primal (hit-scan through walls), Speed,
-  Efficiency, Eldritch, Void, Knowledge and Heavy, and since 0.12.0 Poisoned; the original's model with its turning barrel.
+**Fire, spikes and gear**
+- Campfire and Brazier (monsters flee them; the brazier burns Ignis essentia from nearby jars), iron, thaumic and void spikes (bloody
+  ones stain enchanted fabric), Bloody Robes, void shears and flint and steel, the Crying Obelisk (a respawn point).
+- Thaumium Anvil (cost cap 60, no repair penalty) and Void Anvil (a flat 7 levels, repairs itself), thaumium and void wand rods and
+  staffs, Herobrine's Scythe (hits bounce from monster to monster).
 
-**B10, machines:**
-- the Thaumic Relocator (push and pull, chained relocators carry further), the Overchanting Table (one enchantment past its maximum) and the
-  Entity Deconstructor with its six crystals.
+**Enchantments and foci**
+- Elder Wisdom, Eldritch Bane, Magic Touched, Vaporising and Tainted.
+- Wand foci as Thaumaturge spell parts: Liquid Drain, Experience, Flux Scrubber, Activation (use a block from afar).
 
-**B11, nodes:**
-- the Node Focus Manipulator and ten node foci; the Node Linking Device and the Aura Linking Device (moves vis between chunks).
+**Thaumaturge's Revolver**
+- Loaded with a jar of Aversio essentia; fifteen upgrades by infusion (Power, Accuracy, Silver, Bane of Arthropods, Bane of Eldritch,
+  Piercing, Dueling, Tainted, Primal, Speed, Efficiency, Eldritch, Void, Knowledge, Heavy) and Poisoned.
 
-**B12, alchemy and void extras:**
-- the Alumentum Alchemical Furnace (faster on alumentum), the Stabilised Void Block (an infusion altar stabiliser), the revolver's Poisoned
-  upgrade and Concentrated Taint.
+**Machines and nodes**
+- Thaumic Relocator, Overchanting Table, Entity Deconstructor with six crystals, Alumentum Alchemical Furnace, Node Focus Manipulator
+  with ten node foci, Node Linking Device.
 
-**Ukulele bracelet casting (new design, not in the original):**
-- 0.13.0: the eight ukulele songs (knowledge, calming, electric, resistance, buffing, confusion, growth, love) are effect spell parts, each
-  unlocked by its research entry.
-- 0.14.0/0.14.1: play the Magical Ukulele from the off hand with a casting bracelet in the main hand: the main-hand focus's songs play
-  around you, paid from the ukulele's own vis store first (songs cost a quarter less while it pays). With a second bracelet worn in the
-  Curios slot, V while playing casts a graft: the worn bracelet's deliveries and modifiers carry the main-hand focus's songs, instant or
-  channelled, aimed from the eye and drawn from the headstock. A song part is refused in any cast made without the ukulele played.
-  Playing pose, aim turn, first-person view and strummed cast sounds.
+**From the 1.8.9 version**
+- Brass Wand Cap and Brass Bracelet (a worn or held one draws a little vis from the chunk aura), eight Crystal Clusters, the Magical
+  Ukulele (original model and nine guitar tracks), the Aura Linking Device.
 
-**Dual casting (0.15.0, new design, not in the original):**
-- With a bracelet worn in the Curios slot, press V while the wand (or bracelet) in your main hand channels or charges: the worn bracelet's
-  effects join the main-hand spell. A channel carries them while it runs; a charged cast is marked and fires with them on release. The graft
-  pays its own aspects and has its own cooldown, shown by a chip right of the hotbar. Unlocked by the "Dual Casting" research after the iron bracelet.
-- Only one off-hand bracelet at a time: a bracelet bounces back from the Curios slot while one is held in the off hand, and the reverse.
-- The bracelet hand comes to the wand (a stance with the bracelet side leading, the wand levelled from behind), with a sparkle thread to the tip,
-  a join sound and a first-person view of its own.
-- Every beam, its swirl, bolts and node-drain streams now leave the drawn tip of a Thaumaturge wand in third person, bracelet or not
-  (small fail-soft client mixins into Thaumaturge; without them the host's own start points are used).
+Not ported: nothing known; the 1.3 mod's content is all in. The ukulele's eight 1.8.9 variants became one ukulele with song spell parts
+(see below).
 
-Requires NeoForge 21.1.265+, Thaumaturge 1.1.x, Curios 9.5.1+ and Castle Lib 0.2.0+ (https://github.com/k1ngofpentacles/castle-lib).
-Create, Dynamic Trees 1.7.2+, Thaumic Concilium and Just Another Witchery Remake are optional.
+## New in this port
+
+- **Worn bracelets:** bracelets sit in the Curios bracelet slot; V casts, the change-focus key picks the focus, a radial menu and a HUD
+  show the focus and cooldown (the 1.3 bracelets were held items).
+- **Bracelet API** (`dev.movingcastle.thaumicbases.api.bracelet`): other mods register their own bracelet kinds, stances and cast gates.
+- **Ukulele songs:** the eight songs (knowledge, calming, electric, resistance, buffing, confusion, growth, love) are effect spell
+  parts, each unlocked by a research entry.
+- **Ukulele casting:** play the ukulele from the off hand with a casting bracelet in the main hand and the focus's songs play around you,
+  paid from the ukulele's own vis first. With a second bracelet worn, V while playing grafts the worn bracelet's delivery and modifiers
+  onto the songs. Playing pose, aim turn, first-person view and sounds.
+- **Dual casting:** press V while your main-hand wand or bracelet channels or charges and the worn bracelet's effects join the spell,
+  paying its own aspects with its own cooldown. Unlocked by the "Dual Casting" research. Only one off-hand bracelet at a time. Own
+  stance, sparkle thread and first-person view; beams now leave the drawn wand tip in third person (small fail-soft client mixins into
+  Thaumaturge).
+- **Dynamic Trees species** for the four trees when Dynamic Trees is installed.
+- **Poisoned** revolver upgrade, **Stabilised Void Block** (an infusion altar stabiliser) and **Concentrated Taint**.
+- **Add-on aspect packs** when Thaumic Additions or Forbidden Magic are present.
+
+## Experimental (moving to Interstice)
+
+Nothing: everything in this jar stays in the port. Off-hand casting (using a wand held in the off hand with a bracelet) is not finished
+and is not part of this release.
 
 ## Download
 
