@@ -8,3 +8,5 @@ libs/*.jar
 .claude/
 __pycache__/
 *.pyc
+CLAUDE.md
+.claude/
