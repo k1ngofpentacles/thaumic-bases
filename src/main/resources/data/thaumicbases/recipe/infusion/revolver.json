@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "catalyst": {
     "item": "minecraft:iron_block"
@@ -38,7 +44,7 @@
       "item": "thaumaturge:crystal_ignis"
     },
     {
-      "item": "minecraft:bow"
+      "item": "create:precision_mechanism"
     },
     {
       "item": "minecraft:repeater"

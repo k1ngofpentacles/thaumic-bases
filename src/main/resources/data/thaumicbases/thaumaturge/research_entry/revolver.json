@@ -23,7 +23,8 @@
     {
       "text": "research.thaumicbases.revolver.stage_1",
       "recipes": [
-        "thaumicbases:infusion/revolver"
+        "thaumicbases:infusion/revolver",
+        "thaumicbases:infusion/revolver_no_create"
       ]
     }
   ],

@@ -18,9 +18,15 @@ public final class UkuleleChain {
     private UkuleleChain() {
     }
 
-    /** One arc per whole level of spell power, at least one (power is a float: 1.0 by default, 1.25 per potency level, shared out by fan and scatter). */
+    /** Power one potency level adds: the host's potency modifier multiplies power by 1 + 0.25 x level (SpellPartBootstrap.java:394, :494-500). */
+    public static final float POWER_PER_POTENCY_LEVEL = 0.25F;
+
+    /**
+     * One arc, plus one more for each potency level (user, 2026-12-03, card answer after 0.16.10): {@code 1 + round((power - 1) / 0.25)}, at least
+     * one. Power is 1.0 by default; fan, scatter and echo share it out below 1, which leaves the single arc.
+     */
     public static int arcs(float power) {
-        return Math.max(1, (int) Math.floor(power + 1e-4F));
+        return Math.max(1, 1 + Math.round((power - 1.0F) / POWER_PER_POTENCY_LEVEL));
     }
 
     /**

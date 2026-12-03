@@ -366,9 +366,9 @@ public final class UkuleleEffects {
 
     /**
      * The struck living target takes a bolt of {@link #ELECTRIC_DAMAGE} (an arc from the caster, or from above the target) and the jacobs sound. Each further
-     * power level ({@link UkuleleChain#arcs}) sends one more arc from the last creature hit to the nearest unhit hostile within
+     * potency level ({@link UkuleleChain#arcs}) sends one more arc from the last creature hit to the nearest unhit hostile within
      * {@link UkuleleChain#ELECTRIC_CHAIN_RANGE}, also for {@link #ELECTRIC_DAMAGE}; with none left it strikes the last creature again for half if that is
-     * hostile, else the remaining arcs fizzle (user card 2, 2026-12-03). The immunity window is cleared before each hit, as {@code ConcentratedTaintItem.slay} does.
+     * hostile, else the remaining arcs fizzle (user card 2, 2026-12-03). The immunity window is cleared only for a repeat hit within the cast, as {@code ConcentratedTaintItem.slay} does.
      */
     public static void electricAt(ServerLevel level, @Nullable LivingEntity caster, Entity target, float power) {
         if (!(target instanceof LivingEntity first) || !first.isAlive() || first == caster) {

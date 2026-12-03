@@ -92,11 +92,18 @@ w(f'data/{NS}/tags/entity_type/revolver_silver_targets.json', {'replace': False,
 # (recipes): the vanilla bow), a repeater. The fire focus is a blank lesser focus plus a fire crystal (USER card 6b, 2026-12-03: "a blank", the pun).
 GUNPOWDER = it('minecraft:gunpowder')
 LOG = {'tag': f'{T}:greatwood_logs'}
-infusion('revolver', 'revolver', al(('weapon', 256), ('metal', 32), ('tree', 16), ('tool', 12), ('energy', 32), ('mechanism', 12), ('void', 16), ('fire', 32)),
-         it('minecraft:iron_block'),
-         [it('minecraft:fire_charge')] * 2 + [GUNPOWDER] * 4 + [it('primal_charm'), LOG, LOG, it('focus_1'), it('crystal_ignis'), it('minecraft:bow'),
-          it('minecraft:repeater')],
-         5, 'revolver')
+# The bone bow becomes Create's precision mechanism (USER card 6c, 2026-12-03: a revolver is clockwork, not a bow); Create is optional for Bases, so a
+# twin with a crossbow loads only when Create is absent (the brass cap's pattern). The research page lists both.
+REVOLVER_ASPECTS = al(('weapon', 256), ('metal', 32), ('tree', 16), ('tool', 12), ('energy', 32), ('mechanism', 12), ('void', 16), ('fire', 32))
+def revolver_parts(action):
+    return ([it('minecraft:fire_charge')] * 2 + [GUNPOWDER] * 4 + [it('primal_charm'), LOG, LOG, it('focus_1'), it('crystal_ignis'), action,
+            it('minecraft:repeater')])
+CREATE_LOADED = {'type': 'neoforge:mod_loaded', 'modid': 'create'}
+for key, action, cond in (('revolver', it('create:precision_mechanism'), CREATE_LOADED),
+                          ('revolver_no_create', it('minecraft:crossbow'), {'type': 'neoforge:not', 'value': CREATE_LOADED})):
+    infusion(key, 'revolver', REVOLVER_ASPECTS, it('minecraft:iron_block'), revolver_parts(action), 5, 'revolver')
+    path = f'data/{NS}/recipe/infusion/{key}.json'
+    w(path, {'neoforge:conditions': [cond]} | r(path))
 
 # ---------------------------------------------------------------- the upgrades
 ARROWS = [it(f'thaumicconcilium:primal_arrow_{p}') for p in PRIMALS]
@@ -189,7 +196,7 @@ for up, spec in UPGRADES.items():
 
 # ---------------------------------------------------------------- research (the original's cells; concealed -> hidden, special -> spiky)
 entry('revolver', -6, -21, R('revolver'), [f'~{T}:infusion'], al(('weapon', 5), ('fire', 5), ('void', 4), ('tool', 2), ('energy', 2)),
-      [R('infusion/revolver')], complexity=3, meta=['hidden'])
+      [R('infusion/revolver'), R('infusion/revolver_no_create')], complexity=3, meta=['hidden'])
 for up, (_k, _icon, _tc4, _pairs, _comps, cell, notes, warp) in UPGRADES.items():
     recipes = [R(f'revolver_upgrade/{up}')]
     entry(f'revolver_{up}', cell[0], cell[1], ICON(up) if _icon else 'minecraft:spider_eye', [R('revolver')], notes, recipes, warp=warp, complexity=1,

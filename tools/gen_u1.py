@@ -72,7 +72,7 @@ for v, (aspect, cx, vis, colour) in SONG_PARTS.items():
 TEXT = {   # variant: (name, one-line description of what it does to the target)
     'knowledge': ('Song of Knowledge', 'A player it strikes gains one to three points of experience.'),
     'calming': ('Song of Calming', 'A player it strikes is warded against warp for ten seconds, six more if already warded.'),
-    'electric': ('Song of Lightning', 'A living target takes a bolt of six damage. Each level of power past the first sends the bolt on to one more hostile creature nearby, also for six; when there is none left to reach, it strikes a hostile target again for half.'),
+    'electric': ('Song of Lightning', 'A living target takes a bolt of six damage. Each level of potency in the spell sends the bolt on to one more hostile creature nearby, also for six; when there is none left to reach, it strikes a hostile target again for half.'),
     'resistance': ('Song of Resistance', 'The target\'s health is held where it is: it neither falls nor rises, for the chosen time.'),
     'buffing': ('Song of Buffs', 'A player it strikes gains strength, speed, haste, night vision, water breathing and regeneration for thirty seconds.'),
     'confusion': ('Song of Confusion', 'An animal it strikes is hurt for nothing, a monster turns on a creature near it, a player is blinded and made nauseous.'),
