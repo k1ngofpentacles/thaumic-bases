@@ -106,6 +106,26 @@ public final class WandTip {
         return Util.getMillis() - sample.at < FRESH_MS ? new Vec3(sample.x, sample.y, sample.z) : null;
     }
 
+    /** Set when Castle Lib's {@code CastTip} failed to link: Bases then answers alone, as before lq-199. */
+    private static boolean castleLibChanged;
+
+    /**
+     * lq-199: whether Castle Lib's shared {@code CastTip} answers the beam start of this caster (it asks the hand in use, else
+     * the main hand, as its own inject on {@code BeamAnchor.castPoint} does). Idle cost: one map lookup inside Castle Lib.
+     */
+    public static boolean castleLibAnswers(LivingEntity caster, float partialTick) {
+        if (castleLibChanged) {
+            return false;
+        }
+        try {
+            InteractionHand hand = caster.isUsingItem() ? caster.getUsedItemHand() : InteractionHand.MAIN_HAND;
+            return dev.movingcastle.castlelib.client.cast.CastTip.tip(caster, hand, partialTick) != null;
+        } catch (LinkageError changed) {
+            castleLibChanged = true;
+            return false;
+        }
+    }
+
     private static boolean ownView(Entity entity) {
         Minecraft mc = Minecraft.getInstance();
         return entity == mc.player && mc.options.getCameraType().isFirstPerson();

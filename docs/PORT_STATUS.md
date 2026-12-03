@@ -1,3 +1,13 @@
+## 0.16.8: integrate/0.16.0 merged into master; the beam start shared with Castle Lib (lq-199)
+The 0.16.1-0.16.7 work (off-hand casting, U-5 looks as they stand, B1 mob entry points, the dual join fix) is on master by a merge
+commit (user's order, 2026-12-03). The staged tests moved into the workspace's `tools/pack-test` and the `offhand_casting` QA check
+into the spec. Castle Lib 0.7.9.5+ injects into the same host method as `WandTipBeamSourceMixin` (`BeamAnchor.castPoint`, its
+`CastTip`): Bases' inject now steps aside whenever `CastTip` answers, so the two never both set the start and the order of the two
+mixins no longer matters; Bases still fills the off-hand wand through V and wand casts Castle Lib does not pose. Requires Castle Lib
+0.7.9.5+. UPDATE WATCH unchanged (five soft host mixin targets). Off-hand and dual animations wait for the Castle Lib joints rebuild
+(lq-214). Needs in-game testing: a channelled main-hand beam seen from outside (Castle Lib pose) and an off-hand V channel beam seen
+from outside both start at the drawn wand tip.
+
 ## 0.16.7: the grafted channel beam (bug fix)
 `DualGraftCast.castGraft` casts through the host wand path (`SpellEngine.executeWand`, main hand), so a channel graft draws a channel beam from the drawn wand tip instead of a one-shot beam from the raw origin (the beam vanished for the whole join). Pin: `BasesJoinBeamTests.bases_join_graft_casts_through_the_wand_path` (packtest-staging). Not deployed.
 
