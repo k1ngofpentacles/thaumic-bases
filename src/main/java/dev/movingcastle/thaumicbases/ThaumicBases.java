@@ -54,7 +54,9 @@ public final class ThaumicBases {
         dev.movingcastle.thaumicbases.revolver.RevolverUpgradeRecipe.SERIALIZERS.register(modBus);
         dev.movingcastle.thaumicbases.registry.TBEntities.TYPES.register(modBus);
         dev.movingcastle.thaumicbases.registry.TBSpellBehaviors.BEHAVIORS.register(modBus);
-        modBus.addListener(AddonAspectPacks::onAddPackFinders);
+        // Nether tree infernum aspects (gen_b6.py): on top when Thaumic Additions or Forbidden Magic defines the aspect (Castle Lib shared helper, lq-119).
+        modBus.addListener((net.neoforged.neoforge.event.AddPackFindersEvent e) -> dev.movingcastle.castlelib.shared.aspect.AddonAspectPacks.addIfAny(e, MODID,
+                java.util.List.of("thaumadditions", "forbiddenmagic"), "resourcepacks/addon_infernum", "Thaumic Bases: infernum aspects"));
         modBus.addListener(BraceletApi::defaultComponents);
         modBus.addListener(TBItems::defaultComponents);
         modBus.addListener(TBNetwork::register);
