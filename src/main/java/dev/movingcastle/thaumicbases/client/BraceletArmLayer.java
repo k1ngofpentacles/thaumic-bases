@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
-import top.theillusivec4.curios.api.CuriosApi;
 
 /**
  * Third person: draws bracelets on the wrists. One held in the main hand goes on the main arm; one held in the off hand
@@ -49,10 +48,8 @@ public final class BraceletArmLayer extends RenderLayer<AbstractClientPlayer, Pl
     }
 
     private static ItemStack visibleCurio(AbstractClientPlayer player) {
-        return CuriosApi.getCuriosInventory(player)
-                .flatMap(inv -> inv.findFirstCurio(stack -> stack.getItem() instanceof CastingBracelet))
-                .filter(result -> result.slotContext().visible())
-                .map(result -> result.stack()).orElse(ItemStack.EMPTY);
+        dev.movingcastle.thaumicbases.bracelet.WornMemo.Entry e = dev.movingcastle.thaumicbases.bracelet.BraceletCasting.curioEntry(player); // slot-walk: memo
+        return e.visible() ? e.stack() : ItemStack.EMPTY;
     }
 
     private static final org.joml.Matrix4f RIG_HAND = new org.joml.Matrix4f();

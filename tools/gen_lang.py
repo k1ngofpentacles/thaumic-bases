@@ -546,7 +546,8 @@ _p2 = o('tb.rec.revolver.page.2').replace('The aspect cost will also increase fo
                                           'The aspect cost will also double for each level of improvement already installed.')
 L[f'research.{NS}.revolver.stage_0'] = rev(join(sub('TB.Revolver'), o('tb.rec.revolver.page.0'), o('tb.rec.revolver.page.1'), _p2))
 L[f'research.{NS}.revolver.stage_1'] = ('An infusion: an iron block in the center; around it two fire charges, four gunpowder, a primal charm, two greatwood logs, '
-                                        'a wand focus, a bow and a repeater.')
+                                        'a blank lesser focus with a fire crystal, a bow and a repeater. The focus is a blank, which suits it: the revolver fires no '
+                                        'bullets at all, only Aversio.')
 for up, okey, rkey, page, recipe in REVOLVER_UPGRADES:
     L[f'item.{NS}.revolver.upgrade.{up}'] = rev(o(f'revolverUpgrade.{okey}.name'))
     L[f'research.{NS}.revolver_{up}.title'] = rev(o(f'tc.research_name.TB.Revolver.{rkey}'))

@@ -40,7 +40,7 @@ public final class BraceletHud implements LayeredDraw.Layer {
         if (player == null || mc.options.hideGui || player.isSpectator() || !BraceletInput.braceletOwnsFocusKey(player)) {
             return;
         }
-        ItemStack bracelet = BraceletCasting.worn(player);
+        ItemStack bracelet = BraceletCasting.worn(player); // slot-walk: memo
         if (!(bracelet.getItem() instanceof CastingBracelet item)) {
             return;
         }

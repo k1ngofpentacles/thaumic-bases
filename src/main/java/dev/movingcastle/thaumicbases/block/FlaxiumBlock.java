@@ -18,12 +18,16 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Fluxium (BlockFlaxium.java:15-25, text tb.rec.flaxium.page.0). The original put a flux gas block above it on every random tick; its text says it
  * "absorbs flux from nearby air" and releases it as Flux Gas above itself, so (D3, the text wins) each random tick takes {@link #FLUX_PER_GAS}
- * flux from the chunk's aura and, only if it got it, places the gas when the block above is air. PROVISIONAL(D3): the amount.
+ * flux from the chunk's aura and, only if it got it, places the gas when the block above is air.
  */
 public class FlaxiumBlock extends BushBlock {
     public static final MapCodec<FlaxiumBlock> CODEC = simpleCodec(FlaxiumBlock::new);
-    /** PROVISIONAL(D3): flux drained from the aura for each gas block released. */
-    public static final float FLUX_PER_GAS = 1.0F;
+    /**
+     * Flux drained from the aura for each gas block released (USER card, decisions 27bc917, 2026-12-03): as much as that gas gives back.
+     * The gas placed is one quantum (default state, host BlockFluxGas.java:64), which the host returns to the aura at 0.25 per quantum
+     * (BlockFluxGas AURA_FLOOR_PER_QUANTUM :58, PhysicalFluxAuraFloor.replenish), so the plant moves flux and never makes or destroys it.
+     */
+    public static final float FLUX_PER_GAS = 0.25F;
     private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 12.0, 12.0);
 
     public FlaxiumBlock(Properties properties) {

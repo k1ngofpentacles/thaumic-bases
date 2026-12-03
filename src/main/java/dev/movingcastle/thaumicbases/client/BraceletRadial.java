@@ -49,7 +49,7 @@ public final class BraceletRadial implements LayeredDraw.Layer {
         hovered = null;
         centreHovered = false;
         collect(mc);
-        ItemStack bracelet = BraceletCasting.worn(mc.player);
+        ItemStack bracelet = BraceletCasting.worn(mc.player); // slot-walk: memo
         boolean socketed = bracelet.getItem() instanceof CastingBracelet b && FocusItems.isFocus(b.socketedFocus(bracelet));
         if (FOCI.isEmpty() && !socketed) {
             return;
@@ -130,7 +130,7 @@ public final class BraceletRadial implements LayeredDraw.Layer {
         ring(graphics, TTScreenTextures.RADIAL_OUTER, cx, cy, -time / 900.0F * 360.0F, radius * 4.4F);
 
         ItemStack tooltip = ItemStack.EMPTY;
-        ItemStack bracelet = BraceletCasting.worn(mc.player);
+        ItemStack bracelet = BraceletCasting.worn(mc.player); // slot-walk: memo
         ItemStack socketed = bracelet.getItem() instanceof CastingBracelet b ? b.socketedFocus(bracelet) : ItemStack.EMPTY;
         centreHovered = false;
         if (FocusItems.isFocus(socketed)) {

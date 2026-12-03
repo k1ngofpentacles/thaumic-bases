@@ -1,6 +1,7 @@
 package dev.movingcastle.thaumicbases.client;
 
 import dev.movingcastle.thaumicbases.ThaumicBases;
+import dev.movingcastle.thaumicbases.bracelet.RaiseWindow;
 import dev.movingcastle.thaumicbases.network.BraceletFxPayload;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -9,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
@@ -35,8 +35,8 @@ public final class BraceletCastState {
     private static final int BURST_HOLD = 9;
 
     private static final class State {
-        float raisedAt;
-        float lowerAt = Float.MAX_VALUE;
+        long raisedAt;
+        long lowerAt = Long.MAX_VALUE;
         boolean holding;
         int color;
         boolean mainHand;
@@ -45,38 +45,50 @@ public final class BraceletCastState {
 
     private static final Map<Integer, State> STATES = new HashMap<>();
     /** Entity id to the game time until which a {@link BraceletFxPayload#PREPARE} counts as casting. */
-    private static final Map<Integer, Float> PENDING = new HashMap<>();
+    private static final Map<Integer, Long> PENDING = new HashMap<>();
     /** The pending casts (PENDING) that go through an off-hand wand. */
     private static final java.util.Set<Integer> PENDING_WAND = new java.util.HashSet<>();
     /** Long enough to cover the host's spell packets and the first tick of the arm's raise. */
-    private static final float PENDING_TICKS = 2.0F;
+    private static final long PENDING_TICKS = 2L;
 
     /** Entity id to the game time of the last PREPARE, of the last burst, of the last RELEASE (read by the look: {@link #prepareAt} and the like). */
-    private static final Map<Integer, Float> PREPARE_AT = new HashMap<>();
-    private static final Map<Integer, Float> BURST_AT = new HashMap<>();
-    private static final Map<Integer, Float> RELEASED_AT = new HashMap<>();
+    private static final Map<Integer, Long> PREPARE_AT = new HashMap<>();
+    private static final Map<Integer, Long> BURST_AT = new HashMap<>();
+    private static final Map<Integer, Long> RELEASED_AT = new HashMap<>();
     /** Times older than this many ticks are dropped. */
-    private static final float TIMES_KEEP = 200.0F;
+    private static final long TIMES_KEEP = 200L;
 
     private BraceletCastState() {
     }
 
-    /** The game time of that entity's last cast-start notice (PREPARE), or NaN when unknown. */
+    /** The game time the look clock counts from, fixed at the first read of a session (lq-144: floats stay small, so tick precision holds). */
+    private static long clockBase = Long.MIN_VALUE;
+
+    /** Game time plus partial tick on the look clock: the long difference first, then a float. Same clock as {@link #prepareAt} and the like. */
+    public static float clock(long gameTime, float partial) {
+        if (clockBase == Long.MIN_VALUE) {
+            clockBase = gameTime;
+        }
+        return (gameTime - clockBase) + partial;
+    }
+
+    private static float onClock(Long v) {
+        return v == null ? Float.NaN : clock(v, 0.0F);
+    }
+
+    /** The look-clock time of that entity's last cast-start notice (PREPARE), or NaN when unknown. */
     public static float prepareAt(LivingEntity entity) {
-        Float v = PREPARE_AT.get(entity.getId());
-        return v == null ? Float.NaN : v;
+        return onClock(PREPARE_AT.get(entity.getId()));
     }
 
-    /** The game time of that entity's last burst, or NaN when unknown. */
+    /** The look-clock time of that entity's last burst, or NaN when unknown. */
     public static float burstAt(LivingEntity entity) {
-        Float v = BURST_AT.get(entity.getId());
-        return v == null ? Float.NaN : v;
+        return onClock(BURST_AT.get(entity.getId()));
     }
 
-    /** The game time of that entity's last RELEASE, or NaN when unknown. */
+    /** The look-clock time of that entity's last RELEASE, or NaN when unknown. */
     public static float releasedAt(LivingEntity entity) {
-        Float v = RELEASED_AT.get(entity.getId());
-        return v == null ? Float.NaN : v;
+        return onClock(RELEASED_AT.get(entity.getId()));
     }
 
     /** Whether that entity is holding the cast key on a channel or charge (from the server's HOLD until its RELEASE). */
@@ -90,7 +102,7 @@ public final class BraceletCastState {
         if (level == null) {
             return;
         }
-        float now = level.getGameTime();
+        long now = level.getGameTime();
         if (fx.mode() == BraceletFxPayload.PREPARE) {
             // A cast is about to start: count it as casting until the arm is up, without raising the arm.
             PENDING.put(fx.entityId(), now + PENDING_TICKS);
@@ -103,7 +115,7 @@ public final class BraceletCastState {
             return;
         }
         State state = STATES.get(fx.entityId());
-        if (state == null || raise(state, now) <= 0.0F) {
+        if (state == null || raise(state, now, 0.0F) <= 0.0F) {
             state = new State();
             state.raisedAt = now;
             STATES.put(fx.entityId(), state);
@@ -116,7 +128,7 @@ public final class BraceletCastState {
         switch (fx.mode()) {
             case BraceletFxPayload.HOLD -> {
                 state.holding = true;
-                state.lowerAt = Float.MAX_VALUE;
+                state.lowerAt = Long.MAX_VALUE;
             }
             case BraceletFxPayload.RELEASE -> {
                 state.holding = false;
@@ -139,21 +151,17 @@ public final class BraceletCastState {
     /** 0 (down) to 1 (fully raised). */
     public static float raise(LivingEntity entity, float partialTick) {
         State state = STATES.get(entity.getId());
-        return state == null ? 0.0F : raise(state, entity.level().getGameTime() + partialTick);
+        return state == null ? 0.0F : raise(state, entity.level().getGameTime(), partialTick);
     }
 
-    private static float raise(State state, float time) {
-        float up = Mth.clamp((time - state.raisedAt) / RAISE_TICKS, 0.0F, 1.0F);
-        if (state.holding || time < state.lowerAt) {
-            return up;
-        }
-        return Math.min(up, 1.0F - Mth.clamp((time - state.lowerAt) / LOWER_TICKS, 0.0F, 1.0F));
+    private static float raise(State state, long gameTime, float partialTick) {
+        return RaiseWindow.raise(state.raisedAt, state.lowerAt, state.holding, gameTime, partialTick, RAISE_TICKS, LOWER_TICKS);
     }
 
     /** Whether that entity's bracelet arm is up for a cast-key cast or a held bracelet's (from the first fx until the arm is down again). */
     public static boolean casting(LivingEntity entity) {
         if (!PENDING.isEmpty()) {
-            Float until = PENDING.get(entity.getId());
+            Long until = PENDING.get(entity.getId());
             if (until != null && entity.level().getGameTime() <= until) {
                 return true;
             }
@@ -248,7 +256,7 @@ public final class BraceletCastState {
             RELEASED_AT.clear();
             return;
         }
-        float now = level.getGameTime();
+        long now = level.getGameTime();
         if (!PREPARE_AT.isEmpty()) {
             PREPARE_AT.values().removeIf(at -> now - at > TIMES_KEEP);
         }
@@ -267,11 +275,11 @@ public final class BraceletCastState {
             Map.Entry<Integer, State> e = it.next();
             State state = e.getValue();
             Entity entity = level.getEntity(e.getKey());
-            if (!(entity instanceof LivingEntity living) || (!state.holding && raise(state, now) <= 0.0F && now > state.lowerAt)) {
+            if (!(entity instanceof LivingEntity living) || (!state.holding && raise(state, now, 0.0F) <= 0.0F && now > state.lowerAt)) {
                 it.remove();
                 continue;
             }
-            if (state.holding && raise(state, now) >= 1.0F) {
+            if (state.holding && raise(state, now, 0.0F) >= 1.0F) {
                 // Channelling: motes circling the wrist, drifting in.
                 RandomSource random = level.getRandom();
                 Vec3 hand = particlePoint(living);

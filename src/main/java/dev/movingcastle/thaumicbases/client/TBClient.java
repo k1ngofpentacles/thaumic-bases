@@ -21,7 +21,7 @@ public final class TBClient {
 
     @SubscribeEvent
     public static void keys(RegisterKeyMappingsEvent event) {
-        event.register(BraceletInput.CAST);
+        BraceletInput.register(event);
     }
 
     /** B7: the Thaumium and Void Anvils' screens (vanilla's texture, the kind's own "too expensive" level). */

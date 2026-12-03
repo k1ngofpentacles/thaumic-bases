@@ -354,7 +354,7 @@ public final class OffhandWandFirstPerson {
                 || !BraceletCastState.casting(player))) {
             return false;
         }
-        float time = player.level().getGameTime() + partial;
+        float time = BraceletCastState.clock(player.level().getGameTime(), partial);
         if (time == cachedTime) {
             return cachedRunning;
         }
@@ -373,7 +373,7 @@ public final class OffhandWandFirstPerson {
     }
 
     private static boolean evaluate(LocalPlayer player, ItemStack off, float time, float partial) {
-        if (!(off.getItem() instanceof ItemWand) || off.getItem() instanceof CastingBracelet || BraceletCasting.worn(player).isEmpty()) {
+        if (!(off.getItem() instanceof ItemWand) || off.getItem() instanceof CastingBracelet || BraceletCasting.worn(player).isEmpty()) { // slot-walk: memo
             return end();
         }
         if (DualCast.active(player, partial)) {
@@ -561,7 +561,7 @@ public final class OffhandWandFirstPerson {
             // a stub: the arm's own box from the elbow point to the grip (stretched only where a key puts the point further off)
             float reach = hand.distance(from) / (ARM_DOWN * armSize);
             arm(pose, buffers, light, player, renderer, offArm, hand, from, side * k[OffhandCastKeys.ROLL], armSize, Math.max(1.0F, reach),
-                    BraceletCasting.worn(player));
+                    BraceletCasting.worn(player)); // slot-walk: memo
         }
         pose.pushPose();
         pose.translate(grip.x, grip.y, grip.z);

@@ -23,7 +23,8 @@
     {
       "text": "research.thaumicbases.ender_tree.stage_1",
       "recipes": [
-        "thaumicbases:infusion/ender_sapling"
+        "thaumicbases:infusion/ender_sapling",
+        "thaumicbases:infusion/ender_sapling_no_horizons"
       ]
     }
   ],

@@ -253,8 +253,8 @@ Not shot in the harness: a zombie holding the revolver after the last `RevolverP
   `AnvilScreen` with its cost line redrawn: vanilla hard-codes the 40 cutoff in `AnvilMenu.createResult` and in `AnvilScreen.renderLabels`, and fixes `MenuType.ANVIL` in the
   `AnvilMenu` constructor); the thaumium and void wand rods and the two staffs (F6) as `WandRod`s in `registry/TBRods` with four items; Herobrine's Scythe
   (`item/HerobrinesScytheItem`, F7); research `rod_thaumium` (9,2), `rod_void` (12,2), `thaumium_anvil` (9,4), `void_anvil` (12,4), `herobrines_scythe` (15,1). Tests in `BasesB7Tests`.
-- `PROVISIONAL(recipes)`: the void anvil's five Void Blocks are the host's `metal_void`; its catalyst is the item tag `thaumicbases:thaumium_anvils` (any damage state); the
-  thaumium rod's quicksilver is the host `quicksilver` (TC4 itemResource:14); salis mundus and tainted crystal blocks are B5's; telum (scythe and void anvil) is `aversio`
+- `PROVISIONAL(recipes)`: the void anvil's five Void Blocks are our `void_block`, as in the original (the host's `metal_void` was an earlier stand-in); its catalyst is the item tag `thaumicbases:thaumium_anvils` (any damage state); the
+  thaumium rod's TC4 itemResource:14 is Salis Mundus, the host `salis_mundus` (quicksilver by mistake until 0.16.10); salis mundus and tainted crystal blocks are B5's; telum (scythe and void anvil) is `aversio`
   as everywhere in B7; the scythe's primal staff rod is the host's `staff_rod_primal`.
 - Lane calls and gaps for review: the thaumium rod's arcane cost is every primal 50 (crystals 5 each) and the thaumium anvil's every primal 25 (3 each), the original's amounts
   through `arcane_costs`; the staff icons are the host's `staff_rod_obsidian` redrawn in the ramp of our rod icons (altered Thaumaturge); a stack of enchantable items cannot be
@@ -310,7 +310,7 @@ Not shot in the harness: a zombie holding the revolver after the last `RevolverP
   (`BlockRedlonStem`, copy of `BlockStem`): delay 50, `PROVISIONAL(D3)`. Lucrite, text "infusing a carrot" and "obtain one from the crop"
   (`tb.rec.lucrite.page.0`), code a golden carrot as catalyst and drop (`TBThaumonomicon` lucriteRec, `BlockLucritePlant`): a plain carrot. Fluxium, text "actively
   absorbs flux from nearby air ... releases it as Flux Gas above itself" (`tb.rec.flaxium.page.0`), code a gas block placed on every random tick
-  (`BlockFlaxium.java:15-25`): each gas block takes 1 flux from the aura first (`FlaxiumBlock.FLUX_PER_GAS`, `PROVISIONAL(D3)`).
+  (`BlockFlaxium.java:15-25`): each gas block takes 0.25 flux from the aura first, as much as that gas gives back to the aura (`FlaxiumBlock.FLUX_PER_GAS`; USER card 2026-12-03, decisions 27bc917).
 - Fixed original bugs: the primal shroom's orb count re-rolled each pass of its loop (`BlockAshroom.java:37`): one roll, 8 to 39. The pyrofluid bucket set its
   block with no check: here only into a replaceable block.
 - Presentation: the crop light rule is vanilla's 8 to survive, the original's 9 to grow. (Redlon's connected stem model was added in 0.5.0.)

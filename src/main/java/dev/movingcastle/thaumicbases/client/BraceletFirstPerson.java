@@ -57,7 +57,7 @@ public final class BraceletFirstPerson {
         HumanoidArm casting = BraceletCastState.castingArm(player);
         float mainRaise = casting == mainArm ? raise : 0.0F;
         float offRaise = casting == offArm ? raise : 0.0F;
-        ItemStack worn = BraceletCasting.worn(player);
+        ItemStack worn = BraceletCasting.worn(player); // slot-walk: memo
         PoseStack pose = event.getPoseStack();
         MultiBufferSource buffers = event.getMultiBufferSource();
         int light = event.getPackedLight();

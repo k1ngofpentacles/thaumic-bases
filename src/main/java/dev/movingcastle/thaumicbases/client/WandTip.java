@@ -54,6 +54,19 @@ public final class WandTip {
     public static final String OFF_PROPERTY = "thaumicbases.wandtip";
     /** Set when a host call failed to link (the host changed): everything answers with the host's own point from then on. */
     private static boolean hostChanged;
+    /** The two development properties, read once (lq-144). */
+    private static final boolean OFF_SET = "off".equals(System.getProperty(OFF_PROPERTY));
+    private static final boolean HELD_SET = "held".equals(System.getProperty(OFF_PROPERTY));
+    private static final boolean LOCAL_WAND_HOST = "host".equals(System.getProperty("thaumicbases.localwand"));
+
+    /** A host call failed to link: log it once (the first flip) naming the member, then answer with the host's own point. */
+    private static void flipHostChanged(String member, LinkageError changed) {
+        if (!hostChanged) {
+            hostChanged = true;
+            dev.movingcastle.thaumicbases.ThaumicBases.LOG.warn(
+                    "WandTip: a Thaumaturge member did not link in {} ({}); wand tips fall back to the host's own points", member, changed.toString());
+        }
+    }
 
     private WandTip() {
     }
@@ -66,7 +79,7 @@ public final class WandTip {
         if (hostChanged || !(stack.getItem() instanceof ItemWand)) {
             return;
         }
-        if ("off".equals(System.getProperty(OFF_PROPERTY))) {
+        if (OFF_SET) {
             return;
         }
         try {
@@ -92,7 +105,7 @@ public final class WandTip {
             sample.z = z;
             sample.at = Util.getMillis();
         } catch (LinkageError changed) {
-            hostChanged = true;
+            flipHostChanged("capture", changed);
         }
     }
 
@@ -133,7 +146,7 @@ public final class WandTip {
 
     /** Development: the 0.15.0 rule, where a held wand that is not in use also answers (the "before" of the round 6 pair). */
     private static boolean heldRule() {
-        return "held".equals(System.getProperty(OFF_PROPERTY));
+        return HELD_SET;
     }
 
     /**
@@ -181,7 +194,7 @@ public final class WandTip {
                 return tip == null ? host : tip;
             }
         } catch (LinkageError changed) {
-            hostChanged = true;
+            flipHostChanged("ownTip", changed);
         }
         return host;
     }
@@ -216,7 +229,7 @@ public final class WandTip {
                 return of(source.player(), source.hand());
             }
         } catch (LinkageError changed) {
-            hostChanged = true;
+            flipHostChanged("own", changed);
         }
         return null;
     }
@@ -246,10 +259,10 @@ public final class WandTip {
                     return false;
                 }
                 return !(player.getItemInHand(source.hand()).getItem() instanceof CastingBracelet)
-                        && !"host".equals(System.getProperty(LOCAL_WAND_PROPERTY));
+                        && !LOCAL_WAND_HOST;
             }
         } catch (LinkageError changed) {
-            hostChanged = true;
+            flipHostChanged("notTheWands", changed);
         }
         return false;
     }

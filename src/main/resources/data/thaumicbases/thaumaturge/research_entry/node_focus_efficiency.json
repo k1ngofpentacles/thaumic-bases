@@ -23,7 +23,8 @@
     {
       "text": "research.thaumicbases.node_focus_efficiency.stage_1",
       "recipes": [
-        "thaumicbases:infusion/node_focus_efficiency"
+        "thaumicbases:infusion/node_focus_efficiency",
+        "thaumicbases:infusion/node_focus_efficiency_no_horizons"
       ]
     }
   ],

@@ -72,7 +72,7 @@ for v, (aspect, cx, vis, colour) in SONG_PARTS.items():
 TEXT = {   # variant: (name, one-line description of what it does to the target)
     'knowledge': ('Song of Knowledge', 'A player it strikes gains one to three points of experience.'),
     'calming': ('Song of Calming', 'A player it strikes is warded against warp for ten seconds, six more if already warded.'),
-    'electric': ('Song of Lightning', 'A living target takes a bolt of six damage, more with power.'),
+    'electric': ('Song of Lightning', 'A living target takes a bolt of six damage. Each level of power past the first sends the bolt on to one more hostile creature nearby, also for six; when there is none left to reach, it strikes a hostile target again for half.'),
     'resistance': ('Song of Resistance', 'The target\'s health is held where it is: it neither falls nor rises, for the chosen time.'),
     'buffing': ('Song of Buffs', 'A player it strikes gains strength, speed, haste, night vision, water breathing and regeneration for thirty seconds.'),
     'confusion': ('Song of Confusion', 'An animal it strikes is hurt for nothing, a monster turns on a creature near it, a player is blinded and made nauseous.'),
@@ -89,8 +89,10 @@ for v, (name, desc) in TEXT.items():
     L[f'spell.{NS}.song_{v}.name'] = name
     L[f'spell.{NS}.song_{v}.desc'] = desc
     key = f'research.{NS}.ukulele_{v}.stage_0'
-    if EXTRA not in L[key]:
-        L[key] = L[key] + '<BR><BR>' + EXTRA + ' ' + desc
+    cut = L[key].find('<BR><BR>' + EXTRA)   # rebuild the tail every run so a changed description reaches the research text
+    if cut >= 0:
+        L[key] = L[key][:cut]
+    L[key] = L[key] + '<BR><BR>' + EXTRA + ' ' + desc
 L[f'spell.{NS}.setting.duration'] = 'Duration'
 for n in range(DURATION['min'], DURATION['max'] + 1):
     L[f'spell.{NS}.value.song_resistance.duration.{n}'] = f'{n * STEP_SECONDS} seconds'

@@ -1,0 +1,86 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "thaumichorizons"
+      }
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:wand_rod_silverwood"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:wand_cap_thaumium"
+    },
+    {
+      "item": "thaumaturge:crystal_ordo"
+    },
+    {
+      "item": "thaumaturge:crystal_ordo"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumicbases:mixed_crystal_cluster"
+    },
+    {
+      "item": "thaumaturge:wand_cap_thaumium"
+    },
+    {
+      "item": "thaumaturge:crystal_ordo"
+    },
+    {
+      "item": "thaumaturge:crystal_ordo"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumicbases:mixed_crystal_cluster"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 17
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 17
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 17
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 17
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 17
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 17
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 17
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicbases:silverwood_bracelet",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicbases:silverwood_bracelet"
+  }
+}

@@ -397,8 +397,8 @@ for t in SWORD_TAGS:
 
 # ---- recipes
 METAL_THAUMIUM, METAL_VOID = it('metal_thaumium'), it('metal_void')   # the host's thaumium block and void metal block
-# the thaumium rod: arcane, ` @#/@#@/#@ ` (# thaumium ingot, @ quicksilver: TC4's itemResource:14, the host's quicksilver), every primal 50
-arcane_shaped('thaumium_wand_rod', 'rod_thaumium', [' @#', '@#@', '#@ '], {'#': it('ingot_thaumium'), '@': it('quicksilver')},
+# the thaumium rod: arcane, ` @#/@#@/#@ ` (# thaumium ingot, @ salis mundus: TC4's itemResource:14 is Salis Mundus, TBThaumonomicon.java:394; was quicksilver by mistake until 0.16.10), every primal 50
+arcane_shaped('thaumium_wand_rod', 'rod_thaumium', [' @#', '@#@', '#@ '], {'#': it('ingot_thaumium'), '@': it('salis_mundus')},
               [(p, 50) for p in PRIMALS], 'thaumium_wand_rod')
 # the void rod: infusion on the thaumium rod, 4 void ingots, 2 salis mundus blocks, 2 tainted crystal blocks (the original's crystalBlock:7, B5's)
 infusion('void_wand_rod', 'rod_void', al(('eldritch', 64), ('void', 64), ('magic', 64), ('aura', 24), ('energy', 24)), it(R('thaumium_wand_rod')),

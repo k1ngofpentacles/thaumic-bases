@@ -59,7 +59,7 @@ public final class UkuleleStrum {
 
     /** The casting bracelet on the fretting wrist (worn in the Curios slot), the headstock caster, or empty. */
     public static ItemStack headstockBracelet(LivingEntity entity) {
-        return entity instanceof Player player ? UkuleleStance.headstockBracelet(player) : BraceletApi.curio(entity);
+        return entity instanceof Player player ? UkuleleStance.headstockBracelet(player) : BraceletApi.curio(entity); // slot-walk: memo
     }
 
     /** Ticks played so far, with the partial tick. */

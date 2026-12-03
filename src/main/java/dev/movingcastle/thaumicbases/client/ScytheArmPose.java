@@ -6,7 +6,11 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.asm.enumextension.EnumProxy;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.IArmPoseTransformer;
 import org.joml.Vector3f;
 
@@ -16,6 +20,7 @@ import org.joml.Vector3f;
  * whatever the numbers are (the ukulele's way, {@link UkuleleArmPose}). The body's twist is set here too, and the game's own swing
  * is switched off for this frame ({@code attackTime} 0: the pose runs before the model's attack animation). Render time only.
  */
+@EventBusSubscriber(modid = dev.movingcastle.thaumicbases.ThaumicBases.MODID, value = Dist.CLIENT)
 public final class ScytheArmPose {
     public static final EnumProxy<HumanoidModel.ArmPose> HOLD = new EnumProxy<>(HumanoidModel.ArmPose.class,
             true, (IArmPoseTransformer) ScytheArmPose::apply);
@@ -25,6 +30,12 @@ public final class ScytheArmPose {
      * {@code thaumicbases:carried} reads it, so the copy the game would put in the hand is the model with no size.
      */
     static LivingEntity carried;
+
+    /** The entity is never kept past a logout (lq-144); the layer and the first-person view null it as soon as the scythe is drawn. */
+    @SubscribeEvent
+    public static void loggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        carried = null;
+    }
 
     private ScytheArmPose() {
     }

@@ -290,7 +290,7 @@ public final class OffhandWandLook {
         if (DualCast.active(player, partial)) {
             return false;
         }
-        float time = player.level().getGameTime() + partial;
+        float time = BraceletCastState.clock(player.level().getGameTime(), partial);
         float prep = BraceletCastState.prepareAt(player), burst = BraceletCastState.burstAt(player), rel = BraceletCastState.releasedAt(player);
         float id = OffhandWandFirstPerson.Cast.castId(prep, burst, rel);
         if (id == id && (!live || Float.compare(id, run.clock.id) != 0) && (run == null || Float.compare(id, run.doneId) != 0)

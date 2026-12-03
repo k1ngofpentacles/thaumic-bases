@@ -175,6 +175,6 @@ entry('node_manipulator', 0, -25, R('node_manipulator'), [f'~{T}:infusion', f'~{
       al(('mechanism', 8), ('aura', 8), ('energy', 16), ('magic', 8)), [R('infusion/node_manipulator')], warp=1, complexity=3, meta=['hidden'])
 for f, (cell, notes, tc4, aspects, central, comps, meta) in FOCUS_DATA.items():
     parents = [R('node_manipulator')] + ([f'~{T}:primordial_pearl'] if f == 'brightness' else [])
-    entry(f'node_focus_{f}', cell[0], cell[1], R(f'node_focus_{f}'), parents, notes, [R(f'infusion/node_focus_{f}')], complexity=1, meta=meta)
+    entry(f'node_focus_{f}', cell[0], cell[1], R(f'node_focus_{f}'), parents, notes, (both(R(f'infusion/node_focus_{f}')) if SHARD_TAG in comps or CLUSTER_TAG in comps else [R(f'infusion/node_focus_{f}')]), complexity=1, meta=meta)
 
 print('B11 part A data written')

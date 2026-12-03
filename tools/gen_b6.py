@@ -421,7 +421,7 @@ entry('peaceful_tree', -7, -16, R(sapling('peaceful')), [R('golden_oak')], al(('
 entry('nether_tree', -6, -15, R(sapling('nether')), [R('golden_oak')], al(('tree', 8), ('fire', 8), ('fire', 8)),
       [R('infusion/nether_sapling'), R('infusion/nether_sapling_no_infernum')], meta=['hidden'], complexity=1)
 entry('ender_tree', -6, -17, R(sapling('ender')), [R('golden_oak')], al(('tree', 8), ('eldritch', 8), ('void', 8)),
-      [R('infusion/ender_sapling')], meta=['hidden'], complexity=1)
+      both(R('infusion/ender_sapling')), meta=['hidden'], complexity=1)
 
 # ---------------------------------------------------------------- aspects of the items (TBThaumonomicon.java:69-88; TC4 amounts kept)
 add_item_aspects(leaves('golden_oak'), al(('plant', 1)))

@@ -18,14 +18,11 @@ import net.minecraft.world.item.ItemStack;
  * The tuning numbers live here only.
  */
 public final class BasesMobCast {
-    /** PROVISIONAL(b1-telegraph): telegraph lengths in ticks. */
-    public static final int DUAL_TELEGRAPH_TICKS = 10;
-    /** PROVISIONAL(b1-telegraph) */
-    public static final int OFFHAND_TELEGRAPH_TICKS = 6;
-    /** PROVISIONAL(b1-telegraph) */
-    public static final int BRACELET_TELEGRAPH_TICKS = 4;
-    /** PROVISIONAL(b1-telegraph) */
-    public static final int UKULELE_TELEGRAPH_TICKS = 20;
+    /** Telegraph lengths in ticks (USER card, decisions 27bc917, 2026-12-03): two-handed 1 s, off-hand 0.6 s, bracelet 0.4 s, ukulele 1.5 s. */
+    public static final int DUAL_TELEGRAPH_TICKS = 20;
+    public static final int OFFHAND_TELEGRAPH_TICKS = 12;
+    public static final int BRACELET_TELEGRAPH_TICKS = 8;
+    public static final int UKULELE_TELEGRAPH_TICKS = 30;
 
     private BasesMobCast() {
     }

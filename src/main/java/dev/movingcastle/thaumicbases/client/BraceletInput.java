@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.casters.FocusCaster;
 import com.leclowndu93150.thaumaturge.client.input.TTKeybinds;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.movingcastle.thaumicbases.ThaumicBases;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
 import dev.movingcastle.thaumicbases.network.BraceletCastPayload;
 import dev.movingcastle.thaumicbases.bracelet.BraceletCasting;
 import net.minecraft.client.KeyMapping;
@@ -33,11 +34,30 @@ public final class BraceletInput {
     private BraceletInput() {
     }
 
+    /** Registers the cast key under {@link #castKeyUseful} (Castle Lib dynamic keybinds, lq-176; the default key stays V). */
+    public static void register(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+        dev.movingcastle.castlelib.keys.client.CastleKeys.register(event, CAST, BraceletInput::castKeyUseful);
+    }
+
+    /**
+     * The cast key's rule (Castle Lib dynamic keybinds, lq-176): true exactly when pressing V would do something for this player.
+     * The cases, as the tick below and the server's {@code BraceletCasting.press} take a cast:
+     * <ul>
+     * <li>a casting bracelet is worn (curio slot or shield slot), {@code BraceletCasting.caster} non-empty;</li>
+     * <li>a main-hand stance holds the key (the ukulele, the drum): {@code caster} is then the main-hand item;</li>
+     * <li>a host wand with a focus in the off hand casts through V (0.16.0, OH10), with no bracelet worn too.</li>
+     * </ul>
+     * Cheap: item class checks only; Castle Lib evaluates it at a press and when Controls opens; {@link #tick} also reads it once per client tick (the memoised worn lookup and a hand check).
+     */
+    public static boolean castKeyUseful(net.minecraft.world.entity.player.Player player) {
+        return !BraceletCasting.caster(player).isEmpty() || !BraceletApi.offhandWand(player).isEmpty(); // slot-walk: memo
+    }
+
     /** A bracelet is worn and neither hand holds a wand, so the bracelet owns the focus key. */
     public static boolean braceletOwnsFocusKey(LocalPlayer player) {
         return !(player.getMainHandItem().getItem() instanceof FocusCaster)
                 && !(player.getOffhandItem().getItem() instanceof FocusCaster)
-                && !BraceletCasting.worn(player).isEmpty();
+                && !BraceletCasting.worn(player).isEmpty(); // slot-walk: memo
     }
 
     @SubscribeEvent
@@ -49,7 +69,7 @@ public final class BraceletInput {
             BraceletRadial.close(mc, false);
             return;
         }
-        boolean worn = !BraceletCasting.caster(player).isEmpty();
+        boolean worn = castKeyUseful(player);
 
         // Cast key: tell the server about each edge. Opening a screen counts as a release.
         boolean cast = worn && mc.screen == null && CAST.isDown();

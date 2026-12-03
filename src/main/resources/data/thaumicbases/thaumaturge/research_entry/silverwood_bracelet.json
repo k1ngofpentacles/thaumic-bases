@@ -24,7 +24,8 @@
     {
       "text": "research.thaumicbases.silverwood_bracelet.stage_1",
       "recipes": [
-        "thaumicbases:infusion/silverwood_bracelet"
+        "thaumicbases:infusion/silverwood_bracelet",
+        "thaumicbases:infusion/silverwood_bracelet_no_horizons"
       ]
     }
   ],

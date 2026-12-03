@@ -41,7 +41,7 @@ public final class DualCastHud implements LayeredDraw.Layer {
         if (player == null || mc.options.hideGui || player.isSpectator() || BraceletInput.braceletOwnsFocusKey(player)) {
             return;
         }
-        ItemStack bracelet = BraceletApi.worn(player);
+        ItemStack bracelet = BraceletApi.worn(player); // slot-walk: memo
         if (!(bracelet.getItem() instanceof CastingBracelet item) || BraceletApi.inStance(player)) {
             return;
         }

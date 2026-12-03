@@ -7,7 +7,9 @@ import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import dev.movingcastle.thaumicbases.registry.TBAttachments;
 import dev.movingcastle.thaumicbases.registry.TBDataComponents;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.damagesource.DamageSource;
@@ -341,7 +343,7 @@ public final class UkuleleEffects {
     // Each acts on the target a spell delivery hands over, not on the player's surroundings; no vis is paid here (the spell pays). A target
     // of the wrong kind is a no-op.
 
-    /** PROVISIONAL(song-power): electric's damage is 6 x the spell's power; whether power should scale it is not decided. */
+    /** The electric song's damage per arc, flat; power adds arcs, not damage (user card 2, decisions 27bc917). */
     public static final float ELECTRIC_DAMAGE = 6.0F;
     /** PROVISIONAL(song-numbers): one step of the resistance part's {@code duration} setting, in ticks. */
     public static final int RESISTANCE_STEP_TICKS = 40;
@@ -362,18 +364,53 @@ public final class UkuleleEffects {
         }
     }
 
-    /** A living target takes {@link #ELECTRIC_DAMAGE} x power, an arc from the caster (or from above the target) and the jacobs sound. */
+    /**
+     * The struck living target takes a bolt of {@link #ELECTRIC_DAMAGE} (an arc from the caster, or from above the target) and the jacobs sound. Each further
+     * power level ({@link UkuleleChain#arcs}) sends one more arc from the last creature hit to the nearest unhit hostile within
+     * {@link UkuleleChain#ELECTRIC_CHAIN_RANGE}, also for {@link #ELECTRIC_DAMAGE}; with none left it strikes the last creature again for half if that is
+     * hostile, else the remaining arcs fizzle (user card 2, 2026-12-03). The immunity window is cleared before each hit, as {@code ConcentratedTaintItem.slay} does.
+     */
     public static void electricAt(ServerLevel level, @Nullable LivingEntity caster, Entity target, float power) {
-        if (!(target instanceof LivingEntity living) || !living.isAlive() || living == caster) {
+        if (!(target instanceof LivingEntity first) || !first.isAlive() || first == caster) {
             return;
         }
         RandomSource random = level.random;
-        living.hurt(caster instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().magic(), ELECTRIC_DAMAGE * power);
-        Vec3 end = living.position().add(0.0D, living.getBbHeight() / 2.0D, 0.0D);
-        Vec3 start = caster != null ? caster.position().add(0.0D, 0.5D, 0.0D) : end.add(0.0D, 2.0D, 0.0D);
-        Effects.arcBolt(level, start).to(end).color(ARC_COLOR).send();
-        level.playSound(null, start.x, start.y, start.z, TTSounds.JACOBS.get(), SoundSource.PLAYERS, 1.0F, random.nextFloat() * 2.0F);
-        level.playSound(null, living.getX(), living.getY(), living.getZ(), TTSounds.JACOBS.get(), SoundSource.PLAYERS, 1.0F, random.nextFloat() * 2.0F);
+        net.minecraft.world.damagesource.DamageSource source =
+                caster instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().magic();
+        Set<Integer> hit = new HashSet<>();
+        LivingEntity last = first;
+        Vec3 from = null;
+        for (int arc = 0, arcs = UkuleleChain.arcs(power); arc < arcs; arc++) {
+            LivingEntity victim = first;
+            float damage = ELECTRIC_DAMAGE;
+            if (arc > 0) {
+                List<LivingEntity> near = level.getEntitiesOfClass(LivingEntity.class, last.getBoundingBox().inflate(UkuleleChain.ELECTRIC_CHAIN_RANGE),
+                        LivingEntity::isAlive);
+                victim = UkuleleChain.next(near, last, hit, caster);
+                if (victim == null) {
+                    if (!(last instanceof Enemy) || !last.isAlive()) {
+                        break;
+                    }
+                    victim = last;
+                    damage = ELECTRIC_DAMAGE * UkuleleChain.REPEAT_FACTOR;
+                }
+            }
+            if (hit.contains(victim.getId())) {
+                victim.invulnerableTime = 0;   // only this cast's own repeat hit skips the i-frames; a first hit keeps vanilla's
+            }
+            victim.hurt(source, damage);
+            hit.add(victim.getId());
+            Vec3 end = victim.position().add(0.0D, victim.getBbHeight() / 2.0D, 0.0D);
+            if (arc == 0) {
+                from = caster != null ? caster.position().add(0.0D, 0.5D, 0.0D) : end.add(0.0D, 2.0D, 0.0D);
+                Effects.arcBolt(level, from).to(end).color(ARC_COLOR).send();
+                level.playSound(null, from.x, from.y, from.z, TTSounds.JACOBS.get(), SoundSource.PLAYERS, 1.0F, random.nextFloat() * 2.0F);
+                level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), TTSounds.JACOBS.get(), SoundSource.PLAYERS, 1.0F, random.nextFloat() * 2.0F);
+            } else {
+                Effects.arcBolt(level, last.position().add(0.0D, last.getBbHeight() / 2.0D, 0.0D)).to(end).color(ARC_COLOR).send();
+            }
+            last = victim;
+        }
     }
 
     /** Pins a living target's health at its current value for {@code ticks} (neither drops nor rises); enforced by {@code HealthPin}. */

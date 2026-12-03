@@ -204,7 +204,7 @@ public final class DualCastFirstPerson {
         if (player == null || player.isInvisible() || !DualCast.active(player, event.getPartialTick())) {
             return;
         }
-        ItemStack worn = BraceletApi.worn(player);
+        ItemStack worn = BraceletApi.worn(player); // slot-walk: memo
         if (!(worn.getItem() instanceof CastingBracelet)) {
             return;
         }

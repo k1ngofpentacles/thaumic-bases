@@ -113,11 +113,37 @@ def entry(name, col, row, icon, parents, notes, recipes=(), warp=0, meta=None, c
 # ---------------------------------------------------------------- recipes
 def infusion(key, research, aspect_pairs, catalyst, components, tc4_instability, result, stage=1, result_obj=None):
     """data/.../recipe/infusion/<key>.json gated on research entry <research>. result is an item name in NS, or pass result_obj
-    (a full result dict, e.g. focus_result(...)). infusion('x', 'x', [('sensus', 128)], it('minecraft:note_block'), [it('fabric')], 10, 'x')"""
-    w(f'data/{NS}/recipe/infusion/{key}.json', {
+    (a full result dict, e.g. focus_result(...)). infusion('x', 'x', [('sensus', 128)], it('minecraft:note_block'), [it('fabric')], 10, 'x')
+    A component equal to SHARD_TAG or CLUSTER_TAG makes it a pair of recipes (see HORIZONS_FALLBACKS); the research page lists both(id)."""
+    base = {
         'type': f'{T}:infusion', 'catalyst': catalyst, 'components': components, 'aspects': aspects(aspect_pairs),
         'instability': instab(tc4_instability), 'research': gate(research, stage),
-        'result': result_obj or {'count': 1, 'id': f'{NS}:{result}'}})
+        'result': result_obj or {'count': 1, 'id': f'{NS}:{result}'}}
+    if not any(c in (SHARD_TAG, CLUSTER_TAG) for c in components):
+        w(f'data/{NS}/recipe/infusion/{key}.json', base)
+        return
+    loaded = {'type': 'neoforge:mod_loaded', 'modid': HORIZONS}
+    w(f'data/{NS}/recipe/infusion/{key}.json', {'neoforge:conditions': [loaded]} | base)
+    twin = []
+    for c in components:
+        twin += HORIZONS_FALLBACKS.get(json.dumps(c, sort_keys=True), [c])
+    w(f'data/{NS}/recipe/infusion/{key}_no_horizons.json',
+      {'neoforge:conditions': [{'type': 'neoforge:not', 'value': loaded}]} | dict(base, components=twin))
+
+
+# Thaumic Horizons fills the balanced shard and balanced cluster tags; without it they are empty and the recipe cannot be made. A recipe
+# using one is written twice (Gadomancy's and Forbidden Magic's pattern; chief's call by precedent, 2026-12-03, 1ecadc1): under its id
+# with mod_loaded thaumichorizons (the tag, unchanged), and as <id>_no_horizons with the opposite condition and the stand-ins below.
+# Balanced shard -> two order crystals (B4's PROVISIONAL(recipes) substitute, PORT_STATUS); balanced cluster -> our mixed crystal cluster (B4).
+HORIZONS = 'thaumichorizons'
+SHARD_TAG = {'tag': 'c:balanced_shards'}
+CLUSTER_TAG = {'tag': 'c:balanced_crystal_clusters'}
+HORIZONS_FALLBACKS = {json.dumps(SHARD_TAG, sort_keys=True): [{'item': f'{T}:crystal_ordo'}] * 2,
+                      json.dumps(CLUSTER_TAG, sort_keys=True): [{'item': f'{NS}:mixed_crystal_cluster'}]}
+
+def both(recipe_id):
+    """The ids a research page lists for a recipe that may have a no-Horizons twin: both. Pass the full id ('thaumicbases:infusion/x')."""
+    return [recipe_id, recipe_id + '_no_horizons']
 
 def crucible(key, research, aspect_pairs, catalyst, result, stage=1):
     """data/.../recipe/crucible/<key>.json. stage=None leaves the recipe ungated by stage.

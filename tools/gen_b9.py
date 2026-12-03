@@ -89,12 +89,13 @@ w(f'data/{NS}/tags/entity_type/revolver_silver_targets.json', {'replace': False,
 
 # ---------------------------------------------------------------- the revolver
 # TBThaumonomicon.java:1009-1036: iron block catalyst; fire charge x2, gunpowder x4, primal charm, greatwood log x2, a fire focus, a bone bow (PROVISIONAL
-# (recipes): the vanilla bow), a repeater.
+# (recipes): the vanilla bow), a repeater. The fire focus is a blank lesser focus plus a fire crystal (USER card 6b, 2026-12-03: "a blank", the pun).
 GUNPOWDER = it('minecraft:gunpowder')
 LOG = {'tag': f'{T}:greatwood_logs'}
 infusion('revolver', 'revolver', al(('weapon', 256), ('metal', 32), ('tree', 16), ('tool', 12), ('energy', 32), ('mechanism', 12), ('void', 16), ('fire', 32)),
          it('minecraft:iron_block'),
-         [it('minecraft:fire_charge')] * 2 + [GUNPOWDER] * 4 + [it('primal_charm'), LOG, LOG, it('focus_1'), it('minecraft:bow'), it('minecraft:repeater')],
+         [it('minecraft:fire_charge')] * 2 + [GUNPOWDER] * 4 + [it('primal_charm'), LOG, LOG, it('focus_1'), it('crystal_ignis'), it('minecraft:bow'),
+          it('minecraft:repeater')],
          5, 'revolver')
 
 # ---------------------------------------------------------------- the upgrades

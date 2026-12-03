@@ -192,13 +192,14 @@ def preset(style, nodes, name_key):
 # TC4 -> host aspects (the generators' map): greed and hunger -> desiderium, mine -> instrumentum, travel and motion -> motus, void -> vacuos
 CATALYST = it('focus_1')
 # PROVISIONAL(recipes): the original's catalysts (excavation focus, diamond, mirrored glass) are components here, the blank focus is the catalyst;
+# drain and experience also take a terra crystal for the excavation focus they no longer use up (USER card 6b, 2026-12-03);
 # TC4's balanced shards have no host item, so two ordo crystal clusters stand in; TC4's knowledge fragment is the host's Illuminating Curiosity (B4).
 FOCI = {
-    'focus_drain': (0, [('aqua', 3), ('vacuos', 6)], [it('minecraft:bucket'), it('minecraft:bucket'), it('jar_void'), it('jar_void')],
+    'focus_drain': (0, [('aqua', 3), ('vacuos', 6)], [it('minecraft:bucket'), it('minecraft:bucket'), it('jar_void'), it('jar_void'), it('crystal_terra')],
                     preset('channeled', [(f'{T}:beam', {'range': 8}), (R('drain'), None)], 'focus_drain')),
     'focus_experience': (5, [('desiderium', 64), ('vacuos', 32), ('cognitio', 16), ('instrumentum', 8)],
                          [it('minecraft:gold_ingot'), it('minecraft:gold_ingot'), it('minecraft:emerald'), it('minecraft:emerald'), it('minecraft:iron_axe'),
-                          it('minecraft:iron_pickaxe'), it('minecraft:iron_shovel'), it('minecraft:shears')],
+                          it('minecraft:iron_pickaxe'), it('minecraft:iron_shovel'), it('minecraft:shears'), it('crystal_terra')],
                          preset('instant', [(f'{T}:touch', None), (R('experience'), None)], 'focus_experience')),
     'focus_flux': (3, [('aqua', 16), ('vacuos', 16), ('ordo', 16)],
                    [it('minecraft:diamond'), it('flux_scrubber'), it('jar_void'), it('crystal_ordo'), it('crystal_ordo')],

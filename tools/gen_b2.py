@@ -58,8 +58,8 @@ infusion('primal_bracelet', 'primal_bracelet', primals(48) + [('praecantatio', 9
 # ---------------------------------------------------------------- research (TBThaumonomicon.java:2768-2992, grid unchanged)
 # col = the original's x, row = its y. Complexity 0 -> 1 (the host's minimum); concealed -> hidden; setRound -> round; setSpecial -> spiky.
 # The original's own copies of host entries (TB.CAP_gold, TB.ROD_greatwood, ...) become hidden parents of the host entries.
-def R2(name, col, row, parents, notes, recipe, complexity, warp=0, meta=('hidden',)):
-    entry(f'{name}_bracelet', col, row, B(name), parents, notes, [R(recipe)], warp=warp, meta=list(meta), complexity=max(1, complexity))
+def R2(name, col, row, parents, notes, recipe, complexity, warp=0, meta=('hidden',), twin=False):
+    entry(f'{name}_bracelet', col, row, B(name), parents, notes, (both(R(recipe)) if twin else [R(recipe)]), warp=warp, meta=list(meta), complexity=max(1, complexity))
 
 entry('iron_bracelet', -5, 0, B('iron'), [f'{T}:base_alchemy'], [('metallum', 3), ('praecantatio', 3)], [R('arcane_workbench/iron_bracelet')],
       meta=['round'], complexity=1)
@@ -70,7 +70,7 @@ R2('greatwood', -11, -1, [R('gold_bracelet'), f'~{T}:rod_greatwood'], [('herba',
 R2('thaumium', -11, 2, [R('greatwood_bracelet')], [('metallum', 3), ('praecantatio', 3), ('potentia', 3), ('auram', 3)],
    'arcane_workbench/thaumium_bracelet', 0)
 R2('silverwood', -13, -3, [R('greatwood_bracelet'), f'~{T}:rod_silverwood'],
-   [('ordo', 3), ('praecantatio', 3), ('herba', 3), ('auram', 3), ('permutatio', 3)], 'infusion/silverwood_bracelet', 1)
+   [('ordo', 3), ('praecantatio', 3), ('herba', 3), ('auram', 3), ('permutatio', 3)], 'infusion/silverwood_bracelet', 1, twin=True)
 R2('void', -13, 0, [R('silverwood_bracelet')], [('vacuos', 3), ('praecantatio', 3), ('alienis', 3), ('auram', 3), ('permutatio', 3)],
    'infusion/void_bracelet', 3, warp=2)
 CELLS = {'reed': (-17, -6), 'blaze': (-15, -5), 'obsidian': (-17, -4), 'ice': (-16, -2), 'quartz': (-18, -1), 'bone': (-16, 0)}

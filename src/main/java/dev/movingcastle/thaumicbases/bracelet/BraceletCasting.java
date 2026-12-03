@@ -136,9 +136,14 @@ public final class BraceletCasting {
 
     /** The first bracelet in the entity's Curios slots, or empty. */
     public static ItemStack curio(LivingEntity entity) {
-        return CuriosApi.getCuriosInventory(entity)
+        return curioEntry(entity).stack();
+    }
+
+    /** The first bracelet in the Curios slots with its slot's visibility; one walk per tick per entity on a client level. */
+    public static WornMemo.Entry curioEntry(LivingEntity entity) {
+        return WornMemo.CLIENT.get(entity, () -> CuriosApi.getCuriosInventory(entity) // slot-walk: memo
                 .flatMap(inv -> inv.findFirstCurio(stack -> stack.getItem() instanceof CastingBracelet))
-                .map(SlotResult::stack).orElse(ItemStack.EMPTY);
+                .map(r -> new WornMemo.Entry(r.stack(), r.slotContext().visible())).orElse(WornMemo.Entry.NONE));
     }
 
     /** Raise the caster's arm on every client that can see them. */
