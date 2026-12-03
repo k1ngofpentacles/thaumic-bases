@@ -2,7 +2,7 @@
 
 Thaumic Bases (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge: tobacco, casting
 bracelets, thauminite, magical plants and trees, fire and spikes, enchantments, wand foci, a revolver, machines and node tools.
-Mod id `thaumicbases`, version 0.16.8, Minecraft 1.21.1, NeoForge (**beta**: built and pack-tested, not yet played through).
+Mod id `thaumicbases`, version 0.16.11, Minecraft 1.21.1, NeoForge (**beta**: built and pack-tested, not yet played through).
 
 ## Requirements
 
@@ -90,8 +90,18 @@ Not ported: nothing known; the 1.3 mod's content is all in. The ukulele's eight 
 
 ## Experimental (moving to Interstice)
 
-Nothing: everything in this jar stays in the port. The off-hand and dual casting animations will be rebuilt on Castle Lib's new
-joints later; the mechanics stay as they are.
+Nothing: everything in this jar stays in the port. (Interstice, our content mod for the other ports' moved content, is not
+public yet; Bases does not need it.)
+
+## Looks still owed
+
+The mechanics work; these visual pieces are still being made:
+
+- The off-hand and dual casting animations wait for Castle Lib's rebuild of every animation on its new smooth joints.
+- The bracelet vis display, restyled after Thaumaturge's own vis display; slimmer worn bracelets.
+- The Magical Ukulele's lightning arcs start at the headstock instead of near the feet.
+- Herobrine's Scythe: a short pale trail during the cut, and a shoulder carry.
+- The bracelet arming motion for Riposte and Aegis.
 
 <details>
 <summary>For modders</summary>
@@ -104,6 +114,7 @@ joints later; the mechanics stay as they are.
 
 ## Download
 
+The current pre-release is [0.16.11](https://github.com/k1ngofpentacles/thaumic-bases/releases/tag/v0.16.11).
 Players take the newest build from this repository's Releases page. Builds marked pre-release have passed the automated tests but not yet
 the in-game test sweep. The `main` branch is development and may be ahead of any release.
 
