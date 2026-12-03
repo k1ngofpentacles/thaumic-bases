@@ -51,7 +51,9 @@ public final class DualCast {
     public static final String DEV_DELIVERY = "thaumicbases.dual.type";
 
     /** Ticks: the bracelet hand's way to the caster, its way back, the kick of a released charge, the thrown-off hand. */
-    static final float JOIN_TICKS = 6.0F, PART_TICKS = 7.0F, THRUST_TICKS = 10.0F, FLINCH_TICKS = 10.0F;
+    static final float THRUST_TICKS = 10.0F, FLINCH_TICKS = 10.0F;
+    /** How long the hands take to join and to part (ticks); a table, so the render harness can try others. */
+    static final float[] TIME = {10.0F, 9.0F};
     /** The kick peaks after this share of {@link #THRUST_TICKS}; the rest is the slower settling. */
     static final float THRUST_PEAK = 0.3F;
 
@@ -75,6 +77,33 @@ public final class DualCast {
         /** Where the bracelet's gem and the caster's tip were last drawn (model space, pixels), and the cast's line; set by the pose. */
         float gemX, gemY, gemZ, tipX, tipY, tipZ, lineX, lineY, lineZ, turned;
         boolean drawn;
+        /** The rebuilt path: what a graft restarted during a parting owes (see {@link DualBlend}), and the third person's latched hold. */
+        final DualBlend.Carry carry = new DualBlend.Carry();
+        boolean holdLatched, holdUsing;
+    }
+
+    private static final DualBlend.Weights OLD = new DualBlend.Weights(), SHARED = new DualBlend.Weights();
+
+    /**
+     * The rebuilt path's weights for an entity now ({@link DualBlend}); a shared instance, valid until the next call (render thread
+     * only). All zero when no graft state exists.
+     */
+    static DualBlend.Weights weights(LivingEntity entity, float partialTick) {
+        State state = state(entity);
+        DualBlend.Weights o = SHARED;
+        if (state == null) {
+            o.bracelet = o.caster = o.body = o.dip = o.breath = o.along = o.back3 = o.camKick = 0.0F;
+            o.light = 1.0F;
+            return o;
+        }
+        float now = entity.tickCount + partialTick;
+        if (raw(state, now) <= 0.0F && now - state.thrustAt >= DualBlend.CHARGED_TICKS) {
+            o.bracelet = o.caster = o.body = o.dip = o.breath = o.along = o.back3 = o.camKick = 0.0F;
+            o.light = 1.0F;
+            return o;
+        }
+        DualBlend.eval(o, now, state.joinedAt, state.thrustAt, state.partedAt, state.carry);
+        return o;
     }
 
     static final Map<LivingEntity, State> STATES = new WeakHashMap<>();
@@ -112,10 +141,21 @@ public final class DualCast {
         }
         switch (phase) {
             case CHANNEL_START, CHARGE_MARK -> {
+                boolean restart = !OffhandCastKeys.legacy() && !state.joined && raw(state, now) > 0.0F;
+                if (restart) {
+                    // joined again while parting: what was drawn is carried over and fades out, not jumped to the held pose
+                    DualBlend.eval(OLD, now, state.joinedAt, state.thrustAt, state.partedAt, state.carry);
+                }
                 if (raw(state, now) <= 0.0F) {
                     state.joinedAt = now;
+                    state.holdLatched = false;
                 }
                 state.joined = true;
+                if (restart) {
+                    DualBlend.Weights fresh = new DualBlend.Weights();
+                    DualBlend.eval(fresh, now, state.joinedAt, state.thrustAt, Float.MAX_VALUE, null);
+                    DualBlend.capture(state.carry, OLD, fresh, now);
+                }
                 state.marked = phase == CHARGE_MARK;
                 state.partedAt = Float.MAX_VALUE;
                 state.color = toneColor & 0xFFFFFF;
@@ -216,11 +256,11 @@ public final class DualCast {
     }
 
     static float raw(State state, float time) {
-        float up = Mth.clamp((time - state.joinedAt) / JOIN_TICKS, 0.0F, 1.0F);
+        float up = Mth.clamp((time - state.joinedAt) / TIME[0], 0.0F, 1.0F);
         if (state.joined || time < state.partedAt) {
             return up;
         }
-        return Math.min(up, 1.0F - Mth.clamp((time - state.partedAt) / PART_TICKS, 0.0F, 1.0F));
+        return Math.min(up, 1.0F - Mth.clamp((time - state.partedAt) / TIME[1], 0.0F, 1.0F));
     }
 
     /** The state of an entity that is drawn now, after the development property had its say. */

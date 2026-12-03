@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent;
 import com.leclowndu93150.thaumaturge.api.spell.event.SpellNodeEvent;
 import com.leclowndu93150.thaumaturge.content.spell.SpellText;
+import com.leclowndu93150.thaumaturge.content.spell.engine.SpellEngine;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import dev.movingcastle.thaumicbases.ThaumicBases;
@@ -47,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
  * Dual casting, the held-caster graft (U-3 B2). The cast key pressed while the main-hand caster channels or charges a spell lends the worn
  * bracelet's effects to it: the main-hand spell's deliveries and modifiers aim, the bracelet's effects are the tone ({@link BraceletGraft}).
  * The main-hand caster pays the whole grafted spell from its own store (the graft's own aspects, the caster's discounts, a held bracelet's
- * two thirds) and cools down for it; the bracelet pays nothing and V's cooldown is untouched. Server only.
+ * own price, {@code BraceletCasting.priceFactor}: two thirds, or the volley factor for the volley kinds) and cools down for it; the bracelet pays nothing and V's cooldown is untouched. Server only.
  * <p>
  * How it rides the host (order in {@code SpellCasting.cast}: Pre, payment, {@code executeWand} with the cast sounds, then the caller's
  * cooldown; a cancelled Pre returns false before payment and sounds):
@@ -58,7 +59,8 @@ import org.jetbrains.annotations.Nullable;
  * <li>Channel: a cancelled pulse makes the host call {@code stopUsingItem}, which would end the main-hand channel, so the host's pulse runs:
  * its payment is replaced afterwards (the wand's vis is put back to what it was at {@code Pre} and the graft's cost is paid from the graft's
  * own aspects), the main-hand root node is cancelled ({@code SpellNodeEvent}) so nothing of the main spell runs, and on {@code Post} the graft
- * is cast. The host's cast sounds of the main-hand spell still play on that pulse (no event precedes them). Channels set no cooldown.</li>
+ * is cast through the host's wand path ({@code SpellEngine.executeWand}, main hand), so its beam is a channel beam from the drawn wand tip
+ * and not a one-shot beam from the raw origin. The host's cast sounds of the main-hand spell still play on that pulse (no event precedes them). Channels set no cooldown.</li>
  * </ul>
  */
 @EventBusSubscriber(modid = ThaumicBases.MODID)
@@ -66,9 +68,12 @@ public final class DualGraftCast {
     /** The research entry the graft needs (Q8). */
     public static final ResourceLocation RESEARCH = ThaumicBases.id("dual_casting");
     /** The host's minimum charge and the vis share it pays at that charge (SpellCasting.MIN_CHARGE, 0.5 + 0.5 x charge). */
-    private static final float MIN_CHARGE_VIS_SHARE = 0.5F + 0.5F * 0.25F;
+    public static final float MIN_CHARGE_VIS_SHARE = 0.5F + 0.5F * 0.25F;
 
-    private record Graft(Spell mainSpell, Spell graft, SpellSummary summary, float mainVis, ItemStack focus, int aimColor, int toneColor) {
+    /** {@code toneSpell}: the worn bracelet's spell the graft was built from (null for a refusal's shell), so the per-tick tone check
+     * rebuilds the graft only when that spell changed (triage 2026-12-01). */
+    private record Graft(Spell mainSpell, Spell graft, SpellSummary summary, float mainVis, ItemStack focus, int aimColor, int toneColor,
+            @Nullable Spell toneSpell) {
     }
 
     private record Pending(Graft graft, SpellNode root, float power, float share, WandVis vis) {
@@ -123,30 +128,22 @@ public final class DualGraftCast {
         if (gate != null) {
             return refuse(player, mainFocus, tone, gate);
         }
-        Spell graft = BraceletGraft.build(mainSpell, toneSpell, registries);
-        if (graft == null) {
-            return refuse(player, mainFocus, tone, Component.translatable("message.thaumicbases.dual_no_aim"));
+        Built built = buildGraft(mainFocus, mainSpell, tone, toneSpell, registries, player);
+        if (built.failure() != null) {
+            return refuse(player, mainFocus, tone, built.failure());
         }
-        // Null tier: the host skips every tier limit; research of every part and the part rules still apply (as the ukulele's graft).
-        SpellSummary summary = Spells.analyze(graft, null, registries, player);
-        Component fatal = fatal(summary);
-        if (fatal != null) {
-            return refuse(player, mainFocus, tone, fatal);
-        }
-        int depth = Math.max(depthOf(mainFocus), depthOf(tone));
-        if (summary.complexity() > complexityOf(mainFocus) + complexityOf(tone) || summary.depth() > depth) {
-            return refuse(player, mainFocus, tone, Component.translatable("message.thaumicbases.graft_too_complex"));
-        }
+        Spell graft = built.graft();
+        SpellSummary summary = built.summary();
         SpellSummary mainSummary = Spells.analyze(mainSpell, Spells.tierOf(mainFocus).orElse(null), registries, player);
         boolean charged = mainSpell.style() == CastStyle.CHARGED;
-        float share = charged ? MIN_CHARGE_VIS_SHARE : mainSummary.pulseInterval() / 20.0F;
+        float share = visShare(mainFocus, mainSpell, registries, player);
         if (!affordable(player, main, summary, share)) {
             return refuse(player, mainFocus, tone, SpellText.notEnoughVis());
         }
         ItemStack focus = mainFocus.copy();
         Spells.setSpell(focus, graft);
         Graft g = new Graft(mainSpell, graft, summary, mainSummary.vis(), focus, FocusItems.color(mainFocus, registries),
-                FocusItems.color(tone, registries));
+                FocusItems.color(tone, registries), toneSpell);
         if (charged) {
             MARKS.put(id, g);
             announce(player, DualGraftEvent.Phase.CHARGE_MARK, g, null);
@@ -189,7 +186,8 @@ public final class DualGraftCast {
     private static boolean refuse(ServerPlayer player, ItemStack mainFocus, ItemStack tone, Component message) {
         player.displayClientMessage(message.copy().withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC), true);
         var registries = player.level().registryAccess();
-        Graft shell = new Graft(null, null, null, 0.0F, ItemStack.EMPTY, FocusItems.color(mainFocus, registries), FocusItems.color(tone, registries));
+        Graft shell = new Graft(null, null, null, 0.0F, ItemStack.EMPTY, FocusItems.color(mainFocus, registries), FocusItems.color(tone, registries),
+                null);
         announce(player, DualGraftEvent.Phase.REFUSED, shell, message);
         return true;
     }
@@ -206,6 +204,18 @@ public final class DualGraftCast {
     /** QA: the server logs each phase as a [tb qa dual] line (set by the QA command). */
     public static volatile boolean QA_LOG;
 
+    /**
+     * The share of the graft's vis one dual cast pays, by the main-hand spell's style: a charged spell the minimum charge's share, a pulse
+     * or channel spell one pulse's share ({@code pulseInterval / 20}). The player's press and the mob's dual share it.
+     */
+    public static float visShare(ItemStack mainFocus, Spell mainSpell, net.minecraft.core.HolderLookup.Provider registries, @Nullable ServerPlayer researcher) {
+        if (mainSpell.style() == CastStyle.CHARGED) {
+            return MIN_CHARGE_VIS_SHARE;
+        }
+        SpellSummary mainSummary = Spells.analyze(mainSpell, Spells.tierOf(mainFocus).orElse(null), registries, researcher);
+        return mainSummary.pulseInterval() / 20.0F;
+    }
+
     private static boolean affordable(ServerPlayer player, ItemStack main, SpellSummary summary, float share) {
         if (player.getAbilities().instabuild) {
             return true;
@@ -219,6 +229,33 @@ public final class DualGraftCast {
     }
 
     @Nullable
+    /** The graft, its analysis, or why there is none ({@code failure}: the message the player is shown). */
+    public record Built(@Nullable Spell graft, @Nullable SpellSummary summary, @Nullable Component failure) {
+    }
+
+    /**
+     * The graft of {@code mainSpell} with {@code toneSpell}, from stacks only (the player's press and the mob's dual share it): built, analysed
+     * with a null tier (the host skips every tier limit; research of every part and the part rules still apply, for {@code researcher}, null for
+     * a mob), and held to the two foci's complexity and depth.
+     */
+    public static Built buildGraft(ItemStack mainFocus, Spell mainSpell, ItemStack tone, Spell toneSpell,
+                                   net.minecraft.core.HolderLookup.Provider registries, @Nullable ServerPlayer researcher) {
+        Spell graft = BraceletGraft.build(mainSpell, toneSpell, registries);
+        if (graft == null) {
+            return new Built(null, null, Component.translatable("message.thaumicbases.dual_no_aim"));
+        }
+        SpellSummary summary = Spells.analyze(graft, null, registries, researcher);
+        Component fatal = fatal(summary);
+        if (fatal != null) {
+            return new Built(null, null, fatal);
+        }
+        int depth = Math.max(depthOf(mainFocus), depthOf(tone));
+        if (summary.complexity() > complexityOf(mainFocus) + complexityOf(tone) || summary.depth() > depth) {
+            return new Built(null, null, Component.translatable("message.thaumicbases.graft_too_complex"));
+        }
+        return new Built(graft, summary, null);
+    }
+
     private static Component fatal(SpellSummary summary) {
         for (SpellProblem problem : summary.problems()) {
             if (problem.fatal()) {
@@ -335,7 +372,13 @@ public final class DualGraftCast {
     private static void castGraft(ServerPlayer player, Graft g, float power) {
         INSIDE.set(Boolean.TRUE);
         try {
-            Spells.cast(player, g.focus(), g.graft(), List.of(SpellTarget.wandOrigin(player, InteractionHand.MAIN_HAND)), power);
+            // the host's wand path: a channel graft then sends a channel beam pinned to the drawn wand tip (0.16.7); its Pre is fired
+            // first, as Spells.cast did (vis 0: the graft pays itself; a cancel stops it; the power is what Pre settled on)
+            SpellCastEvent.Pre pre = SpellEngine.firePre(player, g.focus(), g.graft(), power, 0.0F);
+            if (pre.isCanceled()) {
+                return;
+            }
+            SpellEngine.executeWand(player, InteractionHand.MAIN_HAND, g.focus(), g.graft(), pre.power());
         } finally {
             INSIDE.remove();
         }
@@ -401,6 +444,10 @@ public final class DualGraftCast {
             return true;
         }
         Spell tone = Spells.spellOf(item.socketedFocus(bracelet));
+        if (tone != null && tone.equals(g.toneSpell())) {
+            // the spell the graft was built from: it had effects then and builds the same graft now, so nothing is rebuilt per tick
+            return false;
+        }
         return tone == null || !BraceletGraft.hasEffect(tone, player.level().registryAccess())
                 || !sameTone(g, tone, player);
     }

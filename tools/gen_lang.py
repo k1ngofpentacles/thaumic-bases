@@ -520,7 +520,7 @@ REVOLVER_UPGRADES = [   # (id, original upgrade key, original research key, orig
     ('accuracy', 'ACCURACY', 'Accuracy', 'acc', 'An infusion on the revolver: four glass panes, a carrot and a Salis Mundus around it.'),
     ('silver', 'SILVER', 'Silver', 'sil',
      'An infusion on the revolver: two Salis Mundus, two quicksilver and a silver ingot around it. A primal charm will do in the '
-     'silver ingot\'s place.'),
+     'silver ingot\'s place. Where silver weapons are known, the upgrade strikes whatever they strike as well.'),
     ('bane_of_arthropods', 'BANE_OF_ATROPODS', 'Atropods', 'atr',
      'An infusion on the revolver: two spider eyes, a fermented spider eye and a Salis Mundus around it.'),
     ('bane_of_eldritch', 'BANE_OF_ELDRITCH', 'EldritchBane', 'elb',

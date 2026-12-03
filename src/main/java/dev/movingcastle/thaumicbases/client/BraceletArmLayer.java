@@ -3,6 +3,7 @@ package dev.movingcastle.thaumicbases.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.movingcastle.thaumicbases.api.bracelet.CastingBracelet;
 import dev.movingcastle.thaumicbases.api.bracelet.client.BraceletBandRenderer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -54,14 +55,30 @@ public final class BraceletArmLayer extends RenderLayer<AbstractClientPlayer, Pl
                 .map(result -> result.stack()).orElse(ItemStack.EMPTY);
     }
 
+    private static final org.joml.Matrix4f RIG_HAND = new org.joml.Matrix4f();
+
     private void draw(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, HumanoidArm arm,
                       ItemStack stack) {
         CastingBracelet bracelet = (CastingBracelet) stack.getItem();
         PlayerModel<AbstractClientPlayer> model = this.getParentModel();
+        boolean slim = player.getSkin().model() == PlayerSkin.Model.SLIM;
+        // a cast through the off-hand wand: the band lit, a light on its gem (OffhandWandLook)
+        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float lit = arm != player.getMainArm() && OffhandWandLook.on(player, partial)
+                ? OffhandWandLook.smooth(BraceletCastState.raise(player, partial)) : 0.0F;
         pose.pushPose();
         (arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm).translateAndRotate(pose);
-        BraceletBandRenderer.draw(pose, buffers, bracelet.kind(), arm, player.getSkin().model() == PlayerSkin.Model.SLIM,
-                light, BraceletBandRenderer.gemColor(stack));
+        if (dev.movingcastle.castlelib.client.rig.RigPose.handFrame(model, arm, RIG_HAND)) {
+            // the arm is bent on Castle Lib's rig: the band rides the arm below the elbow (the hand's frame; the wrist is at the band)
+            pose.mulPose(RIG_HAND);
+        }
+        BraceletBandRenderer.draw(pose, buffers, bracelet.kind(), arm, slim,
+                lit > 0.0F ? OffhandWandLook.cuffLight(light, lit) : light, BraceletBandRenderer.gemColor(stack));
+        if (lit > 0.0F) {
+            int gem = BraceletBandRenderer.gemColor(stack);
+            OffhandWandLook.cuffGlow(pose, buffers, arm, slim, gem < 0 ? BraceletCastState.color(player) : gem, lit,
+                    player.tickCount + partial, Minecraft.getInstance().gameRenderer.getMainCamera().rotation(), 0.30F);
+        }
         pose.popPose();
     }
 }

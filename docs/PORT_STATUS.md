@@ -1,3 +1,28 @@
+## 0.16.7: the grafted channel beam (bug fix)
+`DualGraftCast.castGraft` casts through the host wand path (`SpellEngine.executeWand`, main hand), so a channel graft draws a channel beam from the drawn wand tip instead of a one-shot beam from the raw origin (the beam vanished for the whole join). Pin: `BasesJoinBeamTests.bases_join_graft_casts_through_the_wand_path` (packtest-staging). Not deployed.
+
+## 0.16.0: off-hand casting, the cast key fires the whole off hand (user, 2026-12-01, cards OH1-OH11 in `docs/design/dual-casting-decisions.md`; server side built, look round 9 with the chief's look worker; NOT deployed)
+
+- OH1: only tagged off-hand items let V cast (`thaumicbases:offhand_casting`: host wand, `#c:tools/shield`, the ukulele, Concilium's drums when loaded;
+  bracelets and anything that blocks like a shield in code, `BraceletCasting.offhandAllows`); anything else refuses with a line, nothing spent.
+- `bracelet/OffhandWandCast`: with a host wand with a focus in the off hand (and no main-hand stance), V casts through it.
+  - No bracelet worn (OH10): the wand's own cast at the host price; V takes the host's cooldown whole.
+  - A worn bracelet (OH2, OH5, OH6): the graft (`BraceletGraft.build`): the wand aims, the bracelet's focus gives the effects; limits and the
+    fallback as the ukulele graft; the bracelet pays first, the wand the rest, both checked before anything is spent.
+  - Amplify by the worn bracelet's rarity (OH3, OH7, OH11): host `thaumaturge:amplify` placed under the origin (covers the whole cast), +1 common,
+    +2 uncommon, +3 rare, added to an existing Amplify and clamped at 3; checked after the graft limits, priced in the vis; it asks no research.
+  - All styles (OH4): instant, the volley kind, channel (pulse while V is held) and charged (fires on release).
+  - UPDATE WATCH: the held styles mirror the host's private charge and pulse numbers (`SpellCasting`: charge = ticks / charge ticks capped at 1,
+    fires at 0.25 or more with power 0.5 + charge and vis share 0.5 + 0.5 x charge; pulse every interval, share interval / 20, power share x 1.2)
+    because the host's own `tick`/`release` name the main hand. Re-check on every Thaumaturge update.
+- `bracelet/OffhandWandUse` (OH9, OH10): right-click casts nothing from an off-hand wand with a focus (a `RightClickItem` listener, both sides,
+  no mixin); sneaking (focus picker) and a node in view (tapping) stay the host's.
+- API (additive, for Concilium P6): `BraceletApi.offhandWand(LivingEntity)`; `vChannelling` is also true while the off-hand wand holds.
+- Payload: `BraceletFxPayload.offhandWand` (P3a); the look (pose, off-hand leg forward, glowing foci, the host sceptre rune ring) is look round 9.
+- Research text: the Dual Casting entry describes off-hand casting (text lint 0 FAIL). QA check `offhand_casting` in the Thaumic Bases chapter.
+- Tests `BasesU4Tests` (batch `bases_u4_`, 9), `bases_u3_offhand_items_gate_the_cast_key`.
+- Needs in-game testing: the QA check `offhand_casting` (feel, the look, the price per bracelet), and a second player watching.
+
 ## 0.15.3: a cast-key bolt beside an idle off-hand wand starts at the bracelet (user, 2026-12-01, "Go ahead with the cast-key bolt fix"; look round 8 confirms it; DEPLOYED on "Deploy now, no push (Recommended)", not pushed)
 
 - The fault: the host's bolt packet goes out inside the host cast, before our BURST fx, so the client did not yet know a bracelet cast was

@@ -38,6 +38,9 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
  */
 @EventBusSubscriber(modid = ThaumicBases.MODID, value = Dist.CLIENT)
 public final class BraceletFirstPerson {
+    /** Where the last drawn arm's hand is, in the space of the pose stack's root. */
+    private static final org.joml.Vector3f HAND_AT = new org.joml.Vector3f();
+
     private BraceletFirstPerson() {
     }
 
@@ -70,6 +73,31 @@ public final class BraceletFirstPerson {
                 drawArm(pose, buffers, light, player, offArm, worn, 0.0F, 0.0F, offRaise, ItemStack.EMPTY);
             }
         } else {
+            // U-5 part B: the own view of an off-hand wand cast is one frame per cast; it is drawn from the first fx to the end of its
+            // recovery (not only while the bracelet's arm is up), so the wand never jumps to or from the host's carry. The arm is its own.
+            if (OffhandWandFirstPerson.running(player, event.getPartialTick())) {
+                try {
+                    OffhandWandFirstPerson.drawFrame(event, player);
+                    event.setCanceled(true);
+                } catch (LinkageError changed) {
+                    // the host changed under us: its own draw of the wand stays
+                }
+                return;
+            }
+            if (offRaise > 0.0F && !worn.isEmpty() && OffhandWandFirstPerson.takes(player, stack)) {
+                if (DualCast.active(player, event.getPartialTick())) {
+                    return;
+                }
+                // the cast goes through the wand in the off hand: the same raised arm, the wand in its hand
+                try {
+                    drawArm(pose, buffers, light, player, offArm, worn, 0.0F, 0.0F, offRaise, ItemStack.EMPTY);
+                    OffhandWandFirstPerson.draw(event, player, HAND_AT, OffhandWandLook.smooth(offRaise));
+                    event.setCanceled(true);
+                } catch (LinkageError changed) {
+                    // the host changed under us: its own draw of the wand stays
+                }
+                return;
+            }
             boolean held = stack.getItem() instanceof CastingBracelet;
             if (held || (offRaise > 0.0F && !worn.isEmpty())) {
                 event.setCanceled(true);
@@ -152,6 +180,9 @@ public final class BraceletFirstPerson {
         }
         pose.pushPose();
         (right ? renderer.getModel().rightArm : renderer.getModel().leftArm).translateAndRotate(pose);
+        // where the hand is, for a wand held in it (OffhandWandFirstPerson)
+        float[] h = OffhandWandFirstPerson.HAND;
+        pose.last().pose().transformPosition(HAND_AT.set((right ? -1.0F - h[0] : 1.0F + h[0]) / 16.0F, h[1] / 16.0F, h[2] / 16.0F));
         BraceletBandRenderer.draw(pose, buffers, item.kind(), arm, player.getSkin().model() == PlayerSkin.Model.SLIM, light,
                 BraceletBandRenderer.gemColor(bracelet));
         if (!strapped.isEmpty()) {

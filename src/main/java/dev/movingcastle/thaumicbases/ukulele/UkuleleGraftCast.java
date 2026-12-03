@@ -55,7 +55,7 @@ import org.jetbrains.annotations.Nullable;
 public final class UkuleleGraftCast implements BraceletStanceCast {
     public static final UkuleleGraftCast INSTANCE = new UkuleleGraftCast();
 
-    private record Plan(Spell spell, ItemStack focus, SpellSummary summary, boolean graft) {
+    public record Plan(Spell spell, ItemStack focus, SpellSummary summary, boolean graft) {
     }
 
     private record Channel(Plan plan) {
@@ -245,28 +245,37 @@ public final class UkuleleGraftCast implements BraceletStanceCast {
      */
     @Nullable
     private static Plan plan(ServerPlayer player, ItemStack strumFocus, @Nullable Component[] why) {
-        var registries = player.level().registryAccess();
+        return planCore(player.level().registryAccess(), strumFocus, UkuleleStance.headstockBracelet(player), player,
+                message -> refuse(player, why, message));
+    }
+
+    /**
+     * The plan itself, for the player (researcher and refusal messages given) and the mob ({@code researcher} null, {@code refuse} a no-op).
+     * {@code head} is the headstock bracelet.
+     */
+    @Nullable
+    public static Plan planCore(net.minecraft.core.HolderLookup.Provider registries, ItemStack strumFocus, ItemStack head,
+            @Nullable Player researcher, java.util.function.Consumer<Component> refuse) {
         Spell own = Spells.spellOf(strumFocus);
-        ItemStack head = UkuleleStance.headstockBracelet(player);
         ItemStack headFocus = head.getItem() instanceof CastingBracelet hb ? hb.socketedFocus(head) : ItemStack.EMPTY;
         Spell headSpell = FocusItems.isFocus(headFocus) ? Spells.spellOf(headFocus) : null;
         if (headSpell != null) {
             if (headSpell.style() == CastStyle.CHARGED) {
-                refuse(player, why, Component.translatable("message.thaumicbases.no_charge_while_playing"));
+                refuse.accept(Component.translatable("message.thaumicbases.no_charge_while_playing"));
                 return null;
             }
             Spell graft = own == null ? null : UkuleleGraft.build(headSpell, own, registries);
             if (graft != null) {
                 // Null tier: the host skips every tier limit; research of every part (the player) and the part rules still apply.
-                SpellSummary summary = Spells.analyze(graft, null, registries, player);
+                SpellSummary summary = Spells.analyze(graft, null, registries, researcher);
                 Component fatal = fatal(summary);
                 if (fatal != null) {
-                    refuse(player, why, fatal);
+                    refuse.accept(fatal);
                     return null;
                 }
                 int depth = Math.max(depthOf(headFocus), depthOf(strumFocus));
                 if (summary.complexity() > complexityOf(headFocus) + complexityOf(strumFocus) || summary.depth() > depth) {
-                    refuse(player, why, Component.translatable("message.thaumicbases.graft_too_complex"));
+                    refuse.accept(Component.translatable("message.thaumicbases.graft_too_complex"));
                     return null;
                 }
                 ItemStack copy = headFocus.copy();
@@ -275,13 +284,13 @@ public final class UkuleleGraftCast implements BraceletStanceCast {
             }
         }
         if (own == null) {
-            refuse(player, why, Component.literal("the strumming focus has no spell"));
+            refuse.accept(Component.literal("the strumming focus has no spell"));
             return null;
         }
-        SpellSummary summary = Spells.analyze(own, Spells.tierOf(strumFocus).orElse(null), registries, player);
+        SpellSummary summary = Spells.analyze(own, Spells.tierOf(strumFocus).orElse(null), registries, researcher);
         Component fatal = fatal(summary);
         if (fatal != null || !summary.valid()) {
-            refuse(player, why, fatal != null ? fatal : SpellText.notEnoughVis());
+            refuse.accept(fatal != null ? fatal : SpellText.notEnoughVis());
             return null;
         }
         return new Plan(own, strumFocus.copy(), summary, false);
@@ -315,7 +324,7 @@ public final class UkuleleGraftCast implements BraceletStanceCast {
         float cost = vis;
         int fromUkulele = 0;
         if (stored > 0) {
-            cost = vis * (1.0F - UkuleleCasting.SONG_DISCOUNT * UkuleleCasting.songShare(plan.spell(), registries));
+            cost = UkuleleCasting.discounted(vis, plan.spell(), registries);
             fromUkulele = Math.min(stored, (int) Math.ceil(cost));
         }
         int centivis = Math.round(Math.max(0.0F, cost - fromUkulele) * 100.0F);

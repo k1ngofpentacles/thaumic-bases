@@ -13,6 +13,10 @@
     {
       "id": "witchery:werewolf",
       "required": false
+    },
+    {
+      "id": "#thesilverage:sensitive_to_silver",
+      "required": false
     }
   ]
 }

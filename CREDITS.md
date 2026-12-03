@@ -18,6 +18,12 @@
   `StreamEffectClientHandler.dispatch`, `NodeRenderer.drainHand`) hand the host the drawn wand tip as the start of its beams, bolts and
   drain streams. A fifth (0.15.2) into `StreamEffectClientHandler.localWand` answers "no local wand" for the own player's bracelet beam beside
   an idle wand. Each only changes a returned value or one argument; no Thaumaturge code is copied.
+  The off-hand wand cast's look (0.16.0) uses Thaumaturge by reference at run time, copying and shipping nothing: the rune ring round the
+  wand draws Thaumaturge's script texture `thaumaturge:textures/misc/script.png` (Thaumaturge asset, by its author's permission,
+  `docs/licences/thaumaturge-assets-permission.md` in the workspace; unaltered, by reference) through its public render type
+  `TTRenderTypes.entityAdditiveEmissive`; the ring's code is our own, laid out to look like the ring Thaumaturge draws round a sceptre
+  (ten glyphs, the same turn and pulse). In the own view the off-hand wand is drawn through `WandRenderers.render(...)` and its tip is
+  shown to the host with `WandTipTracker.capture(...)`, as for the joined cast. The lights on focus and gem use vanilla's `flash.png`.
 - Port code and adaptation: k1ngofpentacles (MIT).
 
 ## Licence boundary (0.5.1: all adapted Thaumic Bases material is CC BY-SA 4.0, our own is MIT)

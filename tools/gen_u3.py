@@ -25,14 +25,23 @@ STAGE_0 = ('A wand in one hand, a bracelet on the other wrist<BR><BR>You have be
 STAGE_1 = ('While a staff, sceptre, wand or bracelet in your main hand holds a channeled or a charged spell, '
            'press V. The spell in your main hand keeps its deliveries and its modifiers, but the effects of the focus in your worn bracelet '
            'take the place of its own. A spell that casts at once cannot be joined this way. With such a focus in your main hand, or with nothing '
-           'in use there, V casts the worn bracelet alone, as it always did.<BR><BR>'
+           'in use there, V casts the worn bracelet alone, as it always did, unless a wand waits in your off hand.<BR><BR>'
            'A channeled spell goes out as the combined spell at every pulse for as long as you hold V; let go of V and your main hand goes on '
            'channeling its own spell. A charged spell is marked when you press V, and the combined spell leaves your hand when you '
            'let go of the charge. Let it go too soon and nothing is cast.<BR><BR>'
            'Your main hand pays for the whole combined spell from its own store and takes its own rest. The worn '
            'bracelet pays nothing, and the rest of V is untouched. But while V still rests from a cast of the bracelet alone, it cannot join the two spells either. Take care: two foci together may be too intricate, and a spell made '
            'for a shield cannot be lent. Then nothing is cast and nothing is spent. '
-           'While you play the ukulele or the drum, V is theirs and the spells are not joined.')
+           'While you play the ukulele or the drum, V is theirs and the spells are not joined.<BR><BR>'
+           'A wand, staff or sceptre may also ride in the off hand. Then V fires the whole off hand: the wand aims and the worn '
+           'bracelet gives the effects, in whatever way the wand casts, at once, channeled for as long as you hold V, or charged and let go. '
+           'The bracelet pays first from its own store and the wand pays the rest; if the two together cannot pay, nothing is cast. '
+           'The bracelet strengthens the spell as it passes, as the color of its name tells. A common bracelet adds one step of Amplify, '
+           'an uncommon one two and a rare one three, never past the third step, and the price grows with it. With no bracelet worn, '
+           'V casts the wand in your off hand alone. A wand in the off hand no longer casts on the right-click, though it still taps '
+           'nodes and still changes the focus.<BR><BR>'
+           'Only a few things leave the off hand open for V: a bracelet, a wand, a shield, the ukulele or the drum. Anything '
+           'else held there keeps the spell from passing.')
 
 lp = f'src/main/resources/assets/{NS}/lang/en_us.json'
 L = json.load(open(lp, encoding='utf-8'))

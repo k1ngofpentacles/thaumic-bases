@@ -120,6 +120,24 @@ public final class BraceletApi {
         BraceletCasting.release(player);
     }
 
+    /**
+     * A mob's press (Thaumic Bases B1): casts the tone of its bracelet (kit loadout, else worn) once at {@code target}, paid from {@code budget}
+     * ({@code ceil(vis * 100 - 1e-4)} centivis). No research, chat, cooldown or state. False when nothing was cast (no bracelet, no valid
+     * spell, or the budget is short; nothing is paid then).
+     */
+    public static boolean press(net.minecraft.world.entity.Mob mob, LivingEntity target,
+                                dev.movingcastle.castlelib.mobcast.CastBudget budget) {
+        return dev.movingcastle.thaumicbases.mobcast.BasesMoveTypes.castBracelet(mob, target, budget, 1.0F);
+    }
+
+    /** A mob's release: does nothing today, a mob's press is one shot. Exists for symmetry with the player's. */
+    public static void release(net.minecraft.world.entity.Mob mob) {
+    }
+
+    /** A mob's cancel: does nothing today, a mob's press keeps no state. Exists for symmetry with the player's. */
+    public static void cancel(net.minecraft.world.entity.Mob mob) {
+    }
+
     /** Thread-safe; call in common setup. */
     public static void addStance(BraceletStance stance) {
         STANCES.add(stance);
@@ -165,6 +183,31 @@ public final class BraceletApi {
     /** Server: whether a cast-key channel (or charge) is held right now. */
     public static boolean vChannelling(LivingEntity entity) {
         return BraceletCasting.vChannelling(entity);
+    }
+
+    /**
+     * Server side: the spell the cast key's held cast is casting right now (an off-hand hold's planned spell, the graft with Amplify or the
+     * wand's own; or a bracelet's own hold: its focus's spell), or null when nothing is held. What Concilium's five-channel check reads.
+     */
+    @Nullable
+    public static com.leclowndu93150.thaumaturge.api.spell.Spell vSpell(LivingEntity entity) {
+        return BraceletCasting.vSpell(entity);
+    }
+
+    /**
+     * True on this thread while an off-hand wand cast's Pre event and execution run. Concilium reads it so its five-channel guard does not
+     * cancel the cast key's own off-hand pulses.
+     */
+    public static boolean offhandCasting() {
+        return dev.movingcastle.thaumicbases.bracelet.OffhandWandCast.castingNow();
+    }
+
+    /**
+     * The off-hand host wand (with a focus socketed, not a bracelet) the cast key casts through (0.16.0), else {@link ItemStack#EMPTY}. Empty
+     * too while a main-hand stance (the drum's) takes the key.
+     */
+    public static ItemStack offhandWand(@Nullable net.minecraft.world.entity.LivingEntity entity) {
+        return dev.movingcastle.thaumicbases.bracelet.OffhandWandCast.wand(entity);
     }
 
     /** The main-hand caster stack while the entity is using it, else {@link ItemStack#EMPTY}. */

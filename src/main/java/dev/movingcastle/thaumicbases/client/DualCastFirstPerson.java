@@ -63,11 +63,51 @@ public final class DualCastFirstPerson {
             {-0.06F, -0.24F, -0.90F, -0.30F, -0.62F, -0.25F, 0.00F, -0.16F, -0.92F, 0.20F, -0.42F, -0.30F, 0.80F, 40.00F},
             {-0.08F, -0.34F, -0.52F, -0.72F, -0.50F, -0.44F, 0.05F, 0.00F, -0.52F, 0.14F, -0.60F, -0.64F, 0.70F, 0.00F}};
     /**
+     * The rebuilt rows (U-5 part D, consult 4.4's "Rebuild" column; the inward stance keeps its row): hand H, its elbow point, caster tip T,
+     * the point the caster comes from, arm size 0.70, roll 40.
+     */
+    // Look round 5 (2026-12-01, the council's rule 5 and its crosshair keep-out): each arm stays in its own lower corner and the two
+    // meet low in the middle, under the crosshair, not on it. The row was hand (-0.13, -0.20, -0.86), tip (-0.03, -0.11, -0.98): the
+    // tip 5% of the picture's width from the crosshair and the hand under it. Now the tip is 12% from it (straight under, a little to
+    // the bracelet's side), the bracelet hand low on its own side with its forearm leaving by the bottom edge, and the caster comes
+    // from its own corner (its point is further out and nearer, so the grip and the main hand stay on the caster's side).
+    static final float[][] STANCES_R9 = {
+            {-0.21F, -0.35F, -0.90F, -0.65F, -0.71F, -0.45F, -0.06F, -0.31F, -1.02F, 0.50F, -0.48F, -0.50F, 0.70F, 40.00F},
+            STANCES[1]};
+    /** Card D1 (the user): the main forearm on the caster's grip: elbow point (right-handed), size, roll (degrees). The host's own arm size at its hold. */
+    private static final float[] MAIN_ELBOW = {0.58F, -0.83F, -0.30F};
+    private static final float MAIN_SIZE = 0.70F, MAIN_ROLL = -20.0F;
+    /** PROVISIONAL(d-forearm-start): the size the forearm blends in from at the caster's hold (the host's own arm, unmeasured). */
+    private static final float HOST_ARM_SIZE = 1.0F;
+    /** How far under the caster's grip the main forearm starts (blocks): out of the view at the host's hold. */
+    private static final float MAIN_DROP = 0.45F;
+    /** Contact dip (blocks, 4.4) and held breathing amplitude (4.2, blocks), both in y. */
+    private static final float DIP = 0.01F;
+    /** The elbow's offset from the grip at the settled rebuilt pose (right-handed x), so the forearm keeps its shape while the grip moves. */
+    private static final float[] MAIN_OFFSET = mainOffset();
+
+    private static float[] mainOffset() {
+        float[] c = STANCES_R9[0];
+        Vector3f tip = new Vector3f(c[6], c[7], c[8]);
+        Vector3f line = new Vector3f(tip).sub(c[9], c[10], c[11]).normalize();
+        Vector3f grip = new Vector3f(tip).fma(-CASTER_REACH * CASTER_SIZE, line);
+        return new float[] {MAIN_ELBOW[0] - grip.x, MAIN_ELBOW[1] - grip.y, MAIN_ELBOW[2] - grip.z};
+    }
+
+    /**
      * Where the host holds a caster that is used, settled (measured: grip, then tip; the second pair for a channelled beam, which
      * the host aims straight down the view). The caster starts from here and goes back to it.
      */
     private static final float[] HOLD = {0.305F, -0.325F, -0.533F, 0.233F, -0.004F, -0.914F},
             HOLD_BEAM = {0.305F, -0.325F, -0.533F, 0.305F, -0.325F, -1.04F};
+    /**
+     * The same for a staff (look round 2; worked out from the host's first-person placement at its settled hold, the wand's row comes
+     * out of the same sum to the third decimal): the grip is the same point, the head is 0.65 from it, not 0.50.
+     */
+    private static final float[] HOLD_STAFF = {0.305F, -0.327F, -0.532F, 0.212F, 0.090F, -1.026F},
+            HOLD_STAFF_BEAM = {0.305F, -0.327F, -0.532F, 0.305F, -0.327F, -1.168F};
+    /** How far a staff's head is from the hand that holds it, in the units of {@link #CASTER_REACH} (a little above its grip, so the hand stays in the view). */
+    private static final float STAFF_REACH = 0.58F;
     /**
      * The caster drawn here: its size against the third-person one (so that it is as long as the host's own first-person caster),
      * and how far its tip is from the hand that holds it at that size 1 (blocks).
@@ -103,6 +143,44 @@ public final class DualCastFirstPerson {
     private DualCastFirstPerson() {
     }
 
+    /** The tip the host drew last (view space of the hand), when the caster was taken over, and the fields of view of world and hand. */
+    private static final float[] TAKEN = new float[3];
+    private static boolean taken;
+    private static float takenAt = -1.0E9F, fovWorld = 70.0F, fovHand = 70.0F;
+
+    @SubscribeEvent
+    public static void onFov(ViewportEvent.ComputeFov event) {
+        if (event.usedConfiguredFov()) {
+            fovWorld = (float) event.getFOV();
+        } else {
+            fovHand = (float) event.getFOV();
+        }
+    }
+
+    /**
+     * Where the host drew the tip of the main hand's wand in its last frame, in the hand's view space: its tracker gives the point in
+     * the world (through the world's projection), which is brought back behind the camera and onto the hand's field of view. False
+     * when the host has no fresh point (the settled row is then used).
+     */
+    private static boolean hostTip(LocalPlayer player, float[] out) {
+        WandTipTracker.WandSource source = WandTipTracker.heldWand(player, InteractionHand.MAIN_HAND);
+        net.minecraft.world.phys.Vec3 world = source == null ? null : source.tip();
+        if (world == null) {
+            return false;
+        }
+        net.minecraft.client.Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        Vector3f v = new Vector3f((float) (world.x - camera.getPosition().x), (float) (world.y - camera.getPosition().y),
+                (float) (world.z - camera.getPosition().z)).rotate(new Quaternionf(camera.rotation()).conjugate());
+        float ratio = (float) (Math.tan(Math.toRadians(fovHand * 0.5)) / Math.tan(Math.toRadians(fovWorld * 0.5)));
+        if (!v.isFinite() || v.z > -0.2F || v.z < -3.0F) {
+            return false;
+        }
+        out[0] = v.x * ratio;
+        out[1] = v.y * ratio;
+        out[2] = v.z;
+        return true;
+    }
+
     private static float[] row(LocalPlayer player) {
         String dev = System.getProperty(POSE_PROPERTY);
         if (dev != null && !dev.isEmpty()) {
@@ -117,7 +195,7 @@ public final class DualCastFirstPerson {
                 // the tuned row
             }
         }
-        return STANCES[DualCast.stance(DualCast.delivery(player))];
+        return (OffhandCastKeys.legacy() ? STANCES : STANCES_R9)[DualCast.stance(DualCast.delivery(player))];
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -150,8 +228,13 @@ public final class DualCastFirstPerson {
             return;
         }
         float partial = event.getPartialTick();
-        float join = DualCast.join(player, partial);
-        float kick = DualCast.thrust(player, partial);
+        // the rebuilt path (U-5 part D): one set of continuous weights drives every drawn value; none is set outright
+        boolean r9 = !OffhandCastKeys.legacy();
+        DualBlend.Weights w = r9 ? DualCast.weights(player, partial) : null;
+        float join = r9 ? w.caster : DualCast.join(player, partial);
+        float kick = r9 ? 0.0F : DualCast.thrust(player, partial);
+        float push = r9 ? w.along : 0.0F;
+        float bob = r9 ? -DIP * w.dip + OffhandCastKeys.TUNE[OffhandCastKeys.T_BREATH_W] * w.breath : 0.0F;
         float flinch = DualCast.flinch(player, partial);
         float time = player.tickCount + partial;
         HumanoidArm arm = player.getMainArm().getOpposite();
@@ -163,11 +246,14 @@ public final class DualCastFirstPerson {
         int light = event.getPackedLight();
 
         // the bracelet hand: up from below the view to its place; a refusal brings it most of the way and shakes it off
-        float up = Math.max(join, FLINCH_UP * flinch);
+        // the arm is in the view from the first frame and settles softly: fast at first, slow at the end
+        float lin = DualCast.joinLinear(player, partial);
+        float armUp = r9 ? w.bracelet : 1.0F - (1.0F - lin) * (1.0F - lin) * (1.0F - lin);
+        float up = Math.max(armUp, FLINCH_UP * flinch);
         Vector3f hand = new Vector3f(side * c[0], c[1], c[2]);
         Vector3f elbow = new Vector3f(side * c[3], c[4], c[5]);
         float low = (fromBelow ? RISE : 0.25F) * (1.0F - up);
-        hand.add(side * FLINCH_SHAKE * DualCast.shake(player, partial), -low, -PUSH * 0.5F * kick);
+        hand.add(side * FLINCH_SHAKE * DualCast.shake(player, partial), -low + bob, -PUSH * 0.5F * kick);
         elbow.add(0.0F, -low, 0.0F);
 
         // the caster: from the host's hold to its place on the line; a released charge jabs it forward
@@ -178,10 +264,22 @@ public final class DualCastFirstPerson {
         pose.pushPose();
         pose.translate(0.0F, event.getEquipProgress() * -0.6F, 0.0F);
         if (caster && join > 0.0F && !"host".equals(dev)) {
-            float[] hold = state != null && state.beam ? HOLD_BEAM : HOLD;
+            // look round 2: a staff is held further down and reaches further than a wand; starting it from the wand's hold was a snap
+            boolean staffHeld = held.getItem() instanceof ItemWand && WandItemSpecialRenderer.extract(held).rod().staff();
+            boolean beamHeld = state != null && state.beam;
+            float[] hold = staffHeld ? (beamHeld ? HOLD_STAFF_BEAM : HOLD_STAFF) : beamHeld ? HOLD_BEAM : HOLD;
+            float reach = staffHeld ? STAFF_REACH : CASTER_REACH;
+            // the host sways its caster slowly about the grip, so the settled row is a few degrees off what it drew last: the caster
+            // starts from the tip the host showed in its last frame (measured once, as this takes the caster over)
+            if (time - takenAt > 2.0F) {
+                taken = held.getItem() instanceof ItemWand && hostTip(player, TAKEN);
+            }
+            takenAt = time;
+            float holdX = taken ? TAKEN[0] : side * hold[3], holdY = taken ? TAKEN[1] : hold[4], holdZ = taken ? TAKEN[2] : hold[5];
             Vector3f grip = new Vector3f(Mth.lerp(join, side * hold[0], side * c[9]), Mth.lerp(join, hold[1], c[10]), Mth.lerp(join, hold[2], c[11]));
-            tip = new Vector3f(Mth.lerp(join, side * hold[3], side * c[6]), Mth.lerp(join, hold[4], c[7]),
-                    Mth.lerp(join, hold[5], c[8] - PUSH * kick));
+            tip = new Vector3f(Mth.lerp(join, holdX, side * c[6]), Mth.lerp(join, holdY, c[7]),
+                    Mth.lerp(join, holdZ, c[8] - PUSH * kick));
+            tip.y += bob;
             float size = CASTER_SIZE;
             try {
                 size = Float.parseFloat(System.getProperty(SIZE_PROPERTY, ""));
@@ -189,6 +287,11 @@ public final class DualCastFirstPerson {
                 // the measured size
             }
             Vector3f line = new Vector3f(tip).sub(grip).normalize();
+            if (r9 && push != 0.0F) {
+                // a charged release: both hands and the caster draw back, then go forward, along the line
+                tip.fma(push, line);
+                hand.fma(push, line);
+            }
             if (!"both".equals(dev)) {
                 event.setCanceled(true);
             }
@@ -202,6 +305,8 @@ public final class DualCastFirstPerson {
                 pose.pushPose();
                 pose.translate(tip.x, tip.y, tip.z);
                 pose.mulPose(new Quaternionf().rotationTo(0.0F, 1.0F, 0.0F, line.x, line.y, line.z));
+                // an edge of the rod towards the eye, as the host holds it (a flat face there read as another wand at the take-over)
+                pose.mulPose(Axis.YP.rotationDegrees(45.0F));
                 pose.scale(WAND_SIZE, WAND_SIZE * 1.1F, WAND_SIZE);
                 pose.mulPose(Axis.XP.rotationDegrees(180.0F));
                 pose.translate(0.0F, -tipY, 0.0F);
@@ -220,6 +325,17 @@ public final class DualCastFirstPerson {
                         left ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, left, pose, buffers, light);
                 pose.popPose();
             }
+            if (r9) {
+                // card D1: the main forearm on the caster's grip, its elbow keeping the offset of the settled pose; its size comes in
+                // from the host's arm on the caster's own weight, so the host's arm (cancelled with the caster) is not replaced by a jump
+                // look round 2: the host draws no arm at its hold, so a forearm there at the first dual frame was the visible snap;
+                // it now comes up from under the view onto the grip while the caster starts to move, at one size
+                float under = MAIN_DROP * (1.0F - join) * (1.0F - join);
+                Vector3f mainHand = new Vector3f(tip).fma(-reach * size, line).add(0.0F, -under, 0.0F);
+                Vector3f mainElbow = new Vector3f(mainHand).add(side * MAIN_OFFSET[0], MAIN_OFFSET[1], MAIN_OFFSET[2]);
+                arm(pose, buffers, light, player, renderer, player.getMainArm(), mainHand, mainElbow, -side * MAIN_ROLL,
+                        MAIN_SIZE, ItemStack.EMPTY);
+            }
         }
         if (up > 0.0F) {
             arm(pose, buffers, light, player, renderer, arm, hand, elbow, -side * c[13], c[12], bracelet);
@@ -228,7 +344,7 @@ public final class DualCastFirstPerson {
             Vector3f along = new Vector3f(hand).sub(elbow).normalize();
             Vector3f out = new Vector3f(0.0F, 1.0F, 0.0F).fma(-along.y, along).normalize();
             Vector3f gem = new Vector3f(hand).fma(-GEM_BACK * c[12], along).fma(GEM_OUT * c[12], out);
-            thread(pose, buffers, gem, tip, state == null ? 0xFFFFFF : state.color, time, join, kick, state != null && state.marked);
+            thread(pose, buffers, gem, tip, state == null ? 0xFFFFFF : state.color, time, join, kick, r9 ? w.light : 1.0F, state != null && state.marked);
         }
         pose.popPose();
     }
@@ -267,7 +383,7 @@ public final class DualCastFirstPerson {
      * (no spawning, so nothing pulses), each fading in from the gem and out into the light.
      */
     private static void thread(PoseStack pose, MultiBufferSource buffers, Vector3f gem, Vector3f tip, int color, float time, float join,
-                               float kick, boolean marked) {
+                               float kick, float swell, boolean marked) {
         VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucentEmissive(DOT));
         int r = color >> 16 & 0xFF, g = color >> 8 & 0xFF, b = color & 0xFF;
         float speed = marked ? 1.6F : 1.0F;
@@ -277,7 +393,7 @@ public final class DualCastFirstPerson {
             float x = Mth.lerp(u, gem.x, tip.x), y = Mth.lerp(u, gem.y, tip.y) + 0.012F * show, z = Mth.lerp(u, gem.z, tip.z);
             dot(pose, vc, x, y, z, MOTE * (0.7F + 0.3F * show), r, g, b, (int) (230.0F * show * join));
         }
-        float glow = LIGHT * (marked ? 1.25F : 1.0F) * (1.0F + 0.06F * Mth.sin(time * 0.3F) + 1.2F * kick);
+        float glow = LIGHT * (marked ? 1.25F : 1.0F) * (1.0F + 0.06F * Mth.sin(time * 0.3F) + 1.2F * kick) * swell;
         dot(pose, vc, tip.x, tip.y, tip.z + 0.001F, glow, r, g, b, (int) (150.0F * join));
         dot(pose, vc, tip.x, tip.y, tip.z + 0.002F, glow * 0.45F, 255, 255, 255, (int) (200.0F * join));
     }
@@ -310,13 +426,20 @@ public final class DualCastFirstPerson {
             return;
         }
         float partial = (float) event.getPartialTick();
-        float kick = DualCast.thrust(player, partial);
+        boolean r9 = !OffhandCastKeys.legacy();
+        DualBlend.Weights w = r9 ? DualCast.weights(player, partial) : null;
+        // the new path: the keys' own camera kick (degrees, up and back down on the charged release's clock)
+        float kick = r9 ? 0.0F : DualCast.thrust(player, partial);
+        if (r9 && w.camKick > 0.0F && !"off".equals(System.getProperty(KICK_PROPERTY))) {
+            event.setPitch(event.getPitch() - w.camKick);
+        }
         if (kick > 0.0F && !"off".equals(System.getProperty(KICK_PROPERTY))) {
             event.setPitch(event.getPitch() - VIEW_KICK * kick);
         }
         // the head tips towards the caster while the stance is held, and the view sweeps a little with the turning body as it
-        // comes up or goes down: back on the real look once settled (the cast goes along the real look)
-        float join = DualCast.join(player, partial);
+        // comes up or goes down: back on the real look once settled (the cast goes along the real look); on the new path on the
+        // body's weight (the mean of the two hands'), so it moves with them
+        float join = r9 ? w.body : DualCast.join(player, partial);
         float turn = DualCastArmPose.STANCES[DualCast.stance(DualCast.delivery(player))][1];
         if (join > 0.0F && turn > 0.0F) {
             float side = player.getMainArm() == HumanoidArm.RIGHT ? 1.0F : -1.0F;

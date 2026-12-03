@@ -2,6 +2,7 @@ package dev.movingcastle.thaumicbases.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.movingcastle.thaumicbases.client.DualCastArmPose;
+import dev.movingcastle.thaumicbases.client.OffhandWandLook;
 import dev.movingcastle.thaumicbases.client.WandTip;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
@@ -23,7 +24,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * item is drawn, where the pose stack is the hand's frame inside the layer's own push; {@link DualCastArmPose#tiltHeldItem}
  * returns at once unless that player is in a dual-cast stance, allocates nothing and only turns the stack's top entry.
  * <p>
- * The same call site is where {@link WandTip#capture} notes where the tip of a host wand is drawn (any holder, any pose), for
+ * The same call site is where {@link OffhandWandLook#heldItem} points the off-hand wand of a cast-key cast along the look and draws
+ * its ring (0.16.0; one comparison for anything else), and where {@link WandTip#capture} notes where the tip of a host wand is drawn (any holder, any pose), for
  * the starts of the host's effects: one {@code instanceof} for any other item.
  * <p>
  * Vanilla class only, one inject, no redirect or overwrite, and it fails soft ({@code require = 0}): other mods change this
@@ -39,6 +41,7 @@ public abstract class DualCastItemAngleMixin {
     private void thaumicbases$dualCastAngle(LivingEntity entity, ItemStack stack, ItemDisplayContext context, HumanoidArm arm,
             PoseStack pose, MultiBufferSource buffers, int light, CallbackInfo ci) {
         DualCastArmPose.tiltHeldItem(entity, arm, pose);
+        OffhandWandLook.heldItem(entity, stack, arm, pose, buffers);
         WandTip.capture(entity, stack, arm, pose);
     }
 }

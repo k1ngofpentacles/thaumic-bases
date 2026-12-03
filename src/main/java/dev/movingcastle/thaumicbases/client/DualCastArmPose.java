@@ -50,38 +50,16 @@ public final class DualCastArmPose {
     public static final EnumProxy<HumanoidModel.ArmPose> POSE = new EnumProxy<>(HumanoidModel.ArmPose.class,
             true, (IArmPoseTransformer) DualCastArmPose::apply);
 
-    /** Index into a row of {@link #STANCES}. */
-    private static final int MODE = 0, TURN = 1, LEAD_IN = 2, REACH = 3, STRIDE = 4;
-    /** {@link #MODE}: the caster drawn back and levelled at the leading hand; turned on the caster itself. */
-    private static final float DRAWN = 0.0F, SELF = 2.0F;
-    /**
-     * The two stances (the user, 2026-12-01: first every delivery but those centred on the caster and those on the caster itself
-     * in the base stance; then the raised-wand stance for those centred on the caster removed, so they use the base stance too): the mode; how far the body turns side-on (radians); how far the leading hand is brought in from the line
-     * towards the body's front (radians); how far the caster's tip passes the leading hand (pixels); the stride (radians at the hip).
-     * <ul>
-     * <li>base (line, lob, touch, fan, ground, around): bladed, the bracelet side and its leg leading, the caster levelled from behind so
-     *     its tip meets the leading hand.</li>
-     * <li>inward: the caster itself: the caster upright before the face, its tip turned back, the bracelet hand on the chest.</li>
-     * </ul>
-     */
-    static final float[][] STANCES = {
-            {DRAWN, 1.05F, 0.12F, 1.0F, 0.36F},
-            {SELF, 0.0F, 0.0F, 0.0F, 0.0F}};
-
-    /** Pixels: an arm from the shoulder to the middle of the hand; the caster from the hand to its tip; the gem behind the hand. */
-    private static final float ARM = 10.0F, GEM = 3.0F;
-    static final float WAND = 11.0F;
-    /**
-     * The caster's hand, drawn back: this far out in front of the chest from the line, this far below it, and its shoulder
-     * brought forward this far (pixels).
-     */
-    private static final float FRONT = 5.5F, DROP = 0.5F, SHOULDER = 2.0F;
-    /** The tip rides this far over the leading hand (pixels). */
-    private static final float OVER = 1.5F;
-    /** A released charge kicks both arms up this far and jabs the caster forward (pixels); a refusal throws the bracelet arm out and down. */
-    static final float KICK = 0.22F, JAB = 3.0F, FLINCH_OUT = 0.75F, FLINCH_DOWN = 0.65F, FLINCH_SHAKE = 0.12F;
+    /** The stance rows and lengths live in {@link DualCastStance} (pure, so tools can run and tune them); the indices are its. */
+    private static final int MODE = DualCastStance.MODE, TURN = DualCastStance.TURN, REACH = DualCastStance.REACH, STRIDE = DualCastStance.STRIDE;
+    private static final float DRAWN = DualCastStance.DRAWN;
+    static final float[][] STANCES = DualCastStance.STANCES;
+    /** A refusal throws the bracelet arm out and down. */
+    static final float FLINCH_OUT = 0.75F, FLINCH_DOWN = 0.65F, FLINCH_SHAKE = 0.12F;
     /** The host's bow hold: the caster's arm 0.1 in, the other 0.5 in (vanilla's own numbers). */
     private static final float HOLD_MAIN_IN = 0.1F, HOLD_OFF_IN = 0.5F;
+    /** Reused every frame (the render thread only). */
+    private static final DualCastStance.Out OUT = new DualCastStance.Out();
 
     /** Development: five numbers in place of the stance's row of {@link #STANCES}. */
     public static final String POSE_PROPERTY = "thaumicbases.dual.pose";
@@ -107,7 +85,7 @@ public final class DualCastArmPose {
     }
 
     private static float[] kind(LivingEntity entity) {
-        float[] row = STANCES[DualCast.stance(DualCast.delivery(entity))];
+        float[] row = (OffhandCastKeys.legacy() ? STANCES : DualCastStance.STANCES_R9)[DualCast.stance(DualCast.delivery(entity))];
         String dev = System.getProperty(POSE_PROPERTY);
         if (dev == null || dev.isEmpty()) {
             return row;
@@ -133,7 +111,7 @@ public final class DualCastArmPose {
                 // the measured length
             }
         }
-        return WAND;
+        return DualCastStance.TUNE[DualCastStance.WAND];
     }
 
     private static boolean tilts() {
@@ -142,8 +120,13 @@ public final class DualCastArmPose {
 
     private static void apply(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
         float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
-        float join = DualCast.join(entity, partial);
-        float kick = DualCast.thrust(entity, partial);
+        boolean r9 = !OffhandCastKeys.legacy();
+        DualBlend.Weights w = r9 ? DualCast.weights(entity, partial) : null;
+        // join: the body's (turn, legs, shoulder); jm the caster arm's, jo the bracelet arm's (the same on the 0.16.2 path)
+        float join = r9 ? w.body : DualCast.join(entity, partial);
+        float jm = r9 ? w.caster : join, jo = r9 ? w.bracelet : join;
+        // the charged release's forward kick: the keys' push forward of the line (their peak, 0.05, is 1), after the draw-back
+        float kick = r9 ? Math.max(0.0F, w.along) / DualBlend.FORWARD_PEAK : DualCast.thrust(entity, partial);
         float flinch = DualCast.flinch(entity, partial);
         // side: 1 when the caster is in the right hand
         float side = entity.getMainArm() == HumanoidArm.RIGHT ? 1.0F : -1.0F;
@@ -153,68 +136,53 @@ public final class DualCastArmPose {
         ModelPart rearLeg = side > 0.0F ? model.rightLeg : model.leftLeg;
         float[] k = kind(entity);
         boolean using = entity.isUsingItem() && entity.getUsedItemHand() == InteractionHand.MAIN_HAND;
+        DualCast.State state = DualCast.STATES.get(entity);
+        if (r9 && state != null) {
+            // the hold the hands start from is read once, at the start, and kept: the use ending in the middle of a released
+            // charge's parting must not swap the hold under the blend
+            if (!state.holdLatched) {
+                state.holdUsing = using;
+                state.holdLatched = true;
+            } else if (!state.joined && join <= 0.0F) {
+                state.holdLatched = false;
+            }
+            using = state.holdUsing;
+        }
         // where the arms are without the join: the host's hold while the caster is used (this pose stands in for it), else as posed
         float holdPitch = model.head.xRot - Mth.HALF_PI, holdYaw = model.head.yRot;
         float mainX = using ? holdPitch : main.xRot, mainY = using ? holdYaw - side * HOLD_MAIN_IN : main.yRot, mainZ = using ? 0.0F : main.zRot;
         float offX = using ? holdPitch : off.xRot, offY = using ? holdYaw + side * HOLD_OFF_IN : off.yRot, offZ = using ? 0.0F : off.zRot;
         // the body is turned side-on under the head (beforePlayer): the head stays on the real look
-        float head = Mth.wrapDegrees(model.head.yRot * Mth.RAD_TO_DEG) * Mth.DEG_TO_RAD - side * k[TURN] * join;
+        float turn = turnOf(k[TURN], side, join, w);
+        float head = Mth.wrapDegrees(model.head.yRot * Mth.RAD_TO_DEG) * Mth.DEG_TO_RAD - turn;
         model.head.yRot = head;
-        DualCast.State state = DualCast.STATES.get(entity);
         float tx, ty, tz, ox, oy, oz;
         float ax = 0.0F, ay = -1.0F, az = 0.0F;
         boolean tilt = tilts();
         if (k[MODE] == DRAWN) {
-            float pitch = model.head.xRot;
-            float lead = head + side * k[LEAD_IN];
-            float dx = -Mth.sin(lead) * Mth.cos(pitch), dy = Mth.sin(pitch), dz = -Mth.cos(lead) * Mth.cos(pitch);
-            // the leading hand, out along the line from its shoulder
-            float lx = side * 5.0F + ARM * dx, ly = 2.0F + ARM * dy, lz = ARM * dz;
-            ox = pitch - Mth.HALF_PI;
-            oy = lead;
-            oz = 0.0F;
-            if (tilt) {
-                // the caster's hand: back along the line by the caster's length, and out in front of the chest
-                float length = wand() - k[REACH];
-                float flat = Mth.sqrt(dx * dx + dz * dz);
-                float nx = flat < 1.0E-3F ? 0.0F : side * dz / flat, nz = flat < 1.0E-3F ? -1.0F : -side * dx / flat;
-                if (nz > 0.0F) {
-                    nx = -nx;
-                    nz = -nz;
-                }
-                float jab = JAB * kick;
-                float hx = lx - (length - jab) * dx + FRONT * nx, hy = ly - (length - jab) * dy + DROP, hz = lz - (length - jab) * dz + FRONT * nz;
-                float sx = -side * 5.0F, sy = 2.0F, sz = -SHOULDER * join;
-                float vx = hx - sx, vy = hy - sy, vz = hz - sz;
-                float len = Mth.sqrt(vx * vx + vy * vy + vz * vz);
-                vx /= len;
-                vy /= len;
-                vz /= len;
-                float sin = -Mth.sqrt(Math.max(1.0E-6F, 1.0F - vy * vy));
-                tx = -((float) Math.acos(Mth.clamp(vy, -1.0F, 1.0F)));
-                ty = (float) Mth.atan2(vx / sin, vz / sin);
-                tz = 0.0F;
-                main.z = sz;
-                // the caster runs from where that hand really is to just over the leading hand
-                float px = sx + ARM * vx, py = sy + ARM * vy, pz = sz + ARM * vz;
-                ax = lx - px;
-                ay = ly - OVER - py;
-                az = lz - pz;
-            } else {
-                // no say over the caster's angle: both arms out along the line, as the host holds it
-                tx = pitch - Mth.HALF_PI;
-                ty = head - side * HOLD_MAIN_IN;
-                tz = 0.0F;
-                ax = dx;
-                ay = dy;
-                az = dz;
+            // the geometry is DualCastStance's (pure): arms, the caster's line, the hands
+            DualCastStance.Out o = OUT;
+            DualCastStance.drawn(o, k, side, head, model.head.xRot, join, kick, tilt, wand());
+            float dx = o.dx, dy = o.dy, dz = o.dz, lx = o.lx, ly = o.ly, lz = o.lz;
+            float gem = DualCastStance.TUNE[DualCastStance.GEM], over = DualCastStance.TUNE[DualCastStance.OVER];
+            tx = o.tx;
+            ty = o.ty;
+            tz = o.tz;
+            ox = o.ox;
+            oy = o.oy;
+            oz = o.oz;
+            ax = o.ax;
+            ay = o.ay;
+            az = o.az;
+            if (o.drawnBack) {
+                main.z = o.shoulderZ;
             }
             if (state != null) {
-                state.gemX = lx - GEM * dx;
-                state.gemY = ly - GEM * dy;
-                state.gemZ = lz - GEM * dz;
+                state.gemX = lx - gem * dx;
+                state.gemY = ly - gem * dy;
+                state.gemZ = lz - gem * dz;
                 state.tipX = lx + k[REACH] * dx;
-                state.tipY = ly - OVER + k[REACH] * dy;
+                state.tipY = ly - over + k[REACH] * dy;
                 state.tipZ = lz + k[REACH] * dz;
                 state.lineX = dx;
                 state.lineY = dy;
@@ -255,24 +223,34 @@ public final class DualCastArmPose {
             }
         }
         if (state != null) {
-            state.turned = side * k[TURN] * join;
+            state.turned = turn;
             state.drawn = true;
         }
-        float up = KICK * kick;
-        main.xRot = Mth.lerp(join, mainX, tx) - up;
-        main.yRot = Mth.lerp(join, mainY, ty);
-        main.zRot = Mth.lerp(join, mainZ, tz);
-        off.xRot = Mth.lerp(join, offX, ox) - up + FLINCH_DOWN * flinch;
-        off.yRot = Mth.lerp(join, offY, oy) - side * (FLINCH_OUT * flinch + FLINCH_SHAKE * DualCast.shake(entity, partial));
-        off.zRot = Mth.lerp(join, offZ, oz);
-        if (tilt && join > 0.0F) {
+        float up = DualCastStance.TUNE[DualCastStance.KICK] * kick;
+        // the contact dip (down, 0.04 rad) and the charged release's draw-back (0.08 rad) on both arms: new path only
+        float down = r9 ? DUAL_DIP * w.dip + w.back3 : 0.0F;
+        main.xRot = Mth.lerp(jm, mainX, tx) - up + down;
+        main.yRot = Mth.lerp(jm, mainY, ty);
+        main.zRot = Mth.lerp(jm, mainZ, tz);
+        off.xRot = Mth.lerp(jo, offX, ox) - up + down + FLINCH_DOWN * flinch;
+        off.yRot = Mth.lerp(jo, offY, oy) - side * (FLINCH_OUT * flinch + FLINCH_SHAKE * DualCast.shake(entity, partial));
+        off.zRot = Mth.lerp(jo, offZ, oz);
+        if (tilt && jm > 0.0F) {
             float len = Mth.sqrt(ax * ax + ay * ay + az * az);
             AXIS.set(ax / len, ay / len, az / len);
             tilted = entity;
             tiltedArm = entity.getMainArm();
             tiltedPart = main;
-            tiltAmount = join;
+            tiltAmount = jm;
         }
+    }
+
+    /** The contact dip of the arms (radians, 5.4); the held sway of the body's turn (radians, 5.2's 40 tick sway, both arms in one shape). */
+    private static final float DUAL_DIP = 0.04F, DUAL_SWAY = 0.02F, DUAL_LEAN = 5.0F;
+
+    /** The body's turn (radians, signed for the caster's side): the stance's, plus on the new path the held sway. */
+    private static float turnOf(float row, float side, float join, DualBlend.Weights w) {
+        return side * (row * join + (w == null ? 0.0F : row > 0.0F ? DUAL_SWAY * w.breath : 0.0F));
     }
 
     /**
@@ -309,18 +287,26 @@ public final class DualCastArmPose {
         } else {
             model.leftArmPose = POSE.getValue();
         }
-        float join = DualCast.join(player, event.getPartialTick());
+        boolean r9 = !OffhandCastKeys.legacy();
+        DualBlend.Weights w = r9 ? DualCast.weights(player, event.getPartialTick()) : null;
+        float join = r9 ? w.body : DualCast.join(player, event.getPartialTick());
         if (join > 0.0F) {
-            turnedBy = (player.getMainArm() == HumanoidArm.RIGHT ? 1.0F : -1.0F) * kind(player)[TURN] * join;
+            float side = player.getMainArm() == HumanoidArm.RIGHT ? 1.0F : -1.0F;
+            turnedBy = turnOf(kind(player)[TURN], side, join, w);
             turned = player;
             // no push: the dispatcher's own push around the renderer drops this if the Post event never comes
             event.getPoseStack().mulPose(Axis.YP.rotation(-turnedBy));
+            if (r9 && join > 0.0F && !player.isPassenger() && !player.isVisuallySwimming() && !player.isFallFlying() && !player.isSleeping()) {
+                // the 5 degree lean of part C, in step with the stance's weight: the same push as the off-hand wand's
+                OffhandWandLook.pushLean(event.getPoseStack(), player, event.getPartialTick(), turnedBy, DUAL_LEAN * join);
+            }
         }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void afterPlayer(RenderPlayerEvent.Post event) {
         if (turned == event.getEntity()) {
+            OffhandWandLook.popLean(event.getPoseStack());
             event.getPoseStack().mulPose(Axis.YP.rotation(turnedBy));
         }
         turned = null;

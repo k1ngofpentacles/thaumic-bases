@@ -55,11 +55,12 @@ versionRange = "[9.5.1,)"
 ordering = "AFTER"
 side = "BOTH"
 
-# research tab background drawn as one copy by Castle Lib's hook, from assets/thaumicbases/castlelib/research_backgrounds.json; data only, no compile dependency
+# research tab background drawn as one copy by Castle Lib's hook (data), and, since B1, the three mob move types registered on Castle Lib's
+# cast_move_type registry (a compile dependency: libs/ holds the Castle Lib jar; 0.4.0 is the first with the mob casting API, 0.6.0 the first with the joint rig the off-hand look rides on)
 [[dependencies.thaumicbases]]
 modId = "castlelib"
 type = "required"
-versionRange = "[0.2.0,)"
+versionRange = "[0.6.0,)"
 ordering = "AFTER"
 side = "BOTH"
 

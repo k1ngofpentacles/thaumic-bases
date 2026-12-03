@@ -83,7 +83,9 @@ w(f'data/{NS}/tags/entity_type/revolver_silver_targets.json', {'replace': False,
     '#minecraft:undead',
     {'id': '#witchery:demonic_entity', 'required': False},
     {'id': 'witchery:vampire', 'required': False},
-    {'id': 'witchery:werewolf', 'required': False}]})
+    {'id': 'witchery:werewolf', 'required': False},
+    # lq-22 (user card 2026-12-01, "Revolver = silver rule"): whatever silver weapons hurt (The Silver Age; Castle Lib widens it to monsters)
+    {'id': '#thesilverage:sensitive_to_silver', 'required': False}]})
 
 # ---------------------------------------------------------------- the revolver
 # TBThaumonomicon.java:1009-1036: iron block catalyst; fire charge x2, gunpowder x4, primal charm, greatwood log x2, a fire focus, a bone bow (PROVISIONAL

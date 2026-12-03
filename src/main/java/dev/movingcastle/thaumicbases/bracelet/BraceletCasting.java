@@ -76,6 +76,17 @@ public final class BraceletCasting {
         return VOLLEY_TOKEN.get();
     }
 
+    /** Opens a volley token for a volley cast made outside this class (the off-hand wand's graft); close it with {@link #closeVolley}. */
+    static Object openVolley() {
+        Object token = new Object();
+        VOLLEY_TOKEN.set(token);
+        return token;
+    }
+
+    static void closeVolley(Object token) {
+        VOLLEY_TOKEN.remove();
+    }
+
     private BraceletCasting() {
     }
 
@@ -142,8 +153,40 @@ public final class BraceletCasting {
     /** {@code offhandWand}: the cast goes through the off-hand wand (0.16.0, OH2); public for the QA look trigger. */
     public static void fx(ServerPlayer player, byte mode, ItemStack focus, boolean mainHand, boolean offhandWand) {
         int color = FocusItems.isFocus(focus) ? FocusItems.color(focus, player.registryAccess()) : 0xFFFFFF;
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player,
-                new BraceletFxPayload(player.getId(), mode, color, mainHand, offhandWand));
+        BraceletFxPayload payload = new BraceletFxPayload(player.getId(), mode, color, mainHand, offhandWand);
+        java.util.function.Consumer<BraceletFxPayload> spy = fxSpy;
+        if (spy != null) {
+            spy.accept(payload);
+        }
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, payload);
+    }
+
+    /** Tests only: sees every fx payload before it is sent. Null in play. */
+    public static volatile java.util.function.Consumer<BraceletFxPayload> fxSpy;
+
+    /**
+     * Server: the spell the cast key's held cast is casting right now, or null when nothing is held. An off-hand hold gives its planned spell
+     * (the graft with Amplify, or the wand's own spell); a bracelet's own hold gives the spell of the socketed focus. What Concilium's
+     * five-channel check reads.
+     */
+    @Nullable
+    public static com.leclowndu93150.thaumaturge.api.spell.Spell vSpell(LivingEntity entity) {
+        if (entity == null) {
+            return null;
+        }
+        com.leclowndu93150.thaumaturge.api.spell.Spell off = OffhandWandCast.heldSpell(entity);
+        if (off != null) {
+            return off;
+        }
+        if (!HELD.containsKey(entity.getUUID())) {
+            return null;
+        }
+        ItemStack bracelet = caster(entity);
+        if (bracelet.getItem() instanceof CastingBracelet item) {
+            ItemStack focus = item.socketedFocus(bracelet);
+            return FocusItems.isFocus(focus) ? com.leclowndu93150.thaumaturge.api.spell.Spells.spellOf(focus) : null;
+        }
+        return null;
     }
 
     /**
@@ -208,6 +251,10 @@ public final class BraceletCasting {
 
     public static void press(ServerPlayer player) {
         boolean plain = mainHandStance(player);
+        // 0.16.0 P2a: an off-hand wand with a focus takes the press (OH2, OH5, OH6, OH10).
+        if (!plain && OffhandWandCast.press(player)) {
+            return;
+        }
         ItemStack bracelet = caster(player);
         if (!(bracelet.getItem() instanceof CastingBracelet item)) {
             return;
@@ -278,6 +325,9 @@ public final class BraceletCasting {
     }
 
     public static void release(ServerPlayer player) {
+        if (OffhandWandCast.release(player)) {
+            return;   // 0.16.0 P2b: the off-hand wand's held cast ended; the bracelet's own HELD path never ran
+        }
         DualGraftCast.release(player);
         Long start = HELD.remove(player.getUUID());
         boolean plain = mainHandStance(player);
@@ -311,6 +361,7 @@ public final class BraceletCasting {
 
     /** Stops any held cast, as when the focus changes. */
     public static void cancel(ServerPlayer player) {
+        OffhandWandCast.cancel(player);
         DualGraftCast.cancel(player);
         boolean held = HELD.remove(player.getUUID()) != null;
         // The ukulele's own channel (a graft or the strumming spell) shows no wrist fx: end it, send nothing else.
@@ -329,8 +380,13 @@ public final class BraceletCasting {
      * 1.1.1): otherwise its channel beams stay until they time out. The hand is the one the host tags the pulses with.
      */
     private static void stopBeams(ServerPlayer player) {
+        stopBeams(player, player.getUsedItemHand());
+    }
+
+    /** As above for a given hand: the off-hand wand's pulses are tagged with the off hand. */
+    static void stopBeams(ServerPlayer player, InteractionHand hand) {
         PacketDistributor.sendToPlayersNear(player.serverLevel(), null, player.getX(), player.getY(), player.getZ(), 64.0,
-                ClientboundStreamEffectPayload.beamStop(player.getId(), player.getUsedItemHand()));
+                ClientboundStreamEffectPayload.beamStop(player.getId(), hand));
     }
 
     /** One cast; returns the cooldown it started (raw), or 0 if nothing was cast. {@code v}: a cast-key cast, which leaves the host's cooldown alone. */
@@ -369,6 +425,9 @@ public final class BraceletCasting {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
+        if (OffhandWandCast.tick(player)) {
+            return;   // 0.16.0 P2b: an off-hand wand hold (empty-checked first, so idle costs one map test)
+        }
         Long start = HELD.get(player.getUUID());
         if (start == null) {
             return;
@@ -403,6 +462,9 @@ public final class BraceletCasting {
     @SubscribeEvent
     public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         HELD.remove(event.getEntity().getUUID());
+        if (event.getEntity() instanceof ServerPlayer player) {
+            OffhandWandCast.cancel(player);
+        }
     }
 
     /** Bracelet casts cost two thirds; the volley's casts are re-priced from the cap's modifier to 3.0. */
@@ -416,7 +478,7 @@ public final class BraceletCasting {
     }
 
     /** The factor a bracelet's cast takes off (or, for the volley kinds, puts on) the vis: 1 for anything that is not a bracelet. */
-    static float priceFactor(ItemStack stack) {
+    public static float priceFactor(ItemStack stack) {
         if (!(stack.getItem() instanceof CastingBracelet item)) {
             return 1.0F;
         }
@@ -456,7 +518,7 @@ public final class BraceletCasting {
      * Runs a host cast and returns the cooldown it started (0 if none). With {@code v} (a cast-key cast) the host's own cooldown is
      * cleared for the cast, so V does not depend on the right-click's, and put back afterwards: the host's value is never changed by V.
      */
-    private static int hostCast(Player player, boolean v, Runnable cast) {
+    static int hostCast(Player player, boolean v, Runnable cast) {
         if (!v) {
             long before = cooldownEnd(player);
             cast.run();
@@ -495,7 +557,7 @@ public final class BraceletCasting {
 
     /** V's channel is held on the server (the cast key is down on a channelled or charged spell). */
     public static boolean vChannelling(LivingEntity entity) {
-        return entity != null && HELD.containsKey(entity.getUUID());
+        return entity != null && (HELD.containsKey(entity.getUUID()) || OffhandWandCast.holding(entity));
     }
 
     /** The main-hand caster stack while the entity is using it, else empty. */
@@ -527,7 +589,7 @@ public final class BraceletCasting {
         PacketDistributor.sendToPlayer(player, new dev.movingcastle.thaumicbases.network.BraceletEquipRefusedPayload());
     }
 
-    private static void setCooldown(Player player, ItemStack bracelet, int ticks, boolean v) {
+    static void setCooldown(Player player, ItemStack bracelet, int ticks, boolean v) {
         if (v) {
             // V's cooldown only: no vanilla item cooldown, which would also block right-click on a held bracelet of the same
             // kind (each hand its own cooldown, R3-1). The HUD shows V's cooldown (BraceletCooldownPayload).

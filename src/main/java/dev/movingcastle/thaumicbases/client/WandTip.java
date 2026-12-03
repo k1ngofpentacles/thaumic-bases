@@ -123,12 +123,18 @@ public final class WandTip {
      * and the host's channelled wand casts and its node drain all hold the use.
      */
     public static Vec3 source(LivingEntity entity, Vec3 host) {
-        if (SAMPLES.isEmpty() || ownView(entity)) {
+        if (ownView(entity)) {
+            return ownTip(entity, host);
+        }
+        if (SAMPLES.isEmpty()) {
             return host;
         }
         Vec3 tip;
         if (entity.isUsingItem()) {
             tip = of(entity, entity.getUsedItemHand());
+        } else if (OffhandWandLook.through(entity)) {
+            // the cast key's cast through the off-hand wand (0.16.0), should the host anchor its effect to the caster alone
+            tip = of(entity, InteractionHand.OFF_HAND);
         } else if (heldRule()) {
             tip = of(entity, InteractionHand.MAIN_HAND);
             if (tip == null) {
@@ -141,11 +147,35 @@ public final class WandTip {
     }
 
     /**
+     * The own view: the host's tracked tip is the answer wherever the host asks its wand source. Where it anchors an effect to the
+     * caster alone, the cast key's cast through the off-hand wand (0.16.0) still leaves that wand: the host's own tracked tip of it.
+     */
+    private static Vec3 ownTip(LivingEntity entity, Vec3 host) {
+        if (hostChanged || entity.isUsingItem() || !OffhandWandLook.through(entity)) {
+            return host;
+        }
+        try {
+            if (entity instanceof net.minecraft.client.player.LocalPlayer local) {
+                WandTipTracker.WandSource wand = WandTipTracker.heldWand(local, InteractionHand.OFF_HAND);
+                Vec3 tip = wand == null ? null : wand.tip();
+                return tip == null ? host : tip;
+            }
+        } catch (LinkageError changed) {
+            hostChanged = true;
+        }
+        return host;
+    }
+
+    /**
      * Whether an effect the host tags with a hand can be that hand's wand's. While its holder uses an item: only the hand in use.
      * Otherwise (the host's instant cast and its charged release do not hold the use): yes, unless the holder's bracelet arm is up
      * for a cast of its own, which the host tags with a hand all the same (the cast key's channel: the main hand).
      */
     private static boolean wandCast(LivingEntity holder, InteractionHand hand) {
+        if (hand == InteractionHand.OFF_HAND && OffhandWandLook.through(holder)) {
+            // the cast key's cast through the off-hand wand (0.16.0): that wand's, whatever the other hand does
+            return true;
+        }
         if (holder.isUsingItem()) {
             return holder.getUsedItemHand() == hand;
         }
@@ -189,6 +219,10 @@ public final class WandTip {
             if (wandSource instanceof WandTipTracker.WandSource source && BraceletCastState.casting(source.player())) {
                 LivingEntity player = source.player();
                 if (player.isUsingItem() && player.getUsedItemHand() == source.hand()) {
+                    return false;
+                }
+                if (source.hand() == InteractionHand.OFF_HAND && OffhandWandLook.through(player)) {
+                    // the cast key's cast through the off-hand wand (0.16.0): the effect is that wand's
                     return false;
                 }
                 return !(player.getItemInHand(source.hand()).getItem() instanceof CastingBracelet)

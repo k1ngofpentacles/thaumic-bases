@@ -33,6 +33,7 @@ public final class ThaumicBases {
 
     public ThaumicBases(IEventBus modBus) {
         TBBracelets.init();   // registers the 13 bracelets and their rods before the registers are wired
+        dev.movingcastle.thaumicbases.mobcast.BasesMoveTypes.init(modBus);   // B1: the three Castle Lib move types
         TBBlocks.BLOCKS.register(modBus);
         TBFeatures.FEATURES.register(modBus);
         TBFeatures.DECORATORS.register(modBus);

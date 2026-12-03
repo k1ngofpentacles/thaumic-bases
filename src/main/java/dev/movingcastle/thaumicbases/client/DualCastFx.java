@@ -194,7 +194,7 @@ public final class DualCastFx {
             DualCast.State state = entry.getValue();
             LivingEntity entity = entry.getKey();
             int now = entity.tickCount;
-            if (!state.joined || now - state.joinedAt < DualCast.JOIN_TICKS || !entity.isAlive() || entity.level() != level) {
+            if (!state.joined || now - state.joinedAt < DualCast.TIME[0] || !entity.isAlive() || entity.level() != level) {
                 continue;
             }
             if (now % (state.marked ? MARK_EVERY : FEED_EVERY) != 0 || ownView(entity)) {

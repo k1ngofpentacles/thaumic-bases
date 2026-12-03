@@ -8,7 +8,9 @@ import dev.movingcastle.thaumicbases.registry.TBAttachments;
 import dev.movingcastle.thaumicbases.registry.TBDataComponents;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -66,7 +68,40 @@ public final class UkuleleEffects {
         }
     }
 
-    private static AABB around(Player player, double horizontal, double vertical) {
+    /**
+     * Whether a mob's strum phrase runs this variant's effect. Knowledge (experience for players) and resistance (health held across
+     * ticks in the stack) only make sense for a player and are skipped; SIMPLE has none.
+     */
+    public static boolean mobRuns(UkuleleVariant variant) {
+        return switch (variant) {
+            case CALMING, ELECTRIC, BUFFING, CONFUSION, GROWTH, LOVE -> true;
+            default -> false;
+        };
+    }
+
+    /**
+     * The mob form of one strum: the variant's effect once, as if its interval had come, around the mob. Payment is the caller's (a flat
+     * {@code variant.cost} per song from the mob's budget), so the cores are handed a payer that always agrees.
+     */
+    public static void runOnce(ServerLevel level, LivingEntity mob, UkuleleVariant variant) {
+        BooleanSupplier free = () -> true;
+        switch (variant) {
+            case CALMING -> calmingCore(level, mob, free);
+            case ELECTRIC -> electricCore(level, mob, free);
+            case BUFFING -> buffingCore(level, mob, free);
+            case CONFUSION -> confusionCore(level, mob, free);
+            case GROWTH -> growthCore(level, mob, free);
+            case LOVE -> loveCore(level, mob, free);
+            default -> {
+            }
+        }
+    }
+
+    private static DamageSource attackBy(ServerLevel level, LivingEntity user) {
+        return user instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().mobAttack(user);
+    }
+
+    private static AABB around(LivingEntity player, double horizontal, double vertical) {
         Vec3 p = player.position();
         return new AABB(p.x - horizontal, p.y - vertical, p.z - horizontal, p.x + horizontal, p.y + vertical, p.z + horizontal);
     }
@@ -104,8 +139,24 @@ public final class UkuleleEffects {
 
     /** Each player within 4: warp ward for 200 ticks, or 120 ticks longer when it is already on; one payment per player. */
     public static void calming(ServerLevel level, Player player, ItemStack stack) {
-        for (Player p : level.getEntitiesOfClass(Player.class, around(player, 4.0D, 4.0D))) {
-            if (pay(stack, UkuleleVariant.CALMING)) {
+        calmingCore(level, player, () -> pay(stack, UkuleleVariant.CALMING));
+    }
+
+    /**
+     * Who a calming or buffing song reaches within 4: for a player, every player (the original); for a mob, its own side only (user,
+     * 2026-12-01): mobs, never players, hostile with hostile and the rest with the rest, the caster included.
+     */
+    private static List<? extends LivingEntity> sideOf(ServerLevel level, LivingEntity user) {
+        if (user instanceof Player) {
+            return level.getEntitiesOfClass(Player.class, around(user, 4.0D, 4.0D));
+        }
+        boolean hostile = user instanceof Enemy;
+        return level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, around(user, 4.0D, 4.0D), e -> (e instanceof Enemy) == hostile);
+    }
+
+    private static void calmingCore(ServerLevel level, LivingEntity user, BooleanSupplier pay) {
+        for (LivingEntity p : sideOf(level, user)) {
+            if (pay.getAsBoolean()) {
                 MobEffectInstance present = p.getEffect(TTMobEffects.WARP_WARD);
                 if (present == null) {
                     p.addEffect(new MobEffectInstance(TTMobEffects.WARP_WARD, 200, 0, true, false));
@@ -120,6 +171,10 @@ public final class UkuleleEffects {
 
     /** The first living entity on the look line within 16 that is not in its hurt flash takes 6 damage, an arc and the jacobs sound. */
     public static void electric(ServerLevel level, Player player, ItemStack stack) {
+        electricCore(level, player, () -> pay(stack, UkuleleVariant.ELECTRIC));
+    }
+
+    private static void electricCore(ServerLevel level, LivingEntity player, BooleanSupplier pay) {
         RandomSource random = level.random;
         if (random.nextDouble() <= RANDOM_ARC_CHANCE) {
             Vec3 to = player.position().add((random.nextDouble() - random.nextDouble()) * 16.0D, (random.nextDouble() - random.nextDouble()) * 16.0D,
@@ -134,8 +189,8 @@ public final class UkuleleEffects {
             AABB box = new AABB(x - 0.5D, y - 0.5D, z - 0.5D, x + 0.5D, y + 0.5D, z + 0.5D);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box)) {
                 if (e != player && e.isAlive() && e.hurtTime <= 0) {
-                    if (pay(stack, UkuleleVariant.ELECTRIC)) {
-                        e.hurt(level.damageSources().playerAttack(player), 6.0F);
+                    if (pay.getAsBoolean()) {
+                        e.hurt(attackBy(level, player), 6.0F);
                         Vec3 target = e.position().add(0.0D, e.getBbHeight() / 2.0D, 0.0D);
                         Effects.arcBolt(level, player.position().add(0.0D, 0.5D, 0.0D)).to(target).color(ARC_COLOR).send();
                         level.playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.JACOBS.get(), SoundSource.PLAYERS, 1.0F,
@@ -175,10 +230,14 @@ public final class UkuleleEffects {
 
     /** Each player within 4 gets strength, speed, haste, night vision, water breathing and regeneration for 600 ticks (+600 if present). */
     public static void buffing(ServerLevel level, Player player, ItemStack stack) {
+        buffingCore(level, player, () -> pay(stack, UkuleleVariant.BUFFING));
+    }
+
+    private static void buffingCore(ServerLevel level, LivingEntity user, BooleanSupplier pay) {
         List<Holder<MobEffect>> effects = List.of(MobEffects.DAMAGE_BOOST, MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED, MobEffects.NIGHT_VISION,
                 MobEffects.WATER_BREATHING, MobEffects.REGENERATION);
-        for (Player p : level.getEntitiesOfClass(Player.class, around(player, 4.0D, 4.0D))) {
-            if (pay(stack, UkuleleVariant.BUFFING)) {
+        for (LivingEntity p : sideOf(level, user)) {
+            if (pay.getAsBoolean()) {
                 for (Holder<MobEffect> effect : effects) {
                     giveOrExtend(p, effect, 600);
                 }
@@ -193,6 +252,10 @@ public final class UkuleleEffects {
      * vertically) as its attacker, a player gets blindness and nausea for 100 ticks. One payment, spent on the first entity found.
      */
     public static void confusion(ServerLevel level, Player player, ItemStack stack) {
+        confusionCore(level, player, () -> pay(stack, UkuleleVariant.CONFUSION));
+    }
+
+    private static void confusionCore(ServerLevel level, LivingEntity player, BooleanSupplier pay) {
         Vec3 look = player.getLookAngle();
         for (int i = 1; i <= 8; i++) {
             double x = look.x * i + player.getX();
@@ -201,9 +264,9 @@ public final class UkuleleEffects {
             AABB box = new AABB(x - 0.5D, y - 0.5D, z - 0.5D, x + 0.5D, y + 0.5D, z + 0.5D);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box)) {
                 if (e != player && e.isAlive()) {
-                    if (pay(stack, UkuleleVariant.CONFUSION)) {
+                    if (pay.getAsBoolean()) {
                         if (e instanceof Animal animal) {
-                            animal.hurt(level.damageSources().playerAttack(player), 0.0F);
+                            animal.hurt(attackBy(level, player), 0.0F);
                         }
                         if (e instanceof Enemy) {
                             AABB near = new AABB(e.getX() - 16.0D, e.getY() - 6.0D, e.getZ() - 16.0D, e.getX() + 16.0D, e.getY() + 6.0D, e.getZ() + 16.0D);
@@ -231,7 +294,11 @@ public final class UkuleleEffects {
 
     /** Random-ticks the plants found by 64 tries within 6 blocks of the player at the player's height; one payment for the whole pulse. */
     public static void growth(ServerLevel level, Player player, ItemStack stack) {
-        if (!pay(stack, UkuleleVariant.GROWTH)) {
+        growthCore(level, player, () -> pay(stack, UkuleleVariant.GROWTH));
+    }
+
+    private static void growthCore(ServerLevel level, LivingEntity player, BooleanSupplier pay) {
+        if (!pay.getAsBoolean()) {
             return;
         }
         RandomSource random = level.random;
@@ -256,13 +323,17 @@ public final class UkuleleEffects {
 
     /** One random animal within 16 (4 vertically) that is not in love falls in love with the player; one payment per pulse. */
     public static void love(ServerLevel level, Player player, ItemStack stack) {
-        if (!pay(stack, UkuleleVariant.LOVE)) {
+        loveCore(level, player, () -> pay(stack, UkuleleVariant.LOVE));
+    }
+
+    private static void loveCore(ServerLevel level, LivingEntity player, BooleanSupplier pay) {
+        if (!pay.getAsBoolean()) {
             return;
         }
         List<Animal> animals = new ArrayList<>(level.getEntitiesOfClass(Animal.class, around(player, 16.0D, 4.0D)));
         animals.removeIf(a -> a.isInLove() || !a.isAlive());
         if (!animals.isEmpty()) {
-            animals.get(level.random.nextInt(animals.size())).setInLove(player);
+            animals.get(level.random.nextInt(animals.size())).setInLove(player instanceof Player p ? p : null);
         }
     }
 

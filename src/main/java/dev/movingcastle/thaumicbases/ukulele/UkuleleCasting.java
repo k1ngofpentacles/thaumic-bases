@@ -73,6 +73,11 @@ public final class UkuleleCasting {
         }
     }
 
+    /** A cost in vis with the song discount taken off: {@code vis * (1 - SONG_DISCOUNT * songShare)} (the player's ukulele payment and the mob's). */
+    public static float discounted(float vis, Spell spell, HolderLookup.Provider registries) {
+        return vis * (1.0F - SONG_DISCOUNT * songShare(spell, registries));
+    }
+
     /** The songs' share (0..1) of the spell's vis, by the analyzer's own terms. */
     public static float songShare(Spell spell, HolderLookup.Provider registries) {
         float[] sums = new float[2];   // [song, all]

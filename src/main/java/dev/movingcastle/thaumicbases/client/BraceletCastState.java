@@ -51,7 +51,38 @@ public final class BraceletCastState {
     /** Long enough to cover the host's spell packets and the first tick of the arm's raise. */
     private static final float PENDING_TICKS = 2.0F;
 
+    /** Entity id to the game time of the last PREPARE, of the last burst, of the last RELEASE (read by the look: {@link #prepareAt} and the like). */
+    private static final Map<Integer, Float> PREPARE_AT = new HashMap<>();
+    private static final Map<Integer, Float> BURST_AT = new HashMap<>();
+    private static final Map<Integer, Float> RELEASED_AT = new HashMap<>();
+    /** Times older than this many ticks are dropped. */
+    private static final float TIMES_KEEP = 200.0F;
+
     private BraceletCastState() {
+    }
+
+    /** The game time of that entity's last cast-start notice (PREPARE), or NaN when unknown. */
+    public static float prepareAt(LivingEntity entity) {
+        Float v = PREPARE_AT.get(entity.getId());
+        return v == null ? Float.NaN : v;
+    }
+
+    /** The game time of that entity's last burst, or NaN when unknown. */
+    public static float burstAt(LivingEntity entity) {
+        Float v = BURST_AT.get(entity.getId());
+        return v == null ? Float.NaN : v;
+    }
+
+    /** The game time of that entity's last RELEASE, or NaN when unknown. */
+    public static float releasedAt(LivingEntity entity) {
+        Float v = RELEASED_AT.get(entity.getId());
+        return v == null ? Float.NaN : v;
+    }
+
+    /** Whether that entity is holding the cast key on a channel or charge (from the server's HOLD until its RELEASE). */
+    public static boolean holding(LivingEntity entity) {
+        State state = STATES.get(entity.getId());
+        return state != null && state.holding;
     }
 
     public static void receive(BraceletFxPayload fx) {
@@ -63,6 +94,7 @@ public final class BraceletCastState {
         if (fx.mode() == BraceletFxPayload.PREPARE) {
             // A cast is about to start: count it as casting until the arm is up, without raising the arm.
             PENDING.put(fx.entityId(), now + PENDING_TICKS);
+            PREPARE_AT.put(fx.entityId(), now);
             if (fx.offhandWand()) {
                 PENDING_WAND.add(fx.entityId());
             } else {
@@ -89,8 +121,10 @@ public final class BraceletCastState {
             case BraceletFxPayload.RELEASE -> {
                 state.holding = false;
                 state.lowerAt = now + 2;
+                RELEASED_AT.put(fx.entityId(), now);
             }
             default -> {
+                BURST_AT.put(fx.entityId(), now);
                 if (!state.holding) {
                     state.lowerAt = now + BURST_HOLD;
                 }
@@ -139,6 +173,18 @@ public final class BraceletCastState {
         return state != null && state.offhandWand;
     }
 
+    /**
+     * Whether that entity holds the cast key on a channel or charge through its off-hand wand (0.16.0): from the server's HOLD until
+     * its RELEASE. The host's channel beam reads this through {@code OffhandChannelBeamMixin} as "the off hand is in use".
+     */
+    public static boolean offhandHolding(LivingEntity entity) {
+        if (STATES.isEmpty()) {
+            return false;
+        }
+        State state = STATES.get(entity.getId());
+        return state != null && state.offhandWand && state.holding;
+    }
+
     /** The cast's colour (the focus colour the server sent), or white when none is known. */
     public static int color(LivingEntity entity) {
         State state = STATES.get(entity.getId());
@@ -161,6 +207,15 @@ public final class BraceletCastState {
         return eye.add(0, -0.3, 0).add(right.scale(0.33 * side)).add(look.scale(0.7));
     }
 
+    /**
+     * Where the cast's spray and motes start: the drawn tip of the off-hand wand when the cast goes through it (0.16.0; the look
+     * tooling lane's real-cast shots had them at the cuff), else the raised casting hand. Own view: the host's tracked tip.
+     */
+    private static Vec3 particlePoint(LivingEntity entity) {
+        Vec3 hand = hand(entity, 1.0F);
+        return OffhandWandLook.through(entity) ? WandTip.source(entity, hand) : hand;
+    }
+
     private static DustParticleOptions dust(int color, float size) {
         return new DustParticleOptions(new Vector3f((color >> 16 & 0xFF) / 255.0F, (color >> 8 & 0xFF) / 255.0F,
                 (color & 0xFF) / 255.0F), size);
@@ -168,7 +223,7 @@ public final class BraceletCastState {
 
     private static void burst(ClientLevel level, LivingEntity entity, int color) {
         RandomSource random = level.getRandom();
-        Vec3 hand = hand(entity, 1.0F);
+        Vec3 hand = particlePoint(entity);
         Vec3 look = entity.getViewVector(1.0F);
         for (int i = 0; i < 14; i++) {
             Vec3 v = look.scale(0.15 + random.nextDouble() * 0.2).add((random.nextDouble() - 0.5) * 0.12,
@@ -188,9 +243,21 @@ public final class BraceletCastState {
             STATES.clear();
             PENDING.clear();
             PENDING_WAND.clear();
+            PREPARE_AT.clear();
+            BURST_AT.clear();
+            RELEASED_AT.clear();
             return;
         }
         float now = level.getGameTime();
+        if (!PREPARE_AT.isEmpty()) {
+            PREPARE_AT.values().removeIf(at -> now - at > TIMES_KEEP);
+        }
+        if (!BURST_AT.isEmpty()) {
+            BURST_AT.values().removeIf(at -> now - at > TIMES_KEEP);
+        }
+        if (!RELEASED_AT.isEmpty()) {
+            RELEASED_AT.values().removeIf(at -> now - at > TIMES_KEEP);
+        }
         if (!PENDING.isEmpty()) {
             PENDING.values().removeIf(until -> now > until);
             PENDING_WAND.retainAll(PENDING.keySet());
@@ -207,7 +274,7 @@ public final class BraceletCastState {
             if (state.holding && raise(state, now) >= 1.0F) {
                 // Channelling: motes circling the wrist, drifting in.
                 RandomSource random = level.getRandom();
-                Vec3 hand = hand(living, 1.0F);
+                Vec3 hand = particlePoint(living);
                 double a = now * 0.5 + random.nextDouble();
                 double r = 0.35;
                 level.addParticle(dust(state.color, 0.5F), hand.x + Math.cos(a) * r, hand.y + (random.nextDouble() - 0.5) * 0.3,

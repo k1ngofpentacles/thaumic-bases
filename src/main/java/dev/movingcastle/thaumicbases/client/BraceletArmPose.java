@@ -19,7 +19,8 @@ import net.neoforged.neoforge.client.event.RenderPlayerEvent;
  * Third person: while a player casts from a bracelet, their casting arm comes up in front of them, pointing where they
  * look with the palm out, and goes back down after the cast ({@link BraceletCastState#raise}). An
  * {@link HumanoidModel.ArmPose} added through {@code META-INF/enumextensions.json}, set on the casting arm just before
- * the player is drawn.
+ * the player is drawn. A cast that goes through the wand in the off hand (0.16.0) has its own look on the same pose:
+ * {@link OffhandWandLook}.
  */
 @EventBusSubscriber(modid = ThaumicBases.MODID, value = Dist.CLIENT)
 public final class BraceletArmPose {
@@ -30,6 +31,11 @@ public final class BraceletArmPose {
     }
 
     private static void apply(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
+        if (OffhandWandLook.poses(entity, arm)) {
+            // the cast goes through the wand in that hand: its own arm, wand angle and stance
+            OffhandWandLook.pose(model, entity, arm);
+            return;
+        }
         float up = BraceletCastState.raise(entity, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
         ModelPart part = arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
         float side = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
@@ -42,7 +48,9 @@ public final class BraceletArmPose {
     @SubscribeEvent
     public static void beforePlayer(RenderPlayerEvent.Pre event) {
         LivingEntity player = event.getEntity();
-        if (BraceletCastState.raise(player, event.getPartialTick()) <= 0.0F) {
+        float raise = BraceletCastState.raise(player, event.getPartialTick());
+        // the off-hand wand cast's stance eases out after the arm is down: the pose stays set for those frames
+        if (!OffhandWandLook.beforePlayer(event, player, raise) && raise <= 0.0F) {
             return;
         }
         PlayerModel<?> model = event.getRenderer().getModel();

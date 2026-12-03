@@ -2,12 +2,13 @@
 
 Thaumic Bases (a Thaumcraft 4 addon by Modbder, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge: tobacco, casting
 bracelets, thauminite, magical plants and trees, fire and spikes, enchantments, wand foci, a revolver, machines and node tools.
-Mod id `thaumicbases`, version 0.16.0, Minecraft 1.21.1, NeoForge (**beta**: built and pack-tested, not yet played through).
+Mod id `thaumicbases`, version 0.16.8, Minecraft 1.21.1, NeoForge (**beta**: built and pack-tested, not yet played through).
 
 ## Requirements
 
-Required: NeoForge 21.1.265+, Minecraft 1.21.1, Thaumaturge 1.1.x (1.1.0 up to, not including, 1.2), Curios 9.5.1+ and Castle Lib 0.2.0+
-(https://github.com/k1ngofpentacles/castle-lib; it draws the research tab background).
+Required: NeoForge 21.1.265+, Minecraft 1.21.1, Thaumaturge 1.1.x (1.1.0 up to, not including, 1.2), Curios 9.5.1+ and Castle Lib 0.7.9.5+
+(https://github.com/k1ngofpentacles/castle-lib; it draws the research tab background, carries the mob casting moves and the shared wand
+tip).
 Optional: Create (brass recipes and research), Dynamic Trees 1.7.2+ (the four trees become its species), Thaumic Concilium (Piercing
 revolver upgrade), Just Another Witchery Remake (silver upgrade against its demons and werewolves).
 
@@ -41,7 +42,7 @@ revolver upgrade), Just Another Witchery Remake (silver upgrade against its demo
 - Campfire and Brazier (monsters flee them; the brazier burns Ignis essentia from nearby jars), iron, thaumic and void spikes (bloody
   ones stain enchanted fabric), Bloody Robes, void shears and flint and steel, the Crying Obelisk (a respawn point).
 - Thaumium Anvil (cost cap 60, no repair penalty) and Void Anvil (a flat 7 levels, repairs itself), thaumium and void wand rods and
-  staffs, Herobrine's Scythe (hits bounce from monster to monster).
+  staffs, the Scythe Of The White-Eyed One (hits bounce from monster to monster).
 
 **Enchantments and foci**
 - Elder Wisdom, Eldritch Bane, Magic Touched, Vaporising and Tainted.
@@ -74,16 +75,32 @@ Not ported: nothing known; the 1.3 mod's content is all in. The ukulele's eight 
   onto the songs. Playing pose, aim turn, first-person view and sounds.
 - **Dual casting:** press V while your main-hand wand or bracelet channels or charges and the worn bracelet's effects join the spell,
   paying its own aspects with its own cooldown. Unlocked by the "Dual Casting" research. Only one off-hand bracelet at a time. Own
-  stance, sparkle thread and first-person view; beams now leave the drawn wand tip in third person (small fail-soft client mixins into
-  Thaumaturge).
+  stance, sparkle thread and first-person view; every beam, its swirl, bolts and node-drain streams leave the drawn wand tip in third
+  person, bracelet or not.
+- **Off-hand casting:** V fires the whole off hand. With a wand, staff or sceptre in the off hand and a bracelet worn, the wand aims and
+  the bracelet's focus gives the effects, in every cast style; the bracelet pays first and the wand the rest. The bracelet adds Amplify
+  by its rarity (common +1, uncommon +2, rare +3, never past 3). With no bracelet worn, V casts the off-hand wand alone. Right-click no
+  longer casts from an off-hand wand (it still taps nodes and opens the focus picker). Only a bracelet, a wand, a shield, the ukulele or
+  a drum leave the off hand open for V (item tag `thaumicbases:offhand_casting`). Own off-hand wand and staff stance in both views.
+- **Mob casting:** other mods' mobs can cast through bracelets, an off-hand wand, dual casts and the ukulele (Castle Lib move types
+  `thaumicbases:bracelet`, `offhand`, `dual`, `ukulele`); a mob's calming and buffing songs reach only its own side.
 - **Dynamic Trees species** for the four trees when Dynamic Trees is installed.
 - **Poisoned** revolver upgrade, **Stabilised Void Block** (an infusion altar stabiliser) and **Concentrated Taint**.
 - **Add-on aspect packs** when Thaumic Additions or Forbidden Magic are present.
 
 ## Experimental (moving to Interstice)
 
-Nothing: everything in this jar stays in the port. Off-hand casting (using a wand held in the off hand with a bracelet) is not finished
-and is not part of this release.
+Nothing: everything in this jar stays in the port. The off-hand and dual casting animations will be rebuilt on Castle Lib's new
+joints later; the mechanics stay as they are.
+
+<details>
+<summary>For modders</summary>
+
+- The wand-tip start points for beams, swirls, bolts and node-drain streams come from small fail-soft client mixins into Thaumaturge; if
+  one cannot apply, Thaumaturge's own start points are used. Where Castle Lib's shared cast tip (`CastTip`) has an answer for a beam's
+  start, Bases leaves it to Castle Lib and only fills the casts Castle Lib does not pose (the off-hand wand through V, among others).
+
+</details>
 
 ## Download
 

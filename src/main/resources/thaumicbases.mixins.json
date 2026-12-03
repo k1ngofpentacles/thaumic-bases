@@ -4,6 +4,6 @@
   "package": "dev.movingcastle.thaumicbases.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["SmelterHandOverMixin"],
-  "client": ["client.DualCastItemAngleMixin", "client.WandTipBeamSourceMixin", "client.WandTipOwnSourceMixin", "client.WandTipBoltSourceMixin", "client.WandTipDrainMixin", "client.BraceletBeamLocalWandMixin"],
+  "client": ["client.DualCastItemAngleMixin", "client.WandTipBeamSourceMixin", "client.WandTipOwnSourceMixin", "client.WandTipBoltSourceMixin", "client.WandTipDrainMixin", "client.BraceletBeamLocalWandMixin", "client.OffhandChannelBeamMixin"],
   "injectors": { "defaultRequire": 1 }
 }
